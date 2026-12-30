@@ -1,0 +1,91 @@
+@layer ds.components {
+  .ds-alert {
+    --ds-alert-padding: var(--ds-space-3) var(--ds-space-4);
+    --ds-alert-gap: var(--ds-space-3);
+    --ds-alert-radius: var(--ds-radius-md);
+    --ds-alert-font-size: var(--ds-font-size-sm);
+    --ds-alert-icon-size: var(--ds-font-size-lg);
+
+    --_line: calc(var(--ds-alert-font-size) * var(--ds-font-leading-normal));
+
+    /* Text always sits in the last column, so the icon column only exists when there is an icon. */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: var(--ds-alert-gap);
+    row-gap: var(--ds-space-0-5);
+    box-sizing: border-box;
+    padding: var(--ds-alert-padding);
+    border: 1px solid transparent;
+    border-radius: var(--ds-alert-radius);
+    color: var(--ds-color-fg-default);
+    font-family: var(--ds-font-family-sans);
+    font-size: var(--ds-alert-font-size);
+    line-height: var(--ds-font-leading-normal);
+
+    &:has(> .ds-alert-icon) {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    &[data-tone="neutral"] {
+      --_subtle: var(--ds-color-neutral-subtle);
+      --_fg: var(--ds-color-neutral-fg);
+      --_border: var(--ds-color-neutral-border);
+    }
+
+    &[data-tone="accent"] {
+      --_subtle: var(--ds-color-accent-subtle);
+      --_fg: var(--ds-color-accent-fg);
+      --_border: var(--ds-color-accent-border);
+    }
+
+    &[data-tone="danger"] {
+      --_subtle: var(--ds-color-danger-subtle);
+      --_fg: var(--ds-color-danger-fg);
+      --_border: var(--ds-color-danger-border);
+    }
+
+    &[data-tone="success"] {
+      --_subtle: var(--ds-color-success-subtle);
+      --_fg: var(--ds-color-success-fg);
+      --_border: var(--ds-color-success-border);
+    }
+
+    &[data-tone="warning"] {
+      --_subtle: var(--ds-color-warning-subtle);
+      --_fg: var(--ds-color-warning-fg);
+      --_border: var(--ds-color-warning-border);
+    }
+
+    &[data-variant="soft"] {
+      background-color: var(--_subtle);
+    }
+
+    &[data-variant="outline"] {
+      border-color: var(--_border);
+    }
+  }
+
+  /* Icons are 1em, so the slot's font size is the icon size; its height centers it on the first line. */
+  .ds-alert-icon {
+    display: flex;
+    grid-column: 1;
+    grid-row: 1;
+    align-items: center;
+    height: var(--_line);
+    color: var(--_fg);
+    font-size: var(--ds-alert-icon-size);
+    line-height: 1;
+  }
+
+  .ds-alert-title {
+    grid-column: -2 / -1;
+    margin: 0;
+    color: var(--_fg);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .ds-alert-description {
+    grid-column: -2 / -1;
+    margin: 0;
+  }
+}
