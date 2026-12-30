@@ -4,3 +4,4 @@ export * from './components/button';
 export * from './components/dialog';
 export * from './components/field';
 export * from './components/input';
+export * from './components/spinner';
