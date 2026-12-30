@@ -1,0 +1,66 @@
+{
+  "name": "@es-kimo/design-system",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "default": "./dist/icons.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.ts",
+    "prepare": "pnpm generate",
+    "dev": "pnpm generate && storybook dev -p 6006",
+    "build": "pnpm generate && vite build && tsc -p tsconfig.build.json",
+    "build:storybook": "pnpm generate && storybook build",
+    "test": "pnpm generate && vitest run",
+    "test:update": "pnpm generate && vitest run --update",
+    "typecheck": "pnpm generate && tsc",
+    "lint": "biome check",
+    "lint:fix": "biome check --write",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@storybook/react-vite": "^11.1.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitest/browser-playwright": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "playwright": "1.63.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^11.1.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "vitest-browser-react": "^2.3.0"
+  }
+}

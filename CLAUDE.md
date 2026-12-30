@@ -1,0 +1,54 @@
+# Design System
+
+개인 웹 프로젝트용 React 디자인 시스템. Base UI 위에 스타일과 토큰만 얹는다.
+이 파일은 "지금 유효한 규칙"만 담는다. 결정의 배경과 이력은 커밋/PR 본문에 남기고, 별도 문서는 만들지 않는다.
+
+## 원칙
+
+1. **Base UI 위에 만든다.** 대응하는 primitive가 있으면 반드시 그것을 감싼다. 직접 구현은 primitive가 없을 때만.
+2. **DOM을 추가하지 않는다.** 파트 하나는 엘리먼트 하나. 장식은 pseudo-element로 해결한다(예: Button 로딩 스피너).
+3. **compound만 만든다.** 모든 컴포넌트는 `Button.Root`처럼 네임스페이스로 내보낸다. 엘리먼트가 하나뿐이어도 `Root`. 예외는 아이콘(`CheckIcon`)뿐.
+4. **유연성이 먼저다.** Base UI의 prop(`render`, `className`, `ref`, 상태 콜백)을 전부 그대로 통과시킨다. 막거나 감추지 않는다.
+5. **반응형은 사용처가 정한다.** 컴포넌트 CSS에 뷰포트 media/container query를 쓰지 않는다. 크기는 `size` prop과 `--ds-<component>-*` 변수로 열어 두고, 사용처가 자기 breakpoint에서 덮어쓴다. 사용자 환경 쿼리(`prefers-reduced-motion`, `hover`, `forced-colors`)만 허용.
+6. **접근성은 기본값이다.** WCAG 2.2 AA. 키보드 조작, 포커스 표시, 이름/설명 연결, 색 대비를 지킨다.
+7. **값은 토큰으로만 쓴다.** CSS에 색/간격/폰트 리터럴을 직접 쓰지 않는다.
+
+## 구조
+
+- `tokens/*.json` — 토큰 원본(DTCG). primitive → semantic 2계층. 다크 값은 `$extensions.mode.dark`.
+- `icons/*.svg` — 아이콘 원본. 파일을 추가하면 `<Name>Icon` 컴포넌트가 생긴다.
+- `scripts/` — 위 둘을 `src/generated/`(gitignore)로 변환. 이해 못 하는 입력은 추측하지 않고 실패한다.
+- `src/components/<name>/` — `<name>.tsx`(파트), `<name>.css`, `<name>.test.tsx`, `<name>.stories.tsx`, `index.ts`(`export * as Name`).
+- `test/stories.test.tsx` — 모든 스토리를 light/dark로 렌더해 axe 검사 + 스크린샷 비교.
+
+## 컴포넌트
+
+- DOM 없는 파트(`Root`, `Portal` 등)는 Base UI 것을 그대로 재수출하고, DOM 있는 파트는 `styled(Base.Part, 'ds-<component>-<part>')`로 클래스만 붙인다.
+- 자체 prop은 `data-*` 속성으로 내려 CSS가 읽는다(`variant` → `data-variant`). 상태는 Base UI의 `data-disabled`, `data-invalid` 등을 그대로 쓴다.
+- 톤은 `neutral | accent | danger | success | warning`, 크기는 `sm | md | lg`로 통일한다.
+- 상태 표현은 전 컴포넌트가 같다: 로딩 = `loading` prop → `data-loading` + `aria-busy`, 포커스 유지·동작 차단 / 에러 = `data-invalid` + danger 톤 + 텍스트 메시지 / 비활성 = `data-disabled`.
+
+## 스타일
+
+- 모든 규칙은 `@layer ds.components` 안에 둔다(사용처 CSS가 항상 이긴다). 클래스는 `ds-` 접두사, 내부 전용 변수는 `--_` 접두사.
+- 조정 가능한 치수는 루트에 `--ds-<component>-*` 변수로 선언하고 semantic 토큰을 참조한다.
+- 색은 semantic 토큰만 쓴다(primitive 직접 참조 금지). 다크 모드는 `light-dark()`가 처리하므로 컴포넌트에 다크 분기를 쓰지 않는다.
+
+## 테스트
+
+- 코드 테스트(`*.test.tsx`)는 **우리가 추가한 동작과 접근성 연결**만 다룬다. Base UI가 이미 보장하는 동작, 스타일, 스냅샷 DOM은 테스트하지 않는다. 컴포넌트당 보통 1~3개.
+- 디자인 검증은 스토리 스크린샷뿐이다. 컴포넌트별 시각 테스트 코드를 따로 쓰지 않는다.
+- 스크린샷이 바뀌면 의도한 변경인지 이미지를 직접 확인한 뒤 `pnpm test:update`로 갱신하고, PR 본문에 무엇이 왜 바뀌었는지 적는다.
+
+## 스토리
+
+- 컴포넌트당 1~3개. 한 스토리에 variant/size/상태를 매트릭스로 모은다(스토리 하나 = 스크린샷 2장).
+- 오버레이는 열린 상태(`defaultOpen`)로 둔다. 문서용 MDX, 설명 문단은 쓰지 않는다.
+
+## 명령어
+
+- `pnpm dev` Storybook / `pnpm test` 전체 테스트 / `pnpm test:update` 스크린샷 갱신 / `pnpm lint:fix` / `pnpm check` (lint + typecheck + test + build, CI와 동일)
+
+## 완료 기준
+
+컴포넌트 구현 + 동작 테스트 + 스토리 + 스크린샷이 한 커밋/PR에 함께 있고, `pnpm check`가 통과한다. `src/index.ts`에 export를 추가했는지 확인한다.

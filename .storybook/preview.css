@@ -1,0 +1,11 @@
+/* A bundled font keeps screenshots identical on every machine. */
+:root {
+  --ds-font-family-sans: "Inter Variable", sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ds-color-bg-canvas);
+  color: var(--ds-color-fg-default);
+  font-family: var(--ds-font-family-sans);
+}

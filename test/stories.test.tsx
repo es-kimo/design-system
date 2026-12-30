@@ -1,0 +1,37 @@
+/**
+ * Every story is checked for accessibility violations and compared against its
+ * screenshot, in both color schemes. Components never need their own visual tests:
+ * adding a story is enough.
+ */
+import { composeStories } from '@storybook/react-vite';
+import axe from 'axe-core';
+import { describe, expect, test } from 'vitest';
+import { page } from 'vitest/browser';
+
+type StoryModule = Parameters<typeof composeStories>[0];
+type ComposedStory = { run: (context: { globals: { scheme: string } }) => Promise<void> };
+
+const modules = import.meta.glob<StoryModule>('../src/**/*.stories.tsx', { eager: true });
+
+for (const module of Object.values(modules)) {
+  describe(module.default.title as string, () => {
+    const stories = composeStories(module) as Record<string, ComposedStory>;
+    for (const [name, Story] of Object.entries(stories)) {
+      for (const scheme of ['light', 'dark']) {
+        test(`${name} (${scheme})`, async () => {
+          await Story.run({ globals: { scheme } });
+          await document.fonts.ready;
+
+          const { violations } = await axe.run(document.body, {
+            runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'],
+          });
+          expect(
+            violations.map(({ id, nodes }) => ({ id, nodes: nodes.map((n) => n.html) })),
+          ).toEqual([]);
+
+          await expect(page).toMatchScreenshot(`${module.default.title}-${name}-${scheme}`);
+        });
+      }
+    }
+  });
+}

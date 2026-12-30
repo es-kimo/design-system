@@ -1,0 +1,31 @@
+@layer ds.components {
+  .ds-field {
+    --ds-field-gap: var(--ds-space-1-5);
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--ds-field-gap);
+    font-family: var(--ds-font-family-sans);
+    font-size: var(--ds-font-size-sm);
+    line-height: var(--ds-font-leading-tight);
+  }
+
+  .ds-field-label {
+    color: var(--ds-color-fg-default);
+    font-weight: var(--ds-font-weight-medium);
+
+    &[data-disabled] {
+      color: var(--ds-color-fg-disabled);
+    }
+  }
+
+  .ds-field-description {
+    margin: 0;
+    color: var(--ds-color-fg-muted);
+  }
+
+  .ds-field-error {
+    color: var(--ds-color-danger-fg);
+  }
+}

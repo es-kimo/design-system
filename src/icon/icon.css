@@ -1,0 +1,5 @@
+@layer ds.components {
+  .ds-icon {
+    flex: none;
+  }
+}

@@ -1,0 +1,56 @@
+@layer ds.components {
+  .ds-input {
+    --ds-input-height: var(--ds-size-control-md);
+    --ds-input-padding: var(--ds-space-3);
+    --ds-input-radius: var(--ds-radius-md);
+    --ds-input-font-size: var(--ds-font-size-sm);
+
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--ds-input-height);
+    padding: 0 var(--ds-input-padding);
+    border: 1px solid var(--ds-color-border-strong);
+    border-radius: var(--ds-input-radius);
+    background-color: var(--ds-color-bg-surface);
+    color: var(--ds-color-fg-default);
+    font-family: var(--ds-font-family-sans);
+    font-size: var(--ds-input-font-size);
+    transition: border-color var(--ds-duration-fast) var(--ds-easing-standard);
+
+    &::placeholder {
+      color: var(--ds-color-fg-muted);
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: -1px;
+    }
+
+    &[data-size="sm"] {
+      --ds-input-height: var(--ds-size-control-sm);
+      --ds-input-padding: var(--ds-space-2);
+    }
+
+    &[data-size="lg"] {
+      --ds-input-height: var(--ds-size-control-lg);
+      --ds-input-padding: var(--ds-space-4);
+      --ds-input-font-size: var(--ds-font-size-md);
+    }
+
+    &[data-invalid] {
+      border-color: var(--ds-color-danger-solid);
+
+      &:focus-visible {
+        outline-color: var(--ds-color-danger-solid);
+      }
+    }
+
+    &[data-disabled] {
+      border-color: var(--ds-color-border-default);
+      background-color: var(--ds-color-bg-subtle);
+      color: var(--ds-color-fg-disabled);
+      cursor: not-allowed;
+    }
+  }
+}
