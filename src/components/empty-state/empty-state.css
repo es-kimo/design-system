@@ -1,0 +1,70 @@
+@layer ds.components {
+  .ds-empty-state {
+    --ds-empty-state-max-width: 24rem;
+    --ds-empty-state-padding: var(--ds-space-8);
+    --ds-empty-state-gap: var(--ds-space-2);
+    --ds-empty-state-icon-size: var(--ds-space-10);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-empty-state-gap);
+    box-sizing: border-box;
+    max-width: var(--ds-empty-state-max-width);
+    margin-inline: auto;
+    padding: var(--ds-empty-state-padding);
+    color: var(--ds-color-fg-default);
+    font-family: var(--ds-font-family-sans);
+    font-size: var(--ds-font-size-sm);
+    line-height: var(--ds-font-leading-normal);
+    text-align: center;
+
+    --_icon: var(--ds-color-fg-muted);
+
+    &[data-tone="accent"] {
+      --_icon: var(--ds-color-accent-fg);
+    }
+
+    &[data-tone="danger"] {
+      --_icon: var(--ds-color-danger-fg);
+    }
+
+    &[data-tone="success"] {
+      --_icon: var(--ds-color-success-fg);
+    }
+
+    &[data-tone="warning"] {
+      --_icon: var(--ds-color-warning-fg);
+    }
+  }
+
+  /* Icons are 1em, so the slot's font size is the icon size. */
+  .ds-empty-state-icon {
+    display: flex;
+    margin-block-end: var(--ds-empty-state-gap);
+    color: var(--_icon);
+    font-size: var(--ds-empty-state-icon-size);
+    line-height: 1;
+  }
+
+  .ds-empty-state-title {
+    margin: 0;
+    font-size: var(--ds-font-size-lg);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: var(--ds-font-leading-tight);
+  }
+
+  .ds-empty-state-description {
+    margin: 0;
+    color: var(--ds-color-fg-muted);
+  }
+
+  .ds-empty-state-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--ds-space-2);
+    margin-block-start: var(--ds-empty-state-gap);
+  }
+}
