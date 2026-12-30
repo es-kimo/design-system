@@ -7,5 +7,6 @@ export * from './components/dialog';
 export * from './components/empty-state';
 export * from './components/field';
 export * from './components/input';
+export * from './components/radio';
 export * from './components/skeleton';
 export * from './components/spinner';
