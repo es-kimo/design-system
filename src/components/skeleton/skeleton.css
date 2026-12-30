@@ -10,7 +10,7 @@
     height: var(--ds-skeleton-height);
     border-radius: var(--ds-skeleton-radius);
     background-color: var(--ds-color-bg-muted);
-    animation: ds-skeleton-pulse 2s var(--ds-easing-standard) infinite;
+    animation: ds-skeleton-pulse 2s var(--ds-easing-in-out) infinite;
 
     /*
      * The box is one line tall so the layout does not move when the text arrives; transparent

@@ -3,7 +3,11 @@
     --ds-input-height: var(--ds-size-control-md);
     --ds-input-padding: var(--ds-space-3);
     --ds-input-radius: var(--ds-radius-md);
-    --ds-input-font-size: var(--ds-font-size-sm);
+    /* 16px and up: iOS zooms the page when a smaller input takes focus. */
+    --ds-input-font-size: var(--ds-font-size-md);
+
+    --_ring: var(--ds-color-border-focus);
+    --_halo: var(--ds-color-accent-subtle-hover);
 
     box-sizing: border-box;
     width: 100%;
@@ -15,35 +19,37 @@
     color: var(--ds-color-fg-default);
     font-family: var(--ds-font-family-sans);
     font-size: var(--ds-input-font-size);
-    transition: border-color var(--ds-duration-fast) var(--ds-easing-standard);
+    transition-property: border-color, box-shadow;
+    transition-duration: var(--ds-duration-fast);
+    transition-timing-function: var(--ds-easing-out);
 
     &::placeholder {
-      color: var(--ds-color-fg-muted);
+      color: var(--ds-color-fg-subtle);
       opacity: 1;
     }
 
+    /* The outline replaces the border; the halo around it is decoration on top of that. */
     &:focus-visible {
-      outline: 2px solid var(--ds-color-border-focus);
+      outline: 2px solid var(--_ring);
       outline-offset: -1px;
+      box-shadow: 0 0 0 var(--ds-space-1) var(--_halo);
     }
 
     &[data-size="sm"] {
       --ds-input-height: var(--ds-size-control-sm);
-      --ds-input-padding: var(--ds-space-2);
+      --ds-input-font-size: var(--ds-font-size-sm);
     }
 
     &[data-size="lg"] {
       --ds-input-height: var(--ds-size-control-lg);
       --ds-input-padding: var(--ds-space-4);
-      --ds-input-font-size: var(--ds-font-size-md);
     }
 
     &[data-invalid] {
-      border-color: var(--ds-color-danger-solid);
+      --_ring: var(--ds-color-danger-fg);
+      --_halo: var(--ds-color-danger-subtle-hover);
 
-      &:focus-visible {
-        outline-color: var(--ds-color-danger-solid);
-      }
+      border-color: var(--ds-color-danger-fg);
     }
 
     &[data-disabled] {
@@ -51,6 +57,10 @@
       background-color: var(--ds-color-bg-subtle);
       color: var(--ds-color-fg-disabled);
       cursor: not-allowed;
+
+      &::placeholder {
+        color: var(--ds-color-fg-disabled);
+      }
     }
   }
 }

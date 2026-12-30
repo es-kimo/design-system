@@ -15,6 +15,7 @@ const card: React.CSSProperties = {
   padding: 'var(--ds-space-4)',
   border: '1px solid var(--ds-color-border-default)',
   borderRadius: 'var(--ds-radius-lg)',
+  background: 'var(--ds-color-bg-surface)',
   fontSize: 'var(--ds-font-size-sm)',
   lineHeight: 'var(--ds-font-leading-normal)',
 };

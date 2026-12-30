@@ -1,5 +1,5 @@
 import type { Preview } from '@storybook/react-vite';
-import '@fontsource-variable/inter';
+import '@fontsource-variable/pretendard';
 import '../src/generated/tokens.css';
 import './preview.css';
 

@@ -13,7 +13,7 @@
 
   .ds-field-label {
     color: var(--ds-color-fg-default);
-    font-weight: var(--ds-font-weight-medium);
+    font-weight: var(--ds-font-weight-semibold);
 
     &[data-disabled] {
       color: var(--ds-color-fg-disabled);
@@ -27,5 +27,6 @@
 
   .ds-field-error {
     color: var(--ds-color-danger-fg);
+    font-weight: var(--ds-font-weight-medium);
   }
 }
