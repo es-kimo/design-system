@@ -4,7 +4,7 @@
     --ds-button-padding: var(--ds-space-4);
     --ds-button-gap: var(--ds-space-2);
     --ds-button-radius: var(--ds-radius-md);
-    --ds-button-font-size: var(--ds-font-size-sm);
+    --ds-button-font-size: var(--ds-font-size-md);
 
     display: inline-flex;
     align-items: center;
@@ -19,16 +19,16 @@
     color: var(--_text);
     font-family: var(--ds-font-family-sans);
     font-size: var(--ds-button-font-size);
-    font-weight: var(--ds-font-weight-medium);
+    font-weight: var(--ds-font-weight-semibold);
     line-height: 1;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-    transition-property: background-color, border-color, color;
+    transition-property: background-color, border-color, color, scale;
     transition-duration: var(--ds-duration-fast);
-    transition-timing-function: var(--ds-easing-standard);
+    transition-timing-function: var(--ds-easing-out);
 
     &:focus-visible {
       outline: 2px solid var(--ds-color-border-focus);
@@ -38,12 +38,14 @@
     &[data-size="sm"] {
       --ds-button-height: var(--ds-size-control-sm);
       --ds-button-padding: var(--ds-space-3);
+      --ds-button-font-size: var(--ds-font-size-sm);
     }
 
     &[data-size="lg"] {
       --ds-button-height: var(--ds-size-control-lg);
       --ds-button-padding: var(--ds-space-5);
-      --ds-button-font-size: var(--ds-font-size-md);
+      --ds-button-radius: var(--ds-radius-lg);
+      --ds-button-font-size: var(--ds-font-size-lg);
     }
 
     &[data-tone="neutral"] {
@@ -115,11 +117,13 @@
       background-color: var(--_subtle);
     }
 
+    /* Filled with the surface so it still reads as a control on the canvas or a tinted box. */
     &[data-variant="outline"] {
       --_text: var(--_fg);
       --_bg-hover: var(--_subtle);
       --_bg-active: var(--_subtle-hover);
       border-color: var(--_border);
+      background-color: var(--ds-color-bg-surface);
     }
 
     &[data-variant="ghost"] {
@@ -138,12 +142,25 @@
       background-color: var(--_bg-active);
     }
 
-    &[data-disabled] {
-      cursor: not-allowed;
+    @media (prefers-reduced-motion: no-preference) {
+      &:active:not([data-disabled]) {
+        scale: 0.98;
+      }
     }
 
+    /* Disabled drops the tone: every variant of every tone looks equally unavailable. */
     &[data-disabled]:not([data-loading]) {
-      opacity: 0.5;
+      --_text: var(--ds-color-fg-disabled);
+      cursor: not-allowed;
+
+      &[data-variant="solid"],
+      &[data-variant="soft"] {
+        background-color: var(--ds-color-bg-muted);
+      }
+
+      &[data-variant="outline"] {
+        border-color: var(--ds-color-border-default);
+      }
     }
 
     /* The spinner is drawn on the button itself: no extra element, no layout shift. */

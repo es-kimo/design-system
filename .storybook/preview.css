@@ -1,8 +1,4 @@
-/* A bundled font keeps screenshots identical on every machine. */
-:root {
-  --ds-font-family-sans: "Inter Variable", sans-serif;
-}
-
+/* The first family of the token stack is bundled (see preview.ts), so screenshots match on every machine. */
 body {
   margin: 0;
   background-color: var(--ds-color-bg-canvas);

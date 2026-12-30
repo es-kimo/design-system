@@ -3,7 +3,7 @@
     position: fixed;
     inset: 0;
     background-color: var(--ds-color-overlay);
-    transition: opacity var(--ds-duration-normal) var(--ds-easing-standard);
+    transition: opacity var(--ds-duration-normal) var(--ds-easing-out);
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -15,7 +15,7 @@
     --ds-dialog-width: 28rem;
     --ds-dialog-margin: var(--ds-space-4);
     --ds-dialog-padding: var(--ds-space-6);
-    --ds-dialog-radius: var(--ds-radius-lg);
+    --ds-dialog-radius: var(--ds-radius-2xl);
 
     position: fixed;
     top: 50%;
@@ -32,11 +32,11 @@
     box-shadow: var(--ds-shadow-lg);
     color: var(--ds-color-fg-default);
     font-family: var(--ds-font-family-sans);
-    font-size: var(--ds-font-size-sm);
+    font-size: var(--ds-font-size-md);
     line-height: var(--ds-font-leading-normal);
     transition-property: opacity, scale;
     transition-duration: var(--ds-duration-normal);
-    transition-timing-function: var(--ds-easing-standard);
+    transition-timing-function: var(--ds-easing-out);
 
     &:focus-visible {
       outline: 2px solid var(--ds-color-border-focus);
@@ -52,9 +52,10 @@
 
   .ds-dialog-title {
     margin: 0;
-    font-size: var(--ds-font-size-lg);
-    font-weight: var(--ds-font-weight-semibold);
-    line-height: var(--ds-font-leading-tight);
+    font-size: var(--ds-font-size-xl);
+    font-weight: var(--ds-font-weight-bold);
+    line-height: var(--ds-font-leading-snug);
+    letter-spacing: var(--ds-font-tracking-snug);
   }
 
   .ds-dialog-description {

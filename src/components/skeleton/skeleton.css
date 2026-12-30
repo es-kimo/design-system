@@ -10,7 +10,7 @@
     height: var(--ds-skeleton-height);
     border-radius: var(--ds-skeleton-radius);
     background-color: var(--ds-color-bg-muted);
-    animation: ds-skeleton-pulse 2s var(--ds-easing-standard) infinite;
+    animation: ds-skeleton-pulse 2s var(--ds-easing-in-out) infinite;
 
     /*
      * The box is one line tall so the layout does not move when the text arrives; transparent
@@ -19,7 +19,7 @@
      */
     &[data-variant="text"] {
       --ds-skeleton-height: 1em;
-      --ds-skeleton-radius: var(--ds-radius-sm);
+      --ds-skeleton-radius: var(--ds-radius-xs);
       --_inset: calc((1lh - var(--ds-skeleton-height)) / 2);
 
       height: 1lh;

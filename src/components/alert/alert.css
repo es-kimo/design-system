@@ -1,8 +1,8 @@
 @layer ds.components {
   .ds-alert {
-    --ds-alert-padding: var(--ds-space-3) var(--ds-space-4);
+    --ds-alert-padding: var(--ds-space-4);
     --ds-alert-gap: var(--ds-space-3);
-    --ds-alert-radius: var(--ds-radius-md);
+    --ds-alert-radius: var(--ds-radius-lg);
     --ds-alert-font-size: var(--ds-font-size-sm);
     --ds-alert-icon-size: var(--ds-font-size-lg);
 
@@ -56,12 +56,16 @@
       --_border: var(--ds-color-warning-border);
     }
 
+    /* A tinted box always carries its hairline: the fill alone is too faint on the canvas. */
     &[data-variant="soft"] {
+      border-color: var(--_border);
       background-color: var(--_subtle);
     }
 
+    /* Same rule as an outline Button: filled with the surface, so it reads as a card on the canvas. */
     &[data-variant="outline"] {
       border-color: var(--_border);
+      background-color: var(--ds-color-bg-surface);
     }
   }
 

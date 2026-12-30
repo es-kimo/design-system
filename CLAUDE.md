@@ -34,6 +34,19 @@
 - 조정 가능한 치수는 루트에 `--ds-<component>-*` 변수로 선언하고 semantic 토큰을 참조한다.
 - 색은 semantic 토큰만 쓴다(primitive 직접 참조 금지). 다크 모드는 `light-dark()`가 처리하므로 컴포넌트에 다크 분기를 쓰지 않는다.
 
+## 디자인
+
+데이유즈(dayuse.kr)의 시각 언어를 일반화한 것이다. 브랜드는 primitive 값(슬레이트 중립색, 블루 600, Pretendard)에만 있고 semantic 이름과 컴포넌트는 브랜드를 모른다. 다른 프로젝트는 primitive나 `--ds-color-accent-*`만 덮어쓴다.
+
+- **면**: 캔버스(`bg.canvas`) 위에 표면(`bg.surface`) + 1px `border.default`. 그림자는 떠 있는 레이어(팝오버, 다이얼로그)에만 쓴다. 그라디언트와 색 있는 그림자는 쓰지 않는다.
+- **반경**: 컨트롤 `md`(lg 크기는 `lg`), 카드·알림 상자 `lg`, 다이얼로그·시트 `2xl`, 칩·아바타 `full`. 스케일 밖의 값을 만들지 않는다.
+- **크기**: 컨트롤 높이는 `size.control`(36/44/52) 하나로 통일해 버튼과 입력이 나란히 맞게 한다. 입력 글자는 md 이상에서 16px(iOS 확대 방지).
+- **글자**: 본문 400, 레이블·버튼 600, 제목 700 + `leading.snug` + `tracking.snug`. 글자색은 `fg.default` → `fg.muted` → `fg.subtle` 3단계이고, `fg.subtle`은 canvas/surface 위에서만 쓴다.
+- **톤**: 연한 면은 `subtle` 배경 + `border` + `fg` 글자. solid는 흰 글자와 4.5:1을 넘는 단계(accent 600, 상태색 700). `outline`은 `bg.surface`로 채운다.
+- **상태**: 포커스 = 2px `border.focus` 링(입력은 링이 테두리를 대신하고 옅은 halo가 붙는다) / 누름 = `scale: 0.98` / 비활성 = 톤을 버리고 `bg.muted` + `fg.disabled`.
+- **모션**: 기본은 `easing.out`(hover, 등장, 퇴장), 화면 안에서 움직이는 것은 `easing.in-out`. ease-in은 쓰지 않는다. hover·press는 `duration.fast`, 오버레이는 `duration.normal`.
+- **대비**: 글자 4.5:1, 컨트롤 경계(`border.strong`)와 포커스 링 3:1 이상. 토큰 값을 바꾸면 light/dark 양쪽에서 다시 계산한다.
+
 ## 테스트
 
 - 코드 테스트(`*.test.tsx`)는 **우리가 추가한 동작과 접근성 연결**만 다룬다. Base UI가 이미 보장하는 동작, 스타일, 스냅샷 DOM은 테스트하지 않는다. 컴포넌트당 보통 1~3개.
