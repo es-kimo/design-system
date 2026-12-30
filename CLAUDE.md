@@ -39,12 +39,12 @@
 브랜드는 primitive 값(슬레이트 중립색, 블루 600, Pretendard)에만 있고 semantic 이름과 컴포넌트는 브랜드를 모른다. 제품은 primitive나 `--ds-color-accent-*`만 덮어써서 자기 브랜드를 입힌다.
 
 - **기본값은 중립이다.** 한 제품에만 어울리는 강한 표현(큰 반경, 터치 전용 크기, 넉넉한 여백)은 기본값에 넣지 않는다. 그런 것은 제품이 `--ds-radius-*`, `--ds-size-control-*`, `--ds-<component>-*`를 덮어써서 만든다.
-- **면**: 캔버스(`bg.canvas`) 위에 표면(`bg.surface`) + 1px `border.default`. 그림자는 떠 있는 레이어(팝오버, 다이얼로그)에만 쓴다. 그라디언트와 색 있는 그림자는 쓰지 않는다.
-- **반경**: 컨트롤 `md`(8px), 카드·알림 상자 `lg`(12px), 다이얼로그·시트 `xl`(16px), 칩·아바타 `full`. 크기가 달라도 반경은 같다. 스케일 밖의 값을 만들지 않는다.
+- **면**: 캔버스(`bg.canvas`) 위에 표면(`bg.surface`) + 1px `border.default`. 그림자는 떠 있는 레이어에만 쓴다: 트리거에 붙는 것(팝오버, 메뉴, 셀렉트)은 `shadow.md`, 모달(다이얼로그, 시트)은 `shadow.lg`. 그라디언트와 색 있는 그림자는 쓰지 않는다.
+- **반경**: 체크박스 같은 작은 표시 `sm`(4px), 컨트롤 `md`(8px), 카드·알림 상자·팝오버·메뉴 `lg`(12px), 다이얼로그·시트 `xl`(16px), 칩·아바타 `full`. 크기가 달라도 반경은 같다. 스케일 밖의 값을 만들지 않는다.
 - **크기**: 컨트롤 높이는 `size.control`(32/40/48) 하나로 통일해 버튼과 입력이 나란히 맞게 한다. 입력 글자는 md 이상에서 16px(iOS 확대 방지).
 - **글자**: 본문 400, 레이블·버튼 600, 제목 700 + `leading.snug` + `tracking.snug`. 글자색은 `fg.default` → `fg.muted` → `fg.subtle` 3단계이고, `fg.subtle`은 canvas/surface 위에서만 쓴다.
 - **톤**: 연한 면은 `subtle` 배경 + `border` + `fg` 글자. solid는 흰 글자와 4.5:1을 넘는 단계(accent 600, 상태색 700). `outline`은 `bg.surface`로 채운다.
-- **상태**: 포커스 = 2px `border.focus` 링(입력은 링이 테두리를 대신하고 옅은 halo가 붙는다) / 누름 = `scale: 0.98` / 비활성 = 톤을 버리고 `bg.muted` + `fg.disabled`.
+- **상태**: 포커스 = 2px `border.focus` 링(입력은 링이 테두리를 대신하고 옅은 halo가 붙는다) / 누름 = `scale: 0.98` / 선택됨 = `accent.solid` 채움 + `accent.on-solid` 표시 / 비활성 = 톤을 버리고 `bg.muted` + `fg.disabled`.
 - **모션**: 기본은 `easing.out`(hover, 등장, 퇴장), 화면 안에서 움직이는 것은 `easing.in-out`. ease-in은 쓰지 않는다. hover·press는 `duration.fast`, 오버레이는 `duration.normal`.
 - **대비**: 글자 4.5:1, 컨트롤 경계(`border.strong`)와 포커스 링 3:1 이상. 토큰 값을 바꾸면 light/dark 양쪽에서 다시 계산한다.
 
@@ -53,6 +53,7 @@
 - 코드 테스트(`*.test.tsx`)는 **우리가 추가한 동작과 접근성 연결**만 다룬다. Base UI가 이미 보장하는 동작, 스타일, 스냅샷 DOM은 테스트하지 않는다. 컴포넌트당 보통 1~3개.
 - 디자인 검증은 스토리 스크린샷뿐이다. 컴포넌트별 시각 테스트 코드를 따로 쓰지 않는다.
 - 스크린샷이 바뀌면 의도한 변경인지 이미지를 직접 확인한 뒤 `pnpm test:update`로 갱신하고, PR 본문에 무엇이 왜 바뀌었는지 적는다.
+- `test:update`는 허용 오차(0.2%) 안의 변화를 일치로 보고 기준 이미지를 다시 쓰지 않는다. 스타일을 고친 뒤에는 해당 스토리의 png를 지우고 새로 만들어야 이미지가 코드와 맞는다.
 
 ## 스토리
 
