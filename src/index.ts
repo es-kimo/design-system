@@ -2,6 +2,7 @@ import './generated/tokens.css';
 
 export * from './components/alert';
 export * from './components/button';
+export * from './components/checkbox';
 export * from './components/dialog';
 export * from './components/empty-state';
 export * from './components/field';
