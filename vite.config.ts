@@ -33,7 +33,16 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
-            provider: playwright(),
+            // Text must rasterize the same on every Linux machine or screenshots drift.
+            provider: playwright({
+              launchOptions: {
+                args: [
+                  '--font-render-hinting=none',
+                  '--disable-lcd-text',
+                  '--disable-font-subpixel-positioning',
+                ],
+              },
+            }),
             instances: [{ browser: 'chromium' }],
             viewport: { width: 800, height: 480 },
             screenshotFailures: false,
