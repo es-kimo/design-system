@@ -1,0 +1,35 @@
+@layer ds.components {
+  /* One drawing for every spinner: the standalone element and a loading Button's ::after. */
+  .ds-spinner,
+  .ds-button[data-loading]::after {
+    --ds-spinner-size: 1em;
+    --ds-spinner-thickness: 2px;
+
+    width: var(--ds-spinner-size);
+    height: var(--ds-spinner-size);
+    border: var(--ds-spinner-thickness) solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: var(--ds-radius-full);
+    animation: ds-spin 0.6s linear infinite;
+  }
+
+  .ds-spinner {
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    vertical-align: -0.125em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-spinner,
+    .ds-button[data-loading]::after {
+      animation-duration: 2s;
+    }
+  }
+
+  @keyframes ds-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+}

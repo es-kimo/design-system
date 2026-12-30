@@ -152,30 +152,14 @@
       color: transparent;
       cursor: progress;
 
+      /* Drawn by spinner.css; only the placement and the color the text gave up are set here. */
       &::after {
         content: "";
         position: absolute;
         inset: 0;
-        width: 1em;
-        height: 1em;
         margin: auto;
-        border: 2px solid var(--_text);
-        border-inline-end-color: transparent;
-        border-radius: var(--ds-radius-full);
-        animation: ds-spin 0.6s linear infinite;
+        color: var(--_text);
       }
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .ds-button[data-loading]::after {
-      animation-duration: 2s;
-    }
-  }
-
-  @keyframes ds-spin {
-    to {
-      rotate: 1turn;
     }
   }
 }

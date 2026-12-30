@@ -1,5 +1,6 @@
 import { Button as BaseButton } from '@base-ui/react/button';
 import { cx } from '../../utils/class-name';
+import '../spinner/spinner.css';
 import './button.css';
 
 export interface RootProps extends BaseButton.Props {
