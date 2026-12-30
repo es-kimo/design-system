@@ -3,4 +3,3 @@ dist
 storybook-static
 src/generated
 .vitest
-.storybook/storybook.lock
