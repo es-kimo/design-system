@@ -19,7 +19,7 @@
      */
     &[data-variant="text"] {
       --ds-skeleton-height: 1em;
-      --ds-skeleton-radius: var(--ds-radius-xs);
+      --ds-skeleton-radius: var(--ds-radius-sm);
       --_inset: calc((1lh - var(--ds-skeleton-height)) / 2);
 
       height: 1lh;

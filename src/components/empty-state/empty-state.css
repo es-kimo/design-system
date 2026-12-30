@@ -5,7 +5,7 @@
     --ds-empty-state-gap: var(--ds-space-2);
     --ds-empty-state-icon-size: var(--ds-space-8);
     --ds-empty-state-icon-padding: var(--ds-space-4);
-    --ds-empty-state-icon-radius: var(--ds-radius-xl);
+    --ds-empty-state-icon-radius: var(--ds-radius-lg);
 
     display: flex;
     flex-direction: column;

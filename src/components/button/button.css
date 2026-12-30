@@ -4,7 +4,7 @@
     --ds-button-padding: var(--ds-space-4);
     --ds-button-gap: var(--ds-space-2);
     --ds-button-radius: var(--ds-radius-md);
-    --ds-button-font-size: var(--ds-font-size-md);
+    --ds-button-font-size: var(--ds-font-size-sm);
 
     display: inline-flex;
     align-items: center;
@@ -38,14 +38,12 @@
     &[data-size="sm"] {
       --ds-button-height: var(--ds-size-control-sm);
       --ds-button-padding: var(--ds-space-3);
-      --ds-button-font-size: var(--ds-font-size-sm);
     }
 
     &[data-size="lg"] {
       --ds-button-height: var(--ds-size-control-lg);
       --ds-button-padding: var(--ds-space-5);
-      --ds-button-radius: var(--ds-radius-lg);
-      --ds-button-font-size: var(--ds-font-size-lg);
+      --ds-button-font-size: var(--ds-font-size-md);
     }
 
     &[data-tone="neutral"] {

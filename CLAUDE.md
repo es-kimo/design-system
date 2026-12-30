@@ -38,9 +38,11 @@
 
 데이유즈(dayuse.kr)의 시각 언어를 일반화한 것이다. 브랜드는 primitive 값(슬레이트 중립색, 블루 600, Pretendard)에만 있고 semantic 이름과 컴포넌트는 브랜드를 모른다. 다른 프로젝트는 primitive나 `--ds-color-accent-*`만 덮어쓴다.
 
+- **기본값은 중립이다.** 한 제품에만 어울리는 강한 표현(큰 반경, 터치 전용 크기, 넉넉한 여백)은 기본값에 넣지 않는다. 그런 것은 제품이 `--ds-radius-*`, `--ds-size-control-*`, `--ds-<component>-*`를 덮어써서 만든다.
+
 - **면**: 캔버스(`bg.canvas`) 위에 표면(`bg.surface`) + 1px `border.default`. 그림자는 떠 있는 레이어(팝오버, 다이얼로그)에만 쓴다. 그라디언트와 색 있는 그림자는 쓰지 않는다.
-- **반경**: 컨트롤 `md`(lg 크기는 `lg`), 카드·알림 상자 `lg`, 다이얼로그·시트 `2xl`, 칩·아바타 `full`. 스케일 밖의 값을 만들지 않는다.
-- **크기**: 컨트롤 높이는 `size.control`(36/44/52) 하나로 통일해 버튼과 입력이 나란히 맞게 한다. 입력 글자는 md 이상에서 16px(iOS 확대 방지).
+- **반경**: 컨트롤 `md`(8px), 카드·알림 상자 `lg`(12px), 다이얼로그·시트 `xl`(16px), 칩·아바타 `full`. 크기가 달라도 반경은 같다. 스케일 밖의 값을 만들지 않는다.
+- **크기**: 컨트롤 높이는 `size.control`(32/40/48) 하나로 통일해 버튼과 입력이 나란히 맞게 한다. 입력 글자는 md 이상에서 16px(iOS 확대 방지).
 - **글자**: 본문 400, 레이블·버튼 600, 제목 700 + `leading.snug` + `tracking.snug`. 글자색은 `fg.default` → `fg.muted` → `fg.subtle` 3단계이고, `fg.subtle`은 canvas/surface 위에서만 쓴다.
 - **톤**: 연한 면은 `subtle` 배경 + `border` + `fg` 글자. solid는 흰 글자와 4.5:1을 넘는 단계(accent 600, 상태색 700). `outline`은 `bg.surface`로 채운다.
 - **상태**: 포커스 = 2px `border.focus` 링(입력은 링이 테두리를 대신하고 옅은 halo가 붙는다) / 누름 = `scale: 0.98` / 비활성 = 톤을 버리고 `bg.muted` + `fg.disabled`.

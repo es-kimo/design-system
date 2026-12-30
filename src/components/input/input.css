@@ -1,7 +1,7 @@
 @layer ds.components {
   .ds-input {
     --ds-input-height: var(--ds-size-control-md);
-    --ds-input-padding: var(--ds-space-4);
+    --ds-input-padding: var(--ds-space-3);
     --ds-input-radius: var(--ds-radius-md);
     /* 16px and up: iOS zooms the page when a smaller input takes focus. */
     --ds-input-font-size: var(--ds-font-size-md);
@@ -37,13 +37,12 @@
 
     &[data-size="sm"] {
       --ds-input-height: var(--ds-size-control-sm);
-      --ds-input-padding: var(--ds-space-3);
       --ds-input-font-size: var(--ds-font-size-sm);
     }
 
     &[data-size="lg"] {
       --ds-input-height: var(--ds-size-control-lg);
-      --ds-input-radius: var(--ds-radius-lg);
+      --ds-input-padding: var(--ds-space-4);
     }
 
     &[data-invalid] {

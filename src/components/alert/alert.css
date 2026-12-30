@@ -1,6 +1,6 @@
 @layer ds.components {
   .ds-alert {
-    --ds-alert-padding: var(--ds-space-4);
+    --ds-alert-padding: var(--ds-space-3) var(--ds-space-4);
     --ds-alert-gap: var(--ds-space-3);
     --ds-alert-radius: var(--ds-radius-lg);
     --ds-alert-font-size: var(--ds-font-size-sm);
