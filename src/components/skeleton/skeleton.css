@@ -1,0 +1,43 @@
+@layer ds.components {
+  .ds-skeleton {
+    --ds-skeleton-width: 100%;
+    --ds-skeleton-height: var(--ds-space-16);
+    --ds-skeleton-radius: var(--ds-radius-md);
+
+    display: block;
+    box-sizing: border-box;
+    width: var(--ds-skeleton-width);
+    height: var(--ds-skeleton-height);
+    border-radius: var(--ds-skeleton-radius);
+    background-color: var(--ds-color-bg-muted);
+    animation: ds-skeleton-pulse 2s var(--ds-easing-standard) infinite;
+
+    /*
+     * The box is one line tall so the layout does not move when the text arrives; transparent
+     * block borders inset the painted bar to `--ds-skeleton-height`. The vertical radius is grown
+     * by the border width so the bar itself ends up with `--ds-skeleton-radius` corners.
+     */
+    &[data-variant="text"] {
+      --ds-skeleton-height: 1em;
+      --ds-skeleton-radius: var(--ds-radius-sm);
+      --_inset: calc((1lh - var(--ds-skeleton-height)) / 2);
+
+      height: 1lh;
+      border-block: var(--_inset) solid transparent;
+      border-radius: var(--ds-skeleton-radius) / calc(var(--ds-skeleton-radius) + var(--_inset));
+      background-clip: padding-box;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-skeleton {
+      animation: none;
+    }
+  }
+
+  @keyframes ds-skeleton-pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+}
