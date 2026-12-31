@@ -1,0 +1,124 @@
+@layer ds.components {
+  .ds-pagination {
+    --ds-pagination-size: var(--ds-size-control-md);
+    --ds-pagination-gap: var(--ds-space-1);
+    --ds-pagination-radius: var(--ds-radius-md);
+    --ds-pagination-font-size: var(--ds-font-size-md);
+    --ds-pagination-icon-size: var(--ds-size-icon-md);
+
+    color: var(--ds-color-fg-default);
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--ds-pagination-font-size);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+
+    &[data-size="sm"] {
+      --ds-pagination-size: var(--ds-size-control-sm);
+      --ds-pagination-font-size: var(--ds-font-size-sm);
+    }
+
+    &[data-size="lg"] {
+      --ds-pagination-size: var(--ds-size-control-lg);
+      --ds-pagination-font-size: var(--ds-font-size-lg);
+    }
+  }
+
+  /* Only lays the cells out in a row; where the row sits is for whoever uses it. */
+  .ds-pagination-list {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-pagination-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-pagination-item {
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+
+  .ds-pagination-link {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--ds-pagination-size);
+    height: var(--ds-pagination-size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--ds-pagination-radius);
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    /* Buttons reset it, and `font` does not carry it. */
+    letter-spacing: inherit;
+    font-weight: var(--ds-font-weight-medium);
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: background-color, scale;
+    transition-duration: var(--ds-duration-fast);
+    transition-timing-function: var(--ds-easing-out);
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+
+    & > .ds-icon {
+      color: var(--ds-color-fg-muted);
+      font-size: var(--ds-pagination-icon-size);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-current]) {
+        background-color: var(--ds-color-bg-subtle);
+      }
+    }
+
+    &:active:not([data-disabled], [data-current]) {
+      background-color: var(--ds-color-bg-muted);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:active:not([data-disabled]) {
+        scale: 0.97;
+      }
+    }
+
+    /* A tinted face, not a filled one: the filled thing on a screen is its main action. */
+    &[data-current] {
+      background-color: var(--ds-color-accent-subtle);
+      color: var(--ds-color-accent-fg);
+      font-weight: var(--ds-font-weight-bold);
+    }
+
+    /* The end of the pages: the arrow keeps its place so the row does not shift, and only fades. */
+    &[data-disabled] {
+      cursor: not-allowed;
+
+      & > .ds-icon {
+        color: var(--ds-color-fg-disabled);
+      }
+    }
+  }
+
+  .ds-pagination-ellipsis {
+    /* Three dots have to read at a glance, so they are drawn as a mark. */
+    --ds-icon-stroke: var(--ds-stroke-mark);
+
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--ds-pagination-size);
+    height: var(--ds-pagination-size);
+    color: var(--ds-color-fg-subtle);
+    font-size: var(--ds-pagination-icon-size);
+  }
+}

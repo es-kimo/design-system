@@ -1,17 +1,21 @@
 import { Fieldset } from '@base-ui/react/fieldset';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { type ReactNode, useId, useRef, useState } from 'react';
+import { Accordion } from '../components/accordion';
 import { AlertDialog } from '../components/alert-dialog';
 import { Badge } from '../components/badge';
 import { Button } from '../components/button';
-import { Checkbox } from '../components/checkbox';
+import { Checkbox, CheckboxGroup } from '../components/checkbox';
 import { Combobox } from '../components/combobox';
 import { Drawer } from '../components/drawer';
 import { EmptyState } from '../components/empty-state';
 import { Field } from '../components/field';
+import { Fieldset as FieldGroup } from '../components/fieldset';
 import { Input } from '../components/input';
 import { Menu } from '../components/menu';
 import { NumberField } from '../components/number-field';
+import { Pagination } from '../components/pagination';
+import { pageCells } from '../components/pagination/page-cells';
 import { PasswordField } from '../components/password-field';
 import { Popover } from '../components/popover';
 import { Progress } from '../components/progress';
@@ -22,6 +26,7 @@ import { Switch } from '../components/switch';
 import { Tabs } from '../components/tabs';
 import { Textarea } from '../components/textarea';
 import { Toast } from '../components/toast';
+import { Toggle, ToggleGroup } from '../components/toggle';
 import {
   BellIcon,
   CheckIcon,
@@ -1079,3 +1084,317 @@ export const Settings: Story = {
     </div>
   ),
 };
+
+const topics = ['전체', '정산', '모임', '계정'] as const;
+const answers = [
+  {
+    topic: '정산',
+    question: '받을 때 수수료가 있나요?',
+    answer: '받는 쪽은 언제나 무료예요. 보내는 쪽만 다른 은행으로 보낼 때 한 번에 500원이 들어요.',
+  },
+  {
+    topic: '정산',
+    question: '정산을 잘못 보냈어요',
+    answer:
+      '아직 아무도 보내지 않았다면 정산 상세에서 지우고 다시 만들 수 있어요. 누가 이미 보냈다면 금액만 고칠 수 있어요.',
+  },
+  {
+    topic: '모임',
+    question: '모임을 지우면 어떻게 되나요?',
+    answer: '모임의 정산과 받은 기록이 함께 사라져요. 지운 뒤에는 되돌릴 수 없어요.',
+  },
+  {
+    topic: '모임',
+    question: '멤버를 내보낼 수 있나요?',
+    answer: '모임장은 멤버 목록에서 내보낼 수 있어요. 이미 보낸 정산은 그대로 남아요.',
+  },
+  {
+    topic: '계정',
+    question: '받을 계좌를 바꾸고 싶어요',
+    answer: '내 정보의 받을 계좌에서 바꿀 수 있어요. 이미 보낸 요청에는 예전 계좌가 그대로 보여요.',
+  },
+  {
+    topic: '계정',
+    question: '알림이 오지 않아요',
+    answer:
+      '내 정보에서 알림 받기가 켜져 있는지 봐 주세요. 꺼져 있다면 휴대폰 설정에서도 허용해야 해요.',
+  },
+  {
+    topic: '정산',
+    question: '정산 금액을 고칠 수 있나요?',
+    answer: '정산 상세에서 고칠 수 있어요. 이미 보낸 사람에게는 차액만 다시 요청돼요.',
+  },
+  {
+    topic: '정산',
+    question: '마감이 지나면 어떻게 되나요?',
+    answer: '아직 보내지 않은 멤버에게 알림이 한 번 더 가요. 정산은 닫히지 않아요.',
+  },
+  {
+    topic: '정산',
+    question: '보낸 돈을 돌려받을 수 있나요?',
+    answer: '받은 사람이 돌려보내기를 눌러야 해요. 정산 상세에서 요청할 수 있어요.',
+  },
+  {
+    topic: '모임',
+    question: '모임장을 바꿀 수 있나요?',
+    answer: '멤버 목록에서 다른 멤버를 모임장으로 정할 수 있어요. 모임장은 한 명이에요.',
+  },
+  {
+    topic: '모임',
+    question: '모임에는 몇 명까지 들어오나요?',
+    answer: '2명부터 30명까지예요.',
+  },
+  {
+    topic: '계정',
+    question: '탈퇴하면 기록이 남나요?',
+    answer: '내가 보낸 정산은 다른 멤버의 내역에 남아요. 내 정보와 계좌는 바로 지워져요.',
+  },
+];
+const perPage = 5;
+
+/**
+ * Answers that are looked up, not read through: a band of toggles narrows the same list, each
+ * answer stays folded until it is asked for, and the pages are numbered because a question has
+ * a place to come back to.
+ */
+function HelpScreen() {
+  const [topic, setTopic] = useState<string>(topics[0]);
+  const [page, setPage] = useState(1);
+  const [open, setOpen] = useState<string[]>([answers[0].question]);
+  const found = answers.filter((answer) => topic === topics[0] || answer.topic === topic);
+  const last = Math.max(1, Math.ceil(found.length / perPage));
+  const turn = (next: number) => {
+    setPage(next);
+    setOpen([]);
+  };
+  return (
+    <div className="screen">
+      <header className="screen-head">
+        <IconButton label="뒤로">
+          <ChevronLeftIcon />
+        </IconButton>
+        <h1>도움말</h1>
+      </header>
+      <main className="screen-body">
+        <div className="screen-filter">
+          <ToggleGroup.Root
+            aria-label="질문 종류"
+            value={[topic]}
+            onValueChange={([next]) => {
+              // One of them is always chosen: pressing the chosen one again changes nothing.
+              if (!next) return;
+              setTopic(next);
+              turn(1);
+            }}
+          >
+            {topics.map((name) => (
+              <Toggle.Root key={name} value={name}>
+                {name}
+              </Toggle.Root>
+            ))}
+          </ToggleGroup.Root>
+        </div>
+        <Accordion.Root
+          className="screen-list"
+          value={open}
+          onValueChange={(value) => setOpen(value as string[])}
+        >
+          {found.slice((page - 1) * perPage, page * perPage).map(({ question, answer }) => (
+            <Accordion.Item key={question} value={question}>
+              <Accordion.Header>
+                <Accordion.Trigger>
+                  {question}
+                  <ChevronDownIcon />
+                </Accordion.Trigger>
+              </Accordion.Header>
+              <Accordion.Panel>{answer}</Accordion.Panel>
+            </Accordion.Item>
+          ))}
+        </Accordion.Root>
+        {last > 1 && (
+          <Pagination.Root aria-label="쪽 이동" size="sm" className="screen-pages">
+            <Pagination.List>
+              <Pagination.Item>
+                <Pagination.Previous
+                  render={<button type="button" />}
+                  aria-label="이전 쪽"
+                  disabled={page === 1}
+                  onClick={() => turn(page - 1)}
+                >
+                  <ChevronLeftIcon />
+                </Pagination.Previous>
+              </Pagination.Item>
+              {pageCells(page, last).map((cell) => (
+                <Pagination.Item key={cell}>
+                  {typeof cell === 'number' ? (
+                    <Pagination.Link
+                      render={<button type="button" />}
+                      current={cell === page}
+                      onClick={() => turn(cell)}
+                    >
+                      {cell}
+                    </Pagination.Link>
+                  ) : (
+                    <Pagination.Ellipsis />
+                  )}
+                </Pagination.Item>
+              ))}
+              <Pagination.Item>
+                <Pagination.Next
+                  render={<button type="button" />}
+                  aria-label="다음 쪽"
+                  disabled={page === last}
+                  onClick={() => turn(page + 1)}
+                >
+                  <ChevronRightIcon />
+                </Pagination.Next>
+              </Pagination.Item>
+            </Pagination.List>
+          </Pagination.Root>
+        )}
+        <div className="screen-band" />
+        <div className="screen-list">
+          <a className="screen-row" href="#ask">
+            <div className="screen-row-main">
+              <div className="screen-row-label">찾는 답이 없나요?</div>
+              <div className="screen-row-meta">1:1 문의로 물어보세요.</div>
+            </div>
+            <span className="screen-chevron">
+              <ChevronRightIcon />
+            </span>
+          </a>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export const Help: Story = { render: () => <HelpScreen /> };
+
+const accountBanks = ['카카오뱅크', '토스뱅크', '국민은행', '신한은행', '우리은행'];
+const terms = [
+  { value: 'service', label: '서비스 이용약관', required: true },
+  { value: 'privacy', label: '개인정보 수집·이용', required: true },
+  { value: 'marketing', label: '마케팅 정보 받기', required: false },
+];
+
+/**
+ * Fields that belong together share one name and stand close; the sets stand apart. Terms put
+ * "agree to all" on top, and the foot says what is still missing until the required ones are in.
+ */
+function AccountScreen() {
+  const [agreed, setAgreed] = useState(['service']);
+  const ready = terms.every((term) => !term.required || agreed.includes(term.value));
+  return (
+    <div className="screen">
+      <header className="screen-head">
+        <IconButton label="뒤로">
+          <ChevronLeftIcon />
+        </IconButton>
+        <h1>계좌 등록</h1>
+      </header>
+      <main className="screen-body">
+        <form className="screen-form">
+          <FieldGroup.Root>
+            <FieldGroup.Legend>받을 계좌</FieldGroup.Legend>
+            <Select.Root defaultValue={accountBanks[0]}>
+              <Select.Trigger aria-label="은행">
+                <Select.Value />
+                <Select.Icon>
+                  <ChevronDownIcon />
+                </Select.Icon>
+              </Select.Trigger>
+              <Select.Portal>
+                <Select.Positioner sideOffset={4} alignItemWithTrigger={false}>
+                  <Select.Popup>
+                    <Select.List>
+                      {accountBanks.map((bank) => (
+                        <Select.Item key={bank} value={bank}>
+                          <Select.ItemText>{bank}</Select.ItemText>
+                          <Select.ItemIndicator>
+                            <CheckIcon />
+                          </Select.ItemIndicator>
+                        </Select.Item>
+                      ))}
+                    </Select.List>
+                  </Select.Popup>
+                </Select.Positioner>
+              </Select.Portal>
+            </Select.Root>
+            <Field.Root>
+              <Input.Root
+                className="screen-digits"
+                aria-label="계좌 번호"
+                inputMode="numeric"
+                placeholder="계좌 번호"
+              />
+              <Field.Description>정산을 받을 계좌예요. 나중에 바꿀 수 있어요.</Field.Description>
+            </Field.Root>
+          </FieldGroup.Root>
+          <Field.Root name="split">
+            <FieldGroup.Root render={<RadioGroup.Root defaultValue="even" />}>
+              <FieldGroup.Legend>정산 방식</FieldGroup.Legend>
+              {splits.map(({ value, label }) => (
+                <Field.Item key={value}>
+                  <Field.Label className="screen-pick">
+                    <Radio.Root value={value}>
+                      <Radio.Indicator />
+                    </Radio.Root>
+                    {label}
+                  </Field.Label>
+                </Field.Item>
+              ))}
+            </FieldGroup.Root>
+          </Field.Root>
+          <FieldGroup.Root
+            className="screen-terms"
+            render={
+              <CheckboxGroup.Root
+                value={agreed}
+                onValueChange={setAgreed}
+                allValues={terms.map((term) => term.value)}
+              />
+            }
+          >
+            <FieldGroup.Legend>약관</FieldGroup.Legend>
+            {/* biome-ignore lint/a11y/noLabelWithoutControl: Checkbox.Root is the control. */}
+            <label className="screen-term-check" data-all>
+              <Checkbox.Root parent>
+                <Checkbox.Indicator />
+              </Checkbox.Root>
+              전체 동의
+            </label>
+            <div className="screen-terms-rule" />
+            {terms.map(({ value, label, required }) => (
+              <div key={value} className="screen-term">
+                {/* biome-ignore lint/a11y/noLabelWithoutControl: Checkbox.Root is the control. */}
+                <label className="screen-term-check">
+                  <Checkbox.Root value={value}>
+                    <Checkbox.Indicator />
+                  </Checkbox.Root>
+                  <span>
+                    {label} <span className="screen-term-kind">{required ? '필수' : '선택'}</span>
+                  </span>
+                </label>
+                <a
+                  className="screen-term-more"
+                  href={`#${value}`}
+                  aria-label={`${label} 전문 보기`}
+                >
+                  <ChevronRightIcon />
+                </a>
+              </div>
+            ))}
+          </FieldGroup.Root>
+        </form>
+      </main>
+      <footer className="screen-foot screen-actions">
+        <Button.Root size="lg" disabled={!ready}>
+          {ready ? '등록하기' : '필수 항목에 동의하면 등록할 수 있어요'}
+        </Button.Root>
+      </footer>
+    </div>
+  );
+}
+
+export const Account: Story = { render: () => <AccountScreen /> };
