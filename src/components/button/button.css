@@ -6,7 +6,7 @@
     --ds-button-radius: var(--ds-radius-md);
     --ds-button-font-size: var(--ds-font-size-sm);
     /* An icon is a step larger than the label beside it, so its thin line holds up. */
-    --ds-button-icon-size: var(--ds-font-size-lg);
+    --ds-button-icon-size: var(--ds-size-icon-md);
 
     display: inline-flex;
     align-items: center;
@@ -45,13 +45,13 @@
     &[data-size="sm"] {
       --ds-button-height: var(--ds-size-control-sm);
       --ds-button-padding: var(--ds-space-3);
-      --ds-button-icon-size: var(--ds-font-size-md);
+      --ds-button-icon-size: var(--ds-size-icon-sm);
     }
 
     &[data-size="lg"] {
       --ds-button-height: var(--ds-size-control-lg);
       --ds-button-padding: var(--ds-space-5);
-      --ds-button-font-size: var(--ds-font-size-md);
+      --ds-button-font-size: var(--ds-font-size-lg);
     }
 
     &[data-tone="neutral"] {

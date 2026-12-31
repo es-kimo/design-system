@@ -78,6 +78,13 @@
       "sm": { "$value": { "value": 2.25, "unit": "rem" } },
       "md": { "$value": { "value": 3, "unit": "rem" } },
       "lg": { "$value": { "value": 3.25, "unit": "rem" } }
+    },
+    "icon": {
+      "$type": "dimension",
+      "sm": { "$value": { "value": 1, "unit": "rem" } },
+      "md": { "$value": { "value": 1.125, "unit": "rem" } },
+      "lg": { "$value": { "value": 1.5, "unit": "rem" } },
+      "xl": { "$value": { "value": 2, "unit": "rem" } }
     }
   },
   "stroke": {

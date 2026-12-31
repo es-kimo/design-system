@@ -62,7 +62,7 @@
 
   .ds-empty-state-title {
     margin: 0;
-    font-size: var(--ds-font-size-lg);
+    font-size: var(--ds-font-size-xl);
     font-weight: var(--ds-font-weight-semibold);
     line-height: var(--ds-font-leading-snug);
     letter-spacing: var(--ds-font-tracking-tight);

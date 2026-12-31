@@ -84,7 +84,7 @@
       --ds-icon-stroke: var(--ds-stroke-mark);
 
       flex: none;
-      font-size: var(--ds-font-size-lg);
+      font-size: var(--ds-size-icon-md);
     }
   }
 

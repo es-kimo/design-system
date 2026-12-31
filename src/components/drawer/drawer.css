@@ -89,7 +89,7 @@
 
   .ds-drawer-title {
     margin: 0;
-    font-size: var(--ds-font-size-xl);
+    font-size: var(--ds-font-size-2xl);
     font-weight: var(--ds-font-weight-bold);
     line-height: var(--ds-font-leading-snug);
     letter-spacing: var(--ds-font-tracking-tight);

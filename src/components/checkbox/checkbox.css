@@ -54,12 +54,12 @@
 
     &[data-size="sm"] {
       --ds-checkbox-size: calc(var(--ds-space-4) + var(--ds-space-0-5));
-      --ds-checkbox-icon-size: var(--ds-font-size-xs);
+      --ds-checkbox-icon-size: var(--ds-font-size-2xs);
     }
 
     &[data-size="lg"] {
       --ds-checkbox-size: calc(var(--ds-space-6) + var(--ds-space-0-5));
-      --ds-checkbox-icon-size: var(--ds-font-size-md);
+      --ds-checkbox-icon-size: var(--ds-font-size-lg);
     }
 
     &[data-invalid] {

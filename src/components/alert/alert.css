@@ -4,7 +4,7 @@
     --ds-alert-gap: var(--ds-space-3);
     --ds-alert-radius: var(--ds-radius-lg);
     --ds-alert-font-size: var(--ds-font-size-sm);
-    --ds-alert-icon-size: var(--ds-font-size-lg);
+    --ds-alert-icon-size: var(--ds-size-icon-md);
 
     --_line: calc(var(--ds-alert-font-size) * var(--ds-font-leading-normal));
 

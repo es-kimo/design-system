@@ -5,7 +5,7 @@
     --ds-textarea-padding-inline: var(--ds-space-3);
     --ds-textarea-radius: var(--ds-radius-md);
     /* 16px and up: iOS zooms the page when a smaller input takes focus. */
-    --ds-textarea-font-size: var(--ds-font-size-md);
+    --ds-textarea-font-size: var(--ds-font-size-lg);
 
     display: block;
     min-height: var(--ds-textarea-min-height);

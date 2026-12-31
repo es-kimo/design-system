@@ -5,7 +5,7 @@ const meta = { title: 'Spinner', component: Spinner.Root } satisfies Meta<typeof
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const sizes = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'] as const;
+const sizes = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] as const;
 const tones = ['neutral', 'accent', 'danger', 'success', 'warning'] as const;
 const row = { display: 'flex', alignItems: 'center', gap: 24, padding: 12 };
 

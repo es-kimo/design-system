@@ -4,7 +4,7 @@
     --ds-input-padding: calc(var(--ds-space-3) + var(--ds-space-0-5));
     --ds-input-radius: var(--ds-radius-md);
     /* 16px and up: iOS zooms the page when a smaller input takes focus. */
-    --ds-input-font-size: var(--ds-font-size-md);
+    --ds-input-font-size: var(--ds-font-size-lg);
 
     height: var(--ds-input-height);
     padding: 0 var(--ds-input-padding);
