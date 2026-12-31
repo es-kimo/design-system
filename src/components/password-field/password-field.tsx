@@ -29,7 +29,8 @@ export type ToggleProps = BasePasswordField.Toggle.Props;
 
 /**
  * Base UI keeps the value and the focus across a toggle; the caret is added here. Switching an
- * input's `type` may send the caret back to the start, so it is put back once the type changes.
+ * input's `type` sends the caret back to the start in some browsers, so it is put back once the
+ * type has changed.
  */
 export function Toggle({ className, onClickCapture, ...props }: ToggleProps) {
   return (
@@ -51,6 +52,8 @@ function keepCaret(toggle: Element) {
   const { selectionStart, selectionEnd, selectionDirection } = input;
   const observer = new MutationObserver(() => {
     observer.disconnect();
+    // The caret is lost when the input is next laid out, not when the attribute is set (Chrome 153).
+    input.getBoundingClientRect();
     input.setSelectionRange(selectionStart, selectionEnd, selectionDirection ?? undefined);
   });
   observer.observe(input, { attributes: true, attributeFilter: ['type'] });
