@@ -2,6 +2,8 @@ name: Publish
 
 # Publishing a GitHub release tagged v<version> sends that version to npm.
 # No token: npm trusts this workflow (package settings → Trusted publishing → publish.yml).
+# npm can only trust a package that exists, so the first version goes up with the NPM_TOKEN
+# secret. Delete the secret once trusted publishing is set up.
 on:
   release:
     types: [published]
@@ -30,4 +32,8 @@ jobs:
       - run: pnpm check
       # Trusted publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
       - run: npm install -g npm@^11.5.1
+      # npm tries trusted publishing first and falls back to the token. Without the secret the
+      # token is the same placeholder setup-node writes, so nothing changes for trusted publishing.
       - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN || 'XXXXX-XXXXX-XXXXX-XXXXX' }}
