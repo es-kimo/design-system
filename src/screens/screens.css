@@ -990,3 +990,29 @@
     outline-offset: 2px;
   }
 }
+
+/* Under the boxes of a code: the time left at the start, the way to a new code at the end. */
+.screen-code-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ds-color-fg-muted);
+  font-size: var(--ds-font-size-xs);
+
+  & strong {
+    color: var(--ds-color-fg-default);
+    font-weight: var(--ds-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .screen-link {
+    font-size: inherit;
+  }
+}
+
+/* A calendar in a sheet: a day is as tall as a finger, and the button keeps its distance. */
+.screen-sheet-calendar {
+  --ds-calendar-cell-size: calc(var(--ds-space-10) + var(--ds-space-1));
+
+  margin-block: var(--ds-space-4);
+}

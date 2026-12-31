@@ -1,0 +1,102 @@
+@layer ds.components {
+  .ds-collapsible {
+    --ds-collapsible-trigger-height: var(--ds-size-control-sm);
+    --ds-collapsible-trigger-padding: var(--ds-space-2);
+    --ds-collapsible-trigger-gap: var(--ds-space-1);
+    --ds-collapsible-trigger-radius: var(--ds-radius-md);
+    --ds-collapsible-trigger-font-size: var(--ds-font-size-sm);
+    --ds-collapsible-icon-size: var(--ds-size-icon-sm);
+    /*
+     * How far the trigger is pulled out at the start, so its text meets the left edge of the
+     * content: set it to `var(--ds-collapsible-trigger-padding)`.
+     */
+    --ds-collapsible-trigger-offset: 0px;
+
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    word-break: keep-all;
+  }
+
+  .ds-collapsible-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-collapsible-trigger-gap);
+    box-sizing: border-box;
+    height: var(--ds-collapsible-trigger-height);
+    margin: 0;
+    margin-inline-start: calc(-1 * var(--ds-collapsible-trigger-offset));
+    padding: 0 var(--ds-collapsible-trigger-padding);
+    border: 0;
+    border-radius: var(--ds-collapsible-trigger-radius);
+    background-color: transparent;
+    color: var(--ds-color-fg-muted);
+    font-family: inherit;
+    letter-spacing: inherit;
+    font-size: var(--ds-collapsible-trigger-font-size);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: background-color, color, scale;
+    transition-duration: var(--ds-duration-fast);
+    transition-timing-function: var(--ds-easing-out);
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+
+    & > .ds-icon {
+      font-size: var(--ds-collapsible-icon-size);
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: rotate var(--ds-duration-normal) var(--ds-easing-in-out);
+      }
+    }
+
+    &[data-panel-open] > .ds-icon {
+      rotate: 180deg;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--ds-color-bg-subtle);
+        color: var(--ds-color-fg-default);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--ds-color-bg-muted);
+      color: var(--ds-color-fg-default);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:active:not([data-disabled]) {
+        scale: 0.97;
+      }
+    }
+
+    &[data-disabled] {
+      color: var(--ds-color-fg-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  /* The same fold as an accordion's panel, in the same time. */
+  .ds-collapsible-panel {
+    box-sizing: border-box;
+    height: var(--collapsible-panel-height);
+    overflow: hidden;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: height var(--ds-duration-normal) var(--ds-easing-in-out);
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+    }
+  }
+}

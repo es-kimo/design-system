@@ -1,12 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { type ReactNode, useId, useState } from 'react';
+import { type ReactNode, useId, useRef, useState } from 'react';
 import { Avatar } from '../components/avatar';
 import { Badge } from '../components/badge';
 import { Breadcrumb } from '../components/breadcrumb';
 import { Button } from '../components/button';
+import { Calendar } from '../components/calendar';
+import { Collapsible } from '../components/collapsible';
 import { Field } from '../components/field';
 import { Input } from '../components/input';
 import { Menu } from '../components/menu';
+import { Meter } from '../components/meter';
+import { Popover } from '../components/popover';
 import { Select } from '../components/select';
 import { Separator } from '../components/separator';
 import { Sheet } from '../components/sheet';
@@ -16,6 +20,7 @@ import { Textarea } from '../components/textarea';
 import { Toast } from '../components/toast';
 import { Tooltip } from '../components/tooltip';
 import {
+  CalendarIcon,
   CheckIcon,
   ChevronDownIcon,
   ChevronRightIcon,
@@ -25,7 +30,17 @@ import {
   PlusIcon,
   XIcon,
 } from '../icons';
-import { Nudge, SideNav, Tell, Toasts, useTelling } from './parts';
+import {
+  chosenDay,
+  Month,
+  Nudge,
+  SideNav,
+  shortDate,
+  Tell,
+  Toasts,
+  useTelling,
+  wholeDate,
+} from './parts';
 import './screens.css';
 import './pc.css';
 
@@ -662,6 +677,178 @@ export const PcGroupEdit: Story = {
   render: () => (
     <Toasts className="pc-toasts">
       <GroupEditScreen />
+    </Toasts>
+  ),
+};
+
+const spent = [
+  ['입장료', '12,000원'],
+  ['점심', '48,000원'],
+  ['간식', '9,000원'],
+  ['주차', '6,000원'],
+  ['기름값', '15,000원'],
+  ['커피', '6,000원'],
+] as const;
+
+function Lines({ rows }: { rows: readonly (readonly [string, string])[] }) {
+  return rows.map(([name, amount]) => (
+    <div key={name}>
+      <dt>{name}</dt>
+      <dd>{amount}</dd>
+    </div>
+  ));
+}
+
+/** There is room for every line here, so the receipt starts open. The sum is never folded. */
+function Spending() {
+  const [open, setOpen] = useState(true);
+  return (
+    <section className="pc-receipt">
+      <div className="pc-section-head">
+        <h2>내역</h2>
+      </div>
+      <dl>
+        <Lines rows={spent.slice(0, 3)} />
+      </dl>
+      <Collapsible.Root open={open} onOpenChange={setOpen}>
+        <Collapsible.Panel render={<dl />}>
+          <Lines rows={spent.slice(3)} />
+        </Collapsible.Panel>
+        <Collapsible.Trigger>
+          {open ? '접기' : `내역 ${spent.length - 3}건 더 보기`}
+          <ChevronDownIcon />
+        </Collapsible.Trigger>
+      </Collapsible.Root>
+      <dl data-total>
+        <div>
+          <dt>합계</dt>
+          <dd>96,000원</dd>
+        </div>
+      </dl>
+    </section>
+  );
+}
+
+/** On a wide screen the calendar hangs under its trigger, and pressing a day is the answer. */
+function DeadlineField() {
+  const { add } = Toast.useToastManager();
+  const [deadline, setDeadline] = useState('2026-12-24');
+  const [open, setOpen] = useState(true);
+  const calendar = useRef<HTMLDivElement>(null);
+  const label = useId();
+  const trigger = useId();
+  return (
+    <Field.Root orientation="horizontal">
+      <Field.Label id={label} nativeLabel={false} render={<div />}>
+        마감일
+      </Field.Label>
+      <Popover.Root open={open} onOpenChange={setOpen}>
+        <Popover.Trigger
+          id={trigger}
+          aria-labelledby={`${label} ${trigger}`}
+          render={<Calendar.Trigger />}
+        >
+          {wholeDate(deadline)}
+          <CalendarIcon />
+        </Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Positioner align="start" sideOffset={4}>
+            <Popover.Popup
+              className="pc-calendar"
+              aria-label="마감일 고르기"
+              initialFocus={chosenDay(calendar)}
+            >
+              <Month
+                ref={calendar}
+                value={deadline}
+                onValueChange={(day) => {
+                  setOpen(false);
+                  if (day === deadline) return;
+                  setDeadline(day);
+                  add({ title: `마감일을 ${shortDate(day)}로 바꿨어요.` });
+                }}
+              />
+            </Popover.Popup>
+          </Popover.Positioner>
+        </Popover.Portal>
+      </Popover.Root>
+    </Field.Root>
+  );
+}
+
+function SettlementScreen() {
+  const { add } = Toast.useToastManager();
+  return (
+    <div className="screen pc">
+      <SideNav current="모임" />
+      <main className="pc-main">
+        <div className="pc-content">
+          <Breadcrumb.Root aria-label="현재 위치">
+            <Breadcrumb.List>
+              <Breadcrumb.Item>
+                <Breadcrumb.Link href="#groups">모임</Breadcrumb.Link>
+              </Breadcrumb.Item>
+              <Breadcrumb.Item>
+                <Breadcrumb.Link href="#group">주말 등산 모임</Breadcrumb.Link>
+              </Breadcrumb.Item>
+              <Breadcrumb.Item>
+                <Breadcrumb.Page>12월 정산</Breadcrumb.Page>
+              </Breadcrumb.Item>
+            </Breadcrumb.List>
+          </Breadcrumb.Root>
+          <header className="pc-head">
+            <h1>12월 정산</h1>
+            <Button.Root
+              variant="soft"
+              tone="neutral"
+              size="sm"
+              onClick={() => add({ title: '링크를 복사했어요.' })}
+            >
+              <LinkIcon />
+              링크 복사
+            </Button.Root>
+          </header>
+          <div className="pc-columns">
+            <div>
+              <p className="screen-label">모인 돈</p>
+              <p className="screen-figure">72,000원</p>
+              <p className="pc-note">4명 중 3명이 보냈어요. 24,000원 남았어요.</p>
+              <Meter.Root
+                className="pc-meter"
+                value={72000}
+                max={96000}
+                aria-label="모인 돈"
+                aria-valuetext="96,000원 중 72,000원"
+              >
+                <Meter.Track>
+                  <Meter.Indicator />
+                </Meter.Track>
+              </Meter.Root>
+              <section className="pc-section">
+                <div className="pc-section-head">
+                  <h2>정산 정보</h2>
+                </div>
+                <div className="pc-form">
+                  <DeadlineField />
+                </div>
+              </section>
+            </div>
+            <Spending />
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+/**
+ * The new parts on a wide screen: how much has come in as a meter, the deadline as a calendar
+ * under its trigger, and the receipt open at the side with a way to fold it.
+ */
+export const PcSettlement: Story = {
+  render: () => (
+    <Toasts className="pc-toasts">
+      <SettlementScreen />
     </Toasts>
   ),
 };

@@ -1,6 +1,7 @@
 import { Progress as BaseProgress } from '@base-ui/react/progress';
 import { cx } from '../../utils/class-name';
 import { styled } from '../../utils/styled';
+import '../../styles/bar.css';
 import './progress.css';
 
 export interface RootProps extends BaseProgress.Root.Props {

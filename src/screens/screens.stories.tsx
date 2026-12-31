@@ -7,6 +7,7 @@ import { AlertDialog } from '../components/alert-dialog';
 import { Avatar } from '../components/avatar';
 import { Badge } from '../components/badge';
 import { Button } from '../components/button';
+import { Calendar } from '../components/calendar';
 import { Checkbox, CheckboxGroup } from '../components/checkbox';
 import { Combobox } from '../components/combobox';
 import { EmptyState } from '../components/empty-state';
@@ -15,6 +16,7 @@ import { Fieldset as FieldGroup } from '../components/fieldset';
 import { Input } from '../components/input';
 import { Menu } from '../components/menu';
 import { NumberField } from '../components/number-field';
+import { OTPField } from '../components/otp-field';
 import { Pagination } from '../components/pagination';
 import { pageCells } from '../components/pagination/page-cells';
 import { PasswordField } from '../components/password-field';
@@ -33,6 +35,7 @@ import { Toast } from '../components/toast';
 import { Toggle, ToggleGroup } from '../components/toggle';
 import {
   BellIcon,
+  CalendarIcon,
   CheckIcon,
   ChevronDownIcon,
   ChevronLeftIcon,
@@ -50,7 +53,19 @@ import {
   UsersIcon,
   XIcon,
 } from '../icons';
-import { BottomNav, IconButton, Nudge, photo, Tell, Toasts, useTelling } from './parts';
+import {
+  BottomNav,
+  chosenDay,
+  IconButton,
+  Month,
+  Nudge,
+  photo,
+  shortDate,
+  Tell,
+  Toasts,
+  useTelling,
+  wholeDate,
+} from './parts';
 import './screens.css';
 
 /**
@@ -1602,3 +1617,198 @@ export const MembersLoading: Story = {
     </Toasts>
   ),
 };
+
+const digits = ['첫째', '둘째', '셋째', '넷째', '다섯째', '여섯째'];
+type Check = 'idle' | 'checking' | 'wrong' | 'done';
+
+/**
+ * A code from a text message. The sixth digit starts the check by itself, and the button in the
+ * foot stays for whoever wants to press it. A wrong code is kept so only the wrong digit is
+ * fixed. ("000000" is the wrong code here.)
+ */
+function VerifyScreen() {
+  const { add } = Toast.useToastManager();
+  const [code, setCode] = useState('482');
+  const [check, setCheck] = useState<Check>('idle');
+  const complete = code.length === 6;
+  const verify = (value: string) => {
+    setCheck('checking');
+    setTimeout(() => setCheck(value === '000000' ? 'wrong' : 'done'), 900);
+  };
+  return (
+    <div className="screen">
+      <header className="screen-head">
+        <IconButton label="뒤로">
+          <ChevronLeftIcon />
+        </IconButton>
+        <h1>본인 확인</h1>
+      </header>
+      <main className="screen-body">
+        <div className="screen-form">
+          <Field.Root invalid={check === 'wrong'}>
+            <Field.Label>인증번호</Field.Label>
+            <OTPField.Root
+              length={6}
+              value={code}
+              readOnly={check === 'checking' || check === 'done'}
+              onValueChange={(value) => {
+                setCode(value);
+                setCheck('idle');
+              }}
+              onValueComplete={verify}
+            >
+              {digits.map((nth, index) => (
+                <OTPField.Input key={nth} aria-label={index ? `${nth} 숫자` : undefined} />
+              ))}
+            </OTPField.Root>
+            {check === 'wrong' ? (
+              <Field.Error match>번호가 맞지 않아요. 다시 적어 주세요.</Field.Error>
+            ) : (
+              <Field.Description>010-1234-5678로 보낸 숫자 여섯 자리예요.</Field.Description>
+            )}
+            {check === 'done' ? (
+              <span className="screen-done" role="status">
+                <CheckIcon />
+                확인했어요
+              </span>
+            ) : (
+              <div className="screen-code-foot">
+                <span>
+                  남은 시간 <strong>2:48</strong>
+                </span>
+                <button
+                  type="button"
+                  className="screen-link screen-link-action"
+                  onClick={() => add({ title: '인증번호를 다시 보냈어요.' })}
+                >
+                  다시 받기
+                </button>
+              </div>
+            )}
+          </Field.Root>
+        </div>
+      </main>
+      <footer className="screen-foot screen-actions">
+        {check === 'done' ? (
+          <Button.Root size="lg">다음</Button.Root>
+        ) : (
+          <Button.Root
+            size="lg"
+            loading={check === 'checking'}
+            disabled={!complete}
+            focusableWhenDisabled
+            onClick={() => verify(code)}
+          >
+            {complete ? '확인하기' : '여섯 자리를 다 적으면 확인할 수 있어요'}
+          </Button.Root>
+        )}
+      </footer>
+    </div>
+  );
+}
+
+export const Verify: Story = {
+  render: () => (
+    <Toasts>
+      <VerifyScreen />
+    </Toasts>
+  ),
+};
+
+/**
+ * On a narrow screen the calendar comes up in a sheet. Pressing a day only rewrites the button;
+ * the button is what sets the deadline.
+ */
+function DeadlineScreen() {
+  const [deadline, setDeadline] = useState('2026-12-24');
+  const [draft, setDraft] = useState(deadline);
+  const [open, setOpen] = useState(true);
+  const calendar = useRef<HTMLDivElement>(null);
+  const label = useId();
+  const trigger = useId();
+  return (
+    <div className="screen">
+      <header className="screen-head">
+        <IconButton label="닫기">
+          <XIcon />
+        </IconButton>
+        <h1>새 정산</h1>
+      </header>
+      <main className="screen-body">
+        <form className="screen-form">
+          <Field.Root>
+            <Field.Label>모임 이름{required}</Field.Label>
+            <Input.Root required defaultValue="주말 등산 모임" />
+          </Field.Root>
+          <Field.Root>
+            <Field.Label>전체 금액{required}</Field.Label>
+            <Input.Group>
+              <Input.Root
+                className="screen-digits"
+                required
+                inputMode="numeric"
+                defaultValue="96,000"
+              />
+              <Input.Suffix>원</Input.Suffix>
+            </Input.Group>
+          </Field.Root>
+          <Field.Root>
+            <Field.Label id={label} nativeLabel={false} render={<div />}>
+              마감일
+            </Field.Label>
+            <Sheet.Root
+              open={open}
+              onOpenChange={(next) => {
+                setOpen(next);
+                // Opening again starts from the deadline that was set, not from an abandoned press.
+                if (next) setDraft(deadline);
+              }}
+            >
+              <Sheet.Trigger
+                id={trigger}
+                aria-labelledby={`${label} ${trigger}`}
+                render={<Calendar.Trigger />}
+              >
+                {wholeDate(deadline)}
+                <CalendarIcon />
+              </Sheet.Trigger>
+              <Sheet.Portal>
+                <Sheet.Backdrop />
+                <Sheet.Viewport>
+                  <Sheet.Popup initialFocus={chosenDay(calendar)}>
+                    <Sheet.Content>
+                      <Sheet.Title>마감일</Sheet.Title>
+                      <Month
+                        ref={calendar}
+                        className="screen-sheet-calendar"
+                        fill
+                        value={draft}
+                        onValueChange={setDraft}
+                      />
+                      <div className="screen-actions">
+                        <Button.Root
+                          size="lg"
+                          onClick={() => {
+                            setDeadline(draft);
+                            setOpen(false);
+                          }}
+                        >
+                          {shortDate(draft)}로 정하기
+                        </Button.Root>
+                      </div>
+                    </Sheet.Content>
+                  </Sheet.Popup>
+                </Sheet.Viewport>
+              </Sheet.Portal>
+            </Sheet.Root>
+          </Field.Root>
+        </form>
+      </main>
+      <footer className="screen-foot screen-actions">
+        <Button.Root size="lg">다음</Button.Root>
+      </footer>
+    </div>
+  );
+}
+
+export const Deadline: Story = { render: () => <DeadlineScreen /> };

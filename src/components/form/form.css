@@ -1,0 +1,28 @@
+@layer ds.components {
+  /* One under another. What is not a field's fault (an `Alert`) goes first, at the same distance. */
+  .ds-form {
+    --ds-form-gap: var(--ds-space-6);
+    /* Between the last field and the buttons. */
+    --ds-form-actions-gap: var(--ds-space-8);
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--ds-form-gap);
+    margin: 0;
+  }
+
+  .ds-form-actions {
+    display: flex;
+    gap: var(--ds-space-2);
+    margin-top: calc(var(--ds-form-actions-gap) - var(--ds-form-gap));
+
+    & > * {
+      flex: 1;
+    }
+
+    & > [data-variant="solid"]:not(:only-child) {
+      flex: 2;
+    }
+  }
+}
