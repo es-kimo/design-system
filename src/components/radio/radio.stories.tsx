@@ -16,7 +16,7 @@ const states = [
 ] as const;
 const option = { display: 'flex', alignItems: 'center', gap: 8 };
 const legend = { marginBottom: 4, fontWeight: 600 };
-const plans = ['Free', 'Pro', 'Team'];
+const splits = ['똑같이 나누기', '금액으로 나누기', '비율로 나누기'];
 
 export const StatesAndGroup: Story = {
   args: { value: 'on' },
@@ -37,49 +37,54 @@ export const StatesAndGroup: Story = {
         ))}
       </div>
 
-      <RadioGroup.Root aria-label="Plan" defaultValue="Pro">
-        {plans.map((plan) => (
-          <label key={plan} htmlFor={`plan-${plan}`} style={option}>
-            <Radio.Root id={`plan-${plan}`} value={plan}>
+      <RadioGroup.Root
+        aria-label="나누는 방법"
+        defaultValue="똑같이 나누기"
+        style={{ flex: 'none' }}
+      >
+        {splits.map((split, index) => (
+          // An id cannot hold a space: `aria-labelledby` reads it as a list of ids.
+          <label key={split} htmlFor={`split-${index}`} style={option}>
+            <Radio.Root id={`split-${index}`} value={split}>
               <Radio.Indicator />
             </Radio.Root>
-            {plan}
+            {split}
           </label>
         ))}
       </RadioGroup.Root>
 
-      <Field.Root name="billing" style={{ width: 180 }}>
-        <Fieldset.Root render={<RadioGroup.Root defaultValue="Monthly" />}>
-          <Fieldset.Legend style={legend}>Billing</Fieldset.Legend>
-          {['Monthly', 'Yearly'].map((cycle) => (
-            <Field.Item key={cycle}>
+      <Field.Root name="reminder" style={{ width: 180 }}>
+        <Fieldset.Root render={<RadioGroup.Root defaultValue="하루 전" />}>
+          <Fieldset.Legend style={legend}>마감 알림</Fieldset.Legend>
+          {['하루 전', '마감하는 날'].map((reminder) => (
+            <Field.Item key={reminder}>
               <Field.Label style={option}>
-                <Radio.Root value={cycle}>
+                <Radio.Root value={reminder}>
                   <Radio.Indicator />
                 </Radio.Root>
-                {cycle}
+                {reminder}
               </Field.Label>
             </Field.Item>
           ))}
         </Fieldset.Root>
-        <Field.Description>Described by the field.</Field.Description>
+        <Field.Description>아직 안 보낸 사람에게만 알려요.</Field.Description>
       </Field.Root>
 
-      <Field.Root name="seat" invalid style={{ width: 180 }}>
-        <Fieldset.Root render={<RadioGroup.Root defaultValue="Window" />}>
-          <Fieldset.Legend style={legend}>Seat</Fieldset.Legend>
-          {['Window', 'Aisle'].map((seat) => (
-            <Field.Item key={seat}>
+      <Field.Root name="account" invalid style={{ width: 180 }}>
+        <Fieldset.Root render={<RadioGroup.Root defaultValue="모임 통장" />}>
+          <Fieldset.Legend style={legend}>받을 계좌</Fieldset.Legend>
+          {['모임 통장', '내 통장'].map((account) => (
+            <Field.Item key={account}>
               <Field.Label style={option}>
-                <Radio.Root value={seat}>
+                <Radio.Root value={account}>
                   <Radio.Indicator />
                 </Radio.Root>
-                {seat}
+                {account}
               </Field.Label>
             </Field.Item>
           ))}
         </Fieldset.Root>
-        <Field.Error match>That seat is taken.</Field.Error>
+        <Field.Error match>모임 통장으로는 지금 받을 수 없어요.</Field.Error>
       </Field.Root>
     </div>
   ),

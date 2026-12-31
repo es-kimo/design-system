@@ -7,16 +7,16 @@ const meta = { title: 'Select', component: Select.Root } satisfies Meta<typeof S
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const fruits = [
-  { value: 'apple', label: 'Apple' },
-  { value: 'banana', label: 'Banana' },
-  { value: 'cherry', label: 'Cherry' },
+const open = [
+  { value: 'hiking', label: '주말 등산 모임' },
+  { value: 'reading', label: '12월 독서 모임' },
+  { value: 'lunch', label: '팀 점심' },
 ];
-const vegetables = [
-  { value: 'carrot', label: 'Carrot' },
-  { value: 'celery', label: 'Celery', disabled: true },
+const closed = [
+  { value: 'gift', label: '연말 선물' },
+  { value: 'trip', label: '가을 제주 여행', disabled: true },
 ];
-const items = [...fruits, ...vegetables];
+const items = [...open, ...closed];
 
 function Item({ value, label, disabled }: { value: string; label: string; disabled?: boolean }) {
   return (
@@ -39,7 +39,7 @@ function Example({ size, ...props }: ExampleProps) {
   return (
     <Select.Root items={items} {...props}>
       <Select.Trigger size={size}>
-        <Select.Value placeholder="Select a food" />
+        <Select.Value placeholder="모임 고르기" />
         <Select.Icon>
           <ChevronDownIcon />
         </Select.Icon>
@@ -49,15 +49,15 @@ function Example({ size, ...props }: ExampleProps) {
           <Select.Popup>
             <Select.List>
               <Select.Group>
-                <Select.GroupLabel>Fruits</Select.GroupLabel>
-                {fruits.map((item) => (
+                <Select.GroupLabel>정산 중</Select.GroupLabel>
+                {open.map((item) => (
                   <Item key={item.value} {...item} />
                 ))}
               </Select.Group>
               <Select.Separator />
               <Select.Group>
-                <Select.GroupLabel>Vegetables</Select.GroupLabel>
-                {vegetables.map((item) => (
+                <Select.GroupLabel>끝난 정산</Select.GroupLabel>
+                {closed.map((item) => (
                   <Item key={item.value} {...item} />
                 ))}
               </Select.Group>
@@ -75,8 +75,8 @@ export const SizesAndStates: Story = {
       <div style={{ display: 'grid', gap: 12, width: 320 }}>
         {(['sm', 'md', 'lg'] as const).map((size) => (
           <Field.Root key={size}>
-            <Field.Label>Size {size}</Field.Label>
-            <Example size={size} defaultValue="apple" />
+            <Field.Label>모임 {size}</Field.Label>
+            <Example size={size} defaultValue="hiking" />
           </Field.Root>
         ))}
       </div>
@@ -88,11 +88,11 @@ export const SizesAndStates: Story = {
         <Field.Root invalid>
           <Field.Label>Invalid</Field.Label>
           <Example />
-          <Field.Error match>Select a food.</Field.Error>
+          <Field.Error match>모임을 골라 주세요.</Field.Error>
         </Field.Root>
         <Field.Root disabled>
           <Field.Label>Disabled</Field.Label>
-          <Example defaultValue="banana" />
+          <Example defaultValue="reading" />
         </Field.Root>
       </div>
     </div>
@@ -103,8 +103,8 @@ export const Open: Story = {
   render: () => (
     <div style={{ width: 320, padding: 12 }}>
       <Field.Root>
-        <Field.Label>Food</Field.Label>
-        <Example defaultValue="banana" defaultOpen />
+        <Field.Label>모임</Field.Label>
+        <Example defaultValue="reading" defaultOpen />
       </Field.Root>
     </div>
   ),

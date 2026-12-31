@@ -2,6 +2,7 @@
   .ds-tabs {
     font-family: var(--ds-font-family-sans);
     letter-spacing: var(--ds-font-tracking-snug);
+    word-break: keep-all;
   }
 
   /* The baseline under the tabs is structure, so it is a line; the selection rides on top of it. */
@@ -41,6 +42,8 @@
     background: transparent;
     color: var(--ds-color-fg-subtle);
     font-family: inherit;
+    /* Buttons reset it; the tab takes the tracking of the tabs it belongs to. */
+    letter-spacing: inherit;
     font-size: var(--ds-tabs-font-size);
     font-weight: var(--ds-font-weight-medium);
     line-height: 1;

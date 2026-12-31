@@ -121,6 +121,8 @@
     background-color: transparent;
     color: inherit;
     font: inherit;
+    /* Buttons reset it, and `font` does not carry it. */
+    letter-spacing: inherit;
     font-weight: var(--ds-font-weight-bold);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;

@@ -8,10 +8,10 @@ type Story = StoryObj<typeof meta>;
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 12, width: 320, padding: 12 }}>
-      <Input.Root size="sm" aria-label="Small" placeholder="Small" />
-      <Input.Root size="md" aria-label="Medium" placeholder="Medium" />
-      <Input.Root size="lg" aria-label="Large" placeholder="Large" />
-      <Input.Root disabled aria-label="Disabled" placeholder="Disabled" />
+      <Input.Root size="sm" aria-label="모임 이름 sm" placeholder="모임 이름 sm" />
+      <Input.Root size="md" aria-label="모임 이름 md" placeholder="모임 이름 md" />
+      <Input.Root size="lg" aria-label="모임 이름 lg" defaultValue="주말 등산 모임 lg" />
+      <Input.Root disabled aria-label="모임 이름 disabled" defaultValue="주말 등산 모임 disabled" />
     </div>
   ),
 };

@@ -26,7 +26,7 @@ export const SizesAndTones: Story = {
           </span>
         ))}
         <span style={{ color: 'var(--ds-color-fg-muted)' }}>
-          <Spinner.Root aria-label="Loading" /> labelled
+          <Spinner.Root aria-label="불러오는 중" /> labelled
         </span>
       </div>
     </>

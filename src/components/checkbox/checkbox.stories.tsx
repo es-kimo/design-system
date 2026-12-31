@@ -15,7 +15,7 @@ const states = [
   { name: 'Disabled checked', props: { disabled: true, defaultChecked: true } },
 ] as const;
 const option = { display: 'flex', alignItems: 'center', gap: 8 };
-const fruits = ['Apple', 'Banana', 'Cherry'];
+const people = ['박서연', '최민준', '정하린'];
 
 export const StatesAndGroup: Story = {
   render: () => (
@@ -38,25 +38,25 @@ export const StatesAndGroup: Story = {
           <Checkbox.Root id="wrapped" defaultChecked>
             <Checkbox.Indicator />
           </Checkbox.Root>
-          Wrapped in a label
+          정산 알림 받기
         </label>
         <Field.Root>
           <Field.Label style={option}>
             <Checkbox.Root>
               <Checkbox.Indicator />
             </Checkbox.Root>
-            Field label
+            마감 하루 전에 알리기
           </Field.Label>
-          <Field.Description>Described by the field.</Field.Description>
+          <Field.Description>아직 안 보낸 사람에게만 알려요.</Field.Description>
         </Field.Root>
         <Field.Root invalid>
           <Field.Label style={option}>
             <Checkbox.Root>
               <Checkbox.Indicator />
             </Checkbox.Root>
-            Accept terms
+            금액과 받는 사람을 확인했어요
           </Field.Label>
-          <Field.Error match>You must accept the terms.</Field.Error>
+          <Field.Error match>확인하면 보낼 수 있어요.</Field.Error>
         </Field.Root>
         <Field.Root invalid>
           <Field.Label style={option}>
@@ -68,19 +68,19 @@ export const StatesAndGroup: Story = {
         </Field.Root>
       </div>
 
-      <CheckboxGroup.Root aria-label="Fruits" defaultValue={['Apple']} allValues={fruits}>
-        <label htmlFor="fruits" style={option}>
-          <Checkbox.Root id="fruits" parent>
+      <CheckboxGroup.Root aria-label="같이 나눌 사람" defaultValue={['박서연']} allValues={people}>
+        <label htmlFor="people" style={option}>
+          <Checkbox.Root id="people" parent>
             <Checkbox.Indicator />
           </Checkbox.Root>
-          All fruits
+          모두 고르기
         </label>
-        {fruits.map((fruit) => (
-          <label key={fruit} htmlFor={fruit} style={option}>
-            <Checkbox.Root id={fruit} value={fruit}>
+        {people.map((person) => (
+          <label key={person} htmlFor={person} style={option}>
+            <Checkbox.Root id={person} value={person}>
               <Checkbox.Indicator />
             </Checkbox.Root>
-            {fruit}
+            {person}
           </label>
         ))}
       </CheckboxGroup.Root>

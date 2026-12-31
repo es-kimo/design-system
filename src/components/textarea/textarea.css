@@ -13,6 +13,7 @@
     border-radius: var(--ds-textarea-radius);
     font-size: var(--ds-textarea-font-size);
     line-height: var(--ds-font-leading-normal);
+    word-break: keep-all;
     resize: vertical;
 
     /* Grows with its content where `field-sizing` is supported; elsewhere it stays at the minimum height. */

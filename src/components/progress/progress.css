@@ -14,6 +14,7 @@
     letter-spacing: var(--ds-font-tracking-snug);
     font-size: var(--ds-progress-font-size);
     line-height: var(--ds-font-leading-tight);
+    word-break: keep-all;
 
     &[data-size="sm"] {
       --ds-progress-height: var(--ds-space-1);

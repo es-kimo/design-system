@@ -8,16 +8,14 @@ type Story = StoryObj<typeof meta>;
 
 const vars = (style: Record<`--ds-skeleton-${string}`, string>) => style as React.CSSProperties;
 
-const card: React.CSSProperties = {
+/* No card around it: on the canvas a loading block is told apart by its own grey, not by a box. */
+const block: React.CSSProperties = {
   display: 'grid',
   gap: 'var(--ds-space-4)',
   width: 320,
-  padding: 'var(--ds-space-4)',
-  border: '1px solid var(--ds-color-border-default)',
-  borderRadius: 'var(--ds-radius-lg)',
-  background: 'var(--ds-color-bg-surface)',
   fontSize: 'var(--ds-font-size-sm)',
   lineHeight: 'var(--ds-font-leading-normal)',
+  wordBreak: 'keep-all',
 };
 const header: React.CSSProperties = {
   display: 'flex',
@@ -36,8 +34,8 @@ const avatar = {
 /** The region announces that it is loading; the skeletons inside stay silent. */
 export const Composition: Story = {
   render: () => (
-    <div style={{ display: 'flex', alignItems: 'start', gap: 24, padding: 24 }}>
-      <section aria-label="Profile" aria-busy="true" style={card}>
+    <div style={{ display: 'flex', alignItems: 'start', gap: 48, padding: 24 }}>
+      <section aria-label="모임" aria-busy="true" style={block}>
         <div style={header}>
           <Skeleton.Root style={avatar} />
           <div style={{ flex: 1 }}>
@@ -52,7 +50,7 @@ export const Composition: Story = {
           <Skeleton.Root variant="text" style={vars({ '--ds-skeleton-width': '60%' })} />
         </div>
       </section>
-      <section aria-label="Profile, loaded" style={card}>
+      <section aria-label="모임, 불러온 뒤" style={block}>
         <div style={header}>
           <span
             style={{
@@ -60,12 +58,12 @@ export const Composition: Story = {
               width: 'var(--ds-space-10)',
               height: 'var(--ds-space-10)',
               borderRadius: 'var(--ds-radius-full)',
-              background: 'var(--ds-color-accent-subtle)',
+              background: 'var(--ds-color-bg-muted)',
             }}
           />
           <div style={{ flex: 1 }}>
-            <div>Ada Lovelace</div>
-            <div style={{ color: 'var(--ds-color-fg-muted)' }}>Mathematician</div>
+            <div style={{ fontWeight: 'var(--ds-font-weight-semibold)' }}>주말 등산 모임</div>
+            <div style={{ color: 'var(--ds-color-fg-muted)' }}>4명 · 12월 28일</div>
           </div>
         </div>
         <div
@@ -76,8 +74,8 @@ export const Composition: Story = {
           }}
         />
         <div>
-          The text variant takes up exactly one line of the surrounding text, so nothing moves when
-          the real content replaces it.
+          글자 자리는 둘레 글의 한 줄과 높이가 같아요. 그래서 불러온 내용으로 바뀌어도 아래에 있는
+          것들이 밀리지 않고 제자리를 지켜요.
         </div>
       </section>
     </div>
