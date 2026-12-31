@@ -1033,28 +1033,78 @@
   }
 }
 
-/* Above a table: one line of controls that find and filter. Touching one changes the list at once. */
+/* The line of tools above a table keeps a little distance from it. */
 .pc-tools {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-2);
+  flex: none;
   margin-bottom: var(--ds-space-3);
+}
 
-  & > .ds-input-group {
+/* A long list fills the screen and scrolls under its own head; the page itself stays put. */
+.pc-history {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+
+  & > .ds-toolbar {
     flex: none;
-    width: calc(var(--ds-space-16) * 5);
+    margin-bottom: var(--ds-space-3);
+  }
+}
+
+.pc-history-search {
+  width: 15rem;
+}
+
+.pc-history-count {
+  color: var(--ds-color-fg-muted);
+  font-size: var(--ds-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-history-list {
+  flex: 0 1 auto;
+
+  /* The band of the head stays while the rows go under it. */
+  & .ds-table-column-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
   }
 
-  /* A filter is as wide as its choices, not as the line. */
-  & > .ds-toggle-group {
-    flex: none;
-    width: calc(var(--ds-space-16) * 3);
+  /* The bar belongs to the rows, so it starts below the head. */
+  & .ds-scroll-area-scrollbar[data-orientation="vertical"] {
+    margin-top: calc(var(--ds-space-10) + var(--ds-scroll-area-inset));
   }
 
-  /* What orders the list stands at the far end, as wide as its value. */
-  & > .ds-select-trigger {
-    flex: none;
-    width: auto;
-    margin-inline-start: auto;
+  /* The name takes what the other columns leave. */
+  & .ds-table-row-header {
+    width: 100%;
   }
+}
+
+/* Read aloud, not shown: the name of a column that holds only a button. */
+.pc-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The keyboard covers half of a narrow screen: four suggestions, not six. */
+.screen-suggestions {
+  --ds-autocomplete-list-max-height: calc(
+    4 *
+    var(--ds-list-item-height) +
+    2 *
+    var(--ds-list-padding) +
+    2px
+  );
+}
+
+/* What was picked follows its button closely: they are one thing. */
+.screen-files {
+  margin-top: calc(-1 * var(--ds-space-3));
 }

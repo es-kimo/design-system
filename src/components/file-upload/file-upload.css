@@ -1,0 +1,201 @@
+@layer ds.components {
+  /* The conditions, in or under the place where files are picked. */
+  .ds-file-upload-hint {
+    color: var(--ds-color-fg-muted);
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--ds-font-size-xs);
+    line-height: var(--ds-font-leading-tight);
+    word-break: keep-all;
+  }
+
+  /*
+   * A box to drop on, which is a button all over. Its edge is dashed, the one dashed line there
+   * is: it says "put something here". The accent appears only while files are held over it.
+   */
+  .ds-file-upload-dropzone {
+    --ds-file-upload-dropzone-height: calc(2 * var(--ds-space-16));
+    --ds-file-upload-dropzone-padding: var(--ds-space-4);
+    --ds-file-upload-dropzone-gap: var(--ds-space-1-5);
+    --ds-file-upload-dropzone-radius: var(--ds-radius-md);
+    --ds-file-upload-dropzone-icon-size: var(--ds-size-icon-lg);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-file-upload-dropzone-gap);
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--ds-file-upload-dropzone-height);
+    padding: var(--ds-file-upload-dropzone-padding);
+    border: 1px dashed var(--ds-color-border-strong);
+    border-radius: var(--ds-file-upload-dropzone-radius);
+    background-color: var(--ds-color-bg-surface);
+    color: var(--ds-color-fg-default);
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--ds-font-size-md);
+    line-height: var(--ds-font-leading-tight);
+    text-align: center;
+    word-break: keep-all;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: background-color, border-color;
+    transition-duration: var(--ds-duration-fast);
+    transition-timing-function: var(--ds-easing-out);
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+
+    & > .ds-icon {
+      color: var(--ds-color-fg-subtle);
+      font-size: var(--ds-file-upload-dropzone-icon-size);
+      transition: color var(--ds-duration-fast) var(--ds-easing-out);
+    }
+
+    /* The word that says the box can be pressed: "고르세요". */
+    & strong {
+      font-weight: var(--ds-font-weight-semibold);
+      text-decoration: underline;
+      text-underline-offset: var(--ds-space-0-5);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-dragging], [data-invalid]) {
+        border-color: var(--ds-color-border-strong-hover);
+      }
+    }
+
+    /* Too large to shrink under a finger: the press answers with its face alone. */
+    &:active:not([data-disabled]) {
+      background-color: var(--ds-color-bg-subtle);
+    }
+
+    &[data-invalid] {
+      border-color: var(--ds-color-danger-fg);
+    }
+
+    /* Letting go now drops the files here. */
+    &[data-dragging] {
+      border-style: solid;
+      border-color: var(--ds-color-accent-solid);
+      background-color: var(--ds-color-accent-subtle);
+
+      & > .ds-icon {
+        color: var(--ds-color-accent-solid);
+      }
+    }
+
+    &[data-disabled] {
+      border-color: var(--ds-color-border-default);
+      background-color: var(--ds-color-bg-muted);
+      color: var(--ds-color-fg-disabled);
+      cursor: not-allowed;
+
+      & > .ds-icon,
+      & .ds-file-upload-hint {
+        color: inherit;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &,
+      & > .ds-icon {
+        transition-duration: 0s;
+      }
+    }
+  }
+
+  .ds-file-upload-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+  }
+
+  /* The picture's place, then the name over its state, then the row's buttons. */
+  .ds-file-upload-item {
+    --ds-file-upload-item-height: calc(var(--ds-size-control-lg) + var(--ds-space-2));
+    --ds-file-upload-item-gap: var(--ds-space-3);
+    --ds-file-upload-item-media-size: var(--ds-space-10);
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-auto-flow: column;
+    align-content: center;
+    align-items: center;
+    column-gap: var(--ds-file-upload-item-gap);
+    row-gap: var(--ds-space-0-5);
+    box-sizing: border-box;
+    min-height: var(--ds-file-upload-item-height);
+    border-bottom: 1px solid var(--ds-color-border-subtle);
+    color: var(--ds-color-fg-default);
+    font-size: var(--ds-font-size-md);
+    line-height: var(--ds-font-leading-tight);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    /* Its buttons stand at the end, as tall as both lines. */
+    & > * {
+      grid-row: 1 / span 2;
+    }
+
+    /* Two buttons at the end of a row sit closer than the row's parts do. */
+    & > .ds-button + .ds-button {
+      margin-inline-start: calc(var(--ds-space-1) - var(--ds-file-upload-item-gap));
+    }
+  }
+
+  .ds-file-upload-item-media {
+    display: flex;
+    grid-column: 1;
+    align-items: center;
+    justify-content: center;
+    width: var(--ds-file-upload-item-media-size);
+    height: var(--ds-file-upload-item-media-size);
+    border-radius: var(--ds-radius-sm);
+    background-color: var(--ds-color-bg-subtle);
+    color: var(--ds-color-fg-subtle);
+    font-size: var(--ds-size-icon-md);
+  }
+
+  .ds-file-upload-item-name {
+    grid-row: 1;
+    grid-column: 2;
+    overflow: hidden;
+    font-weight: var(--ds-font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ds-file-upload-item-meta {
+    display: flex;
+    grid-row: 2;
+    grid-column: 2;
+    align-items: center;
+    gap: var(--ds-space-2);
+    min-width: 0;
+    color: var(--ds-color-fg-muted);
+    font-size: var(--ds-font-size-xs);
+    font-variant-numeric: tabular-nums;
+
+    /* The bar takes what the number leaves. */
+    & > .ds-progress {
+      flex: 1;
+    }
+
+    [data-status="error"] > & {
+      color: var(--ds-color-danger-fg);
+    }
+  }
+
+  .ds-file-upload-item-remove {
+    --ds-button-icon-size: var(--ds-size-icon-md);
+  }
+}

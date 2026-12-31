@@ -53,7 +53,8 @@
 | `wide.section` | wide | 모두 | must | 구역 사이는 띠가 아니라 간격(40)과 구역 제목이에요. |  | `.pc-section` `.pc-section-head` |
 | `wide.button` | wide | 모두 | must | lg(52) 버튼은 쓰지 않아요. 머리와 줄은 sm, 폼과 시트의 발은 md예요. |  | `Button.Root size="sm"` `Button.Root size="md"` |
 | `wide.summary` | wide | list · detail | should | 요약은 나란히 놓고 세로 선으로 나눠요. 순서는 그대로예요. |  | `.pc-summary` `Separator.Root orientation="vertical"` |
-| `wide.toolbar` | wide | list | should | 표 위에서 찾고 거르는 한 줄(36)이에요. 만지면 바로 바뀌어요. |  | `.pc-tools` `Input.Group size="sm"` `ToggleGroup.Root size="sm"` `Select.Trigger size="sm"` |
+| `wide.toolbar` | wide | list | should | 목록이나 표 위의 한 줄이고 높이는 하나(sm, 36)예요. 왼쪽은 찾고 거르기, 오른쪽(data-align="end"부터)은 보기와 작은 행동이에요. 채운 버튼을 두지 않고, 만지면 바로 바뀌어요. | 거르는 일에는 "적용"이 없어요. 결과가 바로 아래에서 바뀌는 것이 답이에요. | `.pc-tools` `.pc-history-search` `Toolbar.Root` `Toolbar.Input` `Toolbar.Separator` `Toolbar.Button` `Input.Group size="sm"` `ToggleGroup.Root size="sm"` `Select.Trigger size="sm"` |
+| `narrow.toolbar` | narrow | list | should | 좁은 화면의 도구 줄은 찾기만 두고(md) 나머지는 "거르기" 시트로 보내요. |  | `Toolbar.Root` `Toolbar.Input size="md"` `Sheet.Root` |
 | `wide.table` | wide | list | must | 줄은 표가 돼요. 띠는 머리 줄에만 남고, 이름 칸이 남는 폭을 갖고, 숫자는 맨 오른쪽 칸에 굵게 써요. |  | `Table.Root` `Table.RowHeader` `Table.Cell numeric tone="accent"` |
 | `wide.table.date` | wide | list | must | 날짜로 묶던 긴 목록은 날짜가 첫 칸이 돼요. |  | `Table.Cell` |
 | `wide.sheet` | wide | list · detail | must | 다른 화면으로 가던 줄은 화면을 갈아타지 않고 오른쪽 시트(440)로 열어요. | 목록이 그대로 남아 있어 다음 줄로 바로 넘어가요. | `Table.RowTrigger` `Sheet.Root swipeDirection="right"` `Sheet.Popup` `--ds-sheet-size` |
@@ -90,11 +91,24 @@
 | `date.narrow` | narrow | form | must | 좁은 화면의 달력은 아래 시트(칸 높이 44)에 담고, 발의 버튼("12월 24일로 정하기")을 눌러야 정해져요. |  | `.screen-sheet-calendar` `Calendar.Root fill` `Sheet.Popup` `--ds-calendar-cell-size` |
 | `date.look` | both | form | must | 일요일부터, 주말에 색 없이, 이번 달 날짜만 보여요. 오늘은 굵은 숫자와 점, 고른 날은 강조색 면이에요. |  | `Calendar.Grid` |
 | `date.words` | both | form | must | 고른 날은 요일까지 써요("2026년 12월 24일 (목)"). 트리거는 Select와 같은 상자에 달력 아이콘이에요. |  | `Calendar.Trigger` |
-| `options.row` | both | form · settings | must | Select·Menu·Combobox의 목록은 같은 줄(44)을 써요. 고른 줄은 굵은 글자와 끝의 체크로 알리고, 회색 면은 지금 가리키는 줄에만 깔아요. |  | `Select.Item` `Select.ItemIndicator` `Menu.Item` `Combobox.Item` |
+| `upload.box` | wide | form | must | 끌어다 놓기는 덤이고 상자 전체가 버튼이에요. 점선은 이 상자에만 쓰고, 강조색은 놓을 수 있을 때만 써요. |  | `FileUpload.Root` `FileUpload.Dropzone` |
+| `upload.button` | narrow | form | must | 좁은 화면은 상자 대신 버튼 하나예요. | 손가락으로는 끌어다 놓을 것이 없어요. | `FileUpload.Root` `FileUpload.Trigger` |
+| `upload.hint` | both | form | must | 조건(형식·크기·장수)을 고르기 전에 말해요. 다 찬 버튼은 이유를 말해요("3장까지 올릴 수 있어요"). |  | `FileUpload.Hint` `FileUpload.Trigger` |
+| `upload.rows` | both | form | must | 올린 것은 그 아래 한 줄씩이고, 줄마다 상태를 따로 보여 주며 실패는 그 줄에서 다시 올려요. |  | `.screen-files` `FileUpload.List` `FileUpload.Item` `FileUpload.ItemRemove` |
+| `options.row` | both | form · settings | must | Select·Menu·ContextMenu·Combobox·Autocomplete의 목록은 같은 줄(44)을 써요. 고른 줄은 굵은 글자와 끝의 체크로 알리고, 회색 면은 지금 가리키는 줄에만 깔아요. |  | `Select.Item` `Select.ItemIndicator` `Menu.Item` `ContextMenu.Item` `Combobox.Item` `Autocomplete.Item` |
 | `options.disabled` | both | form · settings · detail | must | 못 누르는 줄은 숨기지 않고 이유를 한 줄로 말해요("내일 다시 보낼 수 있어요."). |  | `Menu.Item disabled` |
 | `options.long` | both | form · settings | should | 여섯 줄이 넘으면 마지막 줄을 반쯤 잘라 더 있음을 보여 주고, 일곱 개가 넘는 목록은 Select 대신 Combobox를 써요. |  | `Select.Root` `Combobox.Root` |
 | `menu.flat` | both | list · detail · settings | must | 메뉴는 한 겹만 쓰고, 줄의 이름은 할 일이에요("링크 복사"). |  | `Menu.Root` `Menu.Item` |
 | `menu.danger` | both | list · detail · settings | must | 위험한 일은 선으로 떼어 맨 아래에 danger로 두고, 누르면 다이얼로그로 한 번 더 물어요. |  | `Menu.Separator` `Menu.Item tone="danger"` `AlertDialog.Root` |
+| `contextmenu.shortcut` | both | list · detail | must | 오른쪽 클릭 메뉴는 지름길이지 유일한 길이 아니에요. 같은 항목이 같은 순서로 줄 끝 ⋯ 버튼(Menu)에도 있어요. | 오른쪽 클릭은 보이지 않아서, 모르는 사람과 손가락으로 쓰는 사람에게는 없는 길이에요. | `ContextMenu.Root` `ContextMenu.Trigger` `ContextMenu.Popup` `Menu.Trigger` |
+| `contextmenu.open` | both | list · detail | must | 오른쪽 클릭 메뉴가 열려 있는 동안 그 줄에 bg.subtle 면이 깔려요. |  | `ContextMenu.Trigger` `bg.subtle` |
+| `menu.keys` | wide | list · detail | should | 단축키 표시는 넓은 화면에서만 써요. |  | `Menu.Shortcut` |
+| `suggest.kind` | both | form | must | 정해진 것 가운데 고르면 Combobox, 적는 것을 거들면 Autocomplete예요. |  | `Combobox.Root` `Autocomplete.Root` |
+| `suggest.typed` | both | form | must | Autocomplete는 적은 글자가 값이라 체크 표시가 없고, 맞는 것이 없으면 말없이 닫히고, 맞은 글자만 굵게(600) 써요. 방향키로 옮기는 동안 칸의 글자는 바뀌지 않아요. |  | `Autocomplete.Input` `Autocomplete.Item` |
+| `suggest.count` | both | form | should | 넓은 화면은 여섯 줄, 좁은 화면은 넷까지 보여요. | 좁은 화면은 자판이 절반을 가려요. | `.screen-suggestions` `Autocomplete.Popup` `--ds-autocomplete-list-max-height` |
+| `scroll.where` | both | list · detail · confirm | must | 스크롤 자리는 안쪽 자리(시트의 몸, 긴 메뉴, 표, 내비게이션)에만 쓰고 화면 전체는 브라우저에 맡겨요. Viewport에는 이름을 붙여요. |  | `ScrollArea.Root` `ScrollArea.Viewport aria-label` |
+| `scroll.bar` | both | list · detail · confirm | must | 막대는 가리키거나 스크롤할 때만 보이고 자리를 차지하지 않아요. |  | `ScrollArea.Scrollbar` `ScrollArea.Thumb` |
+| `scroll.edge` | both | list · detail · confirm | should | 끝을 흐리지 않고, 내용이 머리 밑으로 들어간 것은 선으로 말해요(data-overflow-y-start를 읽어 머리 아래에 border.subtle). |  | `ScrollArea.Root` `border.subtle` |
 | `popover` | both | 모두 | must | 팝오버는 궁금할 때만 여는 설명이에요. 제목 한 줄과 두 문장까지이고, 꼭 읽어야 하는 것(오류, 확인)은 넣지 않아요. |  | `Popover.Root` `Popover.Title` `Popover.Description` |
 | `toggle.band` | both | list · form | must | 토글 묶음은 회색 띠이고, 고른 칸은 흰 면 + 강조색 글자예요. 채우지 않아요. |  | `ToggleGroup.Root` `Toggle.Root` `bg.subtle` `bg.surface` |
 | `toggle.use` | both | list · form | must | 탭은 화면의 내용을 바꾸고, 토글 묶음은 같은 내용의 조건이나 보기를 바꿔요. |  | `Tabs.Root` `ToggleGroup.Root` |
@@ -513,7 +527,7 @@ export function NarrowSettings() {
 
 ```tsx
 import { useState } from 'react';
-import { Button, Input, Nav, Separator, Table, Toggle, ToggleGroup } from '@es-kimo/design-system';
+import { Button, Input, Nav, Separator, Table, Toggle, ToggleGroup, Toolbar } from '@es-kimo/design-system';
 import { HouseIcon, PlusIcon, ReceiptTextIcon, SearchIcon } from '@es-kimo/design-system/icons';
 import { WideDetail } from './wide-detail';
 import './screens.css';
@@ -566,24 +580,29 @@ export function WideList() {
             </div>
           </div>
           <section className="pc-section">
-            <div className="pc-tools">
-              <Input.Group size="sm">
+            <Toolbar.Root aria-label="내역 도구" className="pc-tools">
+              <Input.Group size="sm" className="pc-history-search">
                 <Input.Prefix>
                   <SearchIcon />
                 </Input.Prefix>
-                <Input.Root size="sm" aria-label="찾기" placeholder="모임이나 이름으로 찾기" />
+                <Toolbar.Input
+                  type="search"
+                  aria-label="찾기"
+                  placeholder="모임이나 이름으로 찾기"
+                />
               </Input.Group>
+              <Toolbar.Separator />
               <ToggleGroup.Root
                 size="sm"
                 aria-label="구분"
                 value={filter}
                 onValueChange={setFilter}
               >
-                <Toggle.Root value="전체">전체</Toggle.Root>
-                <Toggle.Root value="받음">받음</Toggle.Root>
-                <Toggle.Root value="보냄">보냄</Toggle.Root>
+                <Toolbar.Button render={<Toggle.Root value="전체" />}>전체</Toolbar.Button>
+                <Toolbar.Button render={<Toggle.Root value="받음" />}>받음</Toolbar.Button>
+                <Toolbar.Button render={<Toggle.Root value="보냄" />}>보냄</Toolbar.Button>
               </ToggleGroup.Root>
-            </div>
+            </Toolbar.Root>
             <Table.Root aria-label="이번 달 내역">
               <Table.Header>
                 <Table.Row>
@@ -1876,30 +1895,80 @@ export function WideSettings() {
   }
 }
 
-/* Above a table: one line of controls that find and filter. Touching one changes the list at once. */
+/* The line of tools above a table keeps a little distance from it. */
 .pc-tools {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-2);
+  flex: none;
   margin-bottom: var(--ds-space-3);
+}
 
-  & > .ds-input-group {
+/* A long list fills the screen and scrolls under its own head; the page itself stays put. */
+.pc-history {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+
+  & > .ds-toolbar {
     flex: none;
-    width: calc(var(--ds-space-16) * 5);
+    margin-bottom: var(--ds-space-3);
+  }
+}
+
+.pc-history-search {
+  width: 15rem;
+}
+
+.pc-history-count {
+  color: var(--ds-color-fg-muted);
+  font-size: var(--ds-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-history-list {
+  flex: 0 1 auto;
+
+  /* The band of the head stays while the rows go under it. */
+  & .ds-table-column-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
   }
 
-  /* A filter is as wide as its choices, not as the line. */
-  & > .ds-toggle-group {
-    flex: none;
-    width: calc(var(--ds-space-16) * 3);
+  /* The bar belongs to the rows, so it starts below the head. */
+  & .ds-scroll-area-scrollbar[data-orientation="vertical"] {
+    margin-top: calc(var(--ds-space-10) + var(--ds-scroll-area-inset));
   }
 
-  /* What orders the list stands at the far end, as wide as its value. */
-  & > .ds-select-trigger {
-    flex: none;
-    width: auto;
-    margin-inline-start: auto;
+  /* The name takes what the other columns leave. */
+  & .ds-table-row-header {
+    width: 100%;
   }
+}
+
+/* Read aloud, not shown: the name of a column that holds only a button. */
+.pc-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The keyboard covers half of a narrow screen: four suggestions, not six. */
+.screen-suggestions {
+  --ds-autocomplete-list-max-height: calc(
+    4 *
+    var(--ds-list-item-height) +
+    2 *
+    var(--ds-list-padding) +
+    2px
+  );
+}
+
+/* What was picked follows its button closely: they are one thing. */
+.screen-files {
+  margin-top: calc(-1 * var(--ds-space-3));
 }
 ```
 

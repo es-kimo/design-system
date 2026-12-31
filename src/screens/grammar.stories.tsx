@@ -13,6 +13,7 @@ import { Sheet } from '../components/sheet';
 import { Table } from '../components/table';
 import { Toast } from '../components/toast';
 import { Toggle, ToggleGroup } from '../components/toggle';
+import { Toolbar } from '../components/toolbar';
 import {
   CalendarIcon,
   CheckIcon,
@@ -345,27 +346,36 @@ function HistoryScreen() {
               </div>
             </div>
             <section className="pc-section">
-              <div className="pc-tools" {...zone('wide.toolbar')}>
-                <Input.Group size="sm">
+              <Toolbar.Root aria-label="내역 도구" className="pc-tools" {...zone('wide.toolbar')}>
+                <Input.Group size="sm" className="pc-history-search">
                   <Input.Prefix>
                     <SearchIcon />
                   </Input.Prefix>
-                  <Input.Root size="sm" aria-label="찾기" placeholder="모임이나 이름으로 찾기" />
+                  <Toolbar.Input
+                    type="search"
+                    aria-label="찾기"
+                    placeholder="모임이나 이름으로 찾기"
+                  />
                 </Input.Group>
+                <Toolbar.Separator />
                 <ToggleGroup.Root size="sm" aria-label="구분" value={kind} onValueChange={setKind}>
-                  <Toggle.Root value="전체">전체</Toggle.Root>
-                  <Toggle.Root value="받음">받음</Toggle.Root>
-                  <Toggle.Root value="보냄">보냄</Toggle.Root>
+                  <Toolbar.Button render={<Toggle.Root value="전체" />}>전체</Toolbar.Button>
+                  <Toolbar.Button render={<Toggle.Root value="받음" />}>받음</Toolbar.Button>
+                  <Toolbar.Button render={<Toggle.Root value="보냄" />}>보냄</Toolbar.Button>
                 </ToggleGroup.Root>
                 <Select.Root defaultValue={orders[0]}>
-                  <Select.Trigger size="sm" aria-label="정렬">
+                  <Toolbar.Button
+                    render={<Select.Trigger size="sm" />}
+                    aria-label="정렬"
+                    data-align="end"
+                  >
                     <Select.Value />
                     <Select.Icon>
                       <ChevronDownIcon />
                     </Select.Icon>
-                  </Select.Trigger>
+                  </Toolbar.Button>
                   <Select.Portal>
-                    <Select.Positioner sideOffset={4} alignItemWithTrigger={false}>
+                    <Select.Positioner sideOffset={4} align="end" alignItemWithTrigger={false}>
                       <Select.Popup>
                         <Select.List>
                           {orders.map((order) => (
@@ -381,7 +391,7 @@ function HistoryScreen() {
                     </Select.Positioner>
                   </Select.Portal>
                 </Select.Root>
-              </div>
+              </Toolbar.Root>
               <Table.Root aria-label="이번 달 내역" {...zone('wide.table')}>
                 <Table.Header>
                   <Table.Row>

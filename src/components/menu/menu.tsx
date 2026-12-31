@@ -1,4 +1,5 @@
 import { Menu as BaseMenu } from '@base-ui/react/menu';
+import { useRender } from '@base-ui/react/use-render';
 import { ChevronRightIcon } from '../../icons';
 import { cx } from '../../utils/class-name';
 import { styled } from '../../utils/styled';
@@ -40,6 +41,24 @@ export interface ItemProps extends BaseMenu.Item.Props {
 /** Icons go in as children, before the text. */
 export function Item({ tone = 'neutral', className, ...props }: ItemProps) {
   return <BaseMenu.Item data-tone={tone} {...props} className={cx('ds-menu-item', className)} />;
+}
+
+export type ShortcutProps = useRender.ComponentProps<'span'>;
+
+/**
+ * The keys that do the same thing ("⌘C"), at the end of an item. It only shows them: listening
+ * for the keys is the usage's job. Leave it out on a narrow screen, where there is no keyboard.
+ */
+export function Shortcut({ render, ref, className, ...props }: ShortcutProps) {
+  return useRender({
+    render,
+    ref,
+    defaultTagName: 'span',
+    props: {
+      ...props,
+      className: className ? `ds-menu-shortcut ${className}` : 'ds-menu-shortcut',
+    },
+  });
 }
 
 export const LinkItem = styled(BaseMenu.LinkItem, 'ds-menu-item');

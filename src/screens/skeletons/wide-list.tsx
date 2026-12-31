@@ -5,6 +5,7 @@ import { Nav } from '../../components/nav';
 import { Separator } from '../../components/separator';
 import { Table } from '../../components/table';
 import { Toggle, ToggleGroup } from '../../components/toggle';
+import { Toolbar } from '../../components/toolbar';
 import { HouseIcon, PlusIcon, ReceiptTextIcon, SearchIcon } from '../../icons';
 import '../layout.css';
 import { WideDetail } from './wide-detail';
@@ -57,24 +58,29 @@ export function WideList() {
             </div>
           </div>
           <section className="pc-section">
-            <div className="pc-tools">
-              <Input.Group size="sm">
+            <Toolbar.Root aria-label="내역 도구" className="pc-tools">
+              <Input.Group size="sm" className="pc-history-search">
                 <Input.Prefix>
                   <SearchIcon />
                 </Input.Prefix>
-                <Input.Root size="sm" aria-label="찾기" placeholder="모임이나 이름으로 찾기" />
+                <Toolbar.Input
+                  type="search"
+                  aria-label="찾기"
+                  placeholder="모임이나 이름으로 찾기"
+                />
               </Input.Group>
+              <Toolbar.Separator />
               <ToggleGroup.Root
                 size="sm"
                 aria-label="구분"
                 value={filter}
                 onValueChange={setFilter}
               >
-                <Toggle.Root value="전체">전체</Toggle.Root>
-                <Toggle.Root value="받음">받음</Toggle.Root>
-                <Toggle.Root value="보냄">보냄</Toggle.Root>
+                <Toolbar.Button render={<Toggle.Root value="전체" />}>전체</Toolbar.Button>
+                <Toolbar.Button render={<Toggle.Root value="받음" />}>받음</Toolbar.Button>
+                <Toolbar.Button render={<Toggle.Root value="보냄" />}>보냄</Toolbar.Button>
               </ToggleGroup.Root>
-            </div>
+            </Toolbar.Root>
             <Table.Root aria-label="이번 달 내역">
               <Table.Header>
                 <Table.Row>
