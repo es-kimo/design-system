@@ -11,3 +11,4 @@ export * from './components/radio';
 export * from './components/skeleton';
 export * from './components/spinner';
 export * from './components/switch';
+export * from './components/textarea';

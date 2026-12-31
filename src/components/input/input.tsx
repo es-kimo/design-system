@@ -1,5 +1,6 @@
 import { Input as BaseInput } from '@base-ui/react/input';
 import { cx } from '../../utils/class-name';
+import '../../styles/text-control.css';
 import './input.css';
 
 export interface RootProps extends Omit<BaseInput.Props, 'size'> {
