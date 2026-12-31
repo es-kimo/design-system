@@ -2,6 +2,7 @@
   .ds-select-label {
     color: var(--ds-color-fg-default);
     font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
     font-size: var(--ds-font-size-sm);
     font-weight: var(--ds-font-weight-semibold);
     line-height: var(--ds-font-leading-tight);

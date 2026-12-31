@@ -15,6 +15,7 @@
     background-color: var(--ds-color-bg-surface);
     color: var(--ds-color-fg-default);
     font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
     transition-property: border-color, box-shadow;
     transition-duration: var(--ds-duration-fast);
     transition-timing-function: var(--ds-easing-out);

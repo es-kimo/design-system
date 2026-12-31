@@ -15,18 +15,14 @@ export const Default: Story = {
       <EmptyState.Icon>
         <InboxIcon />
       </EmptyState.Icon>
-      <EmptyState.Title render={(props) => <h2 {...props} />}>No projects yet</EmptyState.Title>
+      <EmptyState.Title render={(props) => <h2 {...props} />}>아직 모임이 없어요</EmptyState.Title>
       <EmptyState.Description>
-        Projects you create will show up here. Start with a blank one or import an existing
-        repository.
+        자주 정산하는 사람들을 모임으로 묶어 두면 다음부터 한 번에 나눌 수 있어요.
       </EmptyState.Description>
       <EmptyState.Actions>
-        <Button.Root>
+        <Button.Root variant="soft">
           <PlusIcon />
-          New project
-        </Button.Root>
-        <Button.Root variant="outline" tone="neutral">
-          Import
+          모임 만들기
         </Button.Root>
       </EmptyState.Actions>
     </EmptyState.Root>
@@ -40,14 +36,12 @@ export const ErrorTone: Story = {
         <CircleAlertIcon />
       </EmptyState.Icon>
       <EmptyState.Title render={(props) => <h2 {...props} />}>
-        Could not load projects
+        모임을 불러오지 못했어요
       </EmptyState.Title>
-      <EmptyState.Description>
-        The server did not respond. Check your connection and try again.
-      </EmptyState.Description>
+      <EmptyState.Description>연결 상태를 확인하고 다시 시도해 주세요.</EmptyState.Description>
       <EmptyState.Actions>
-        <Button.Root variant="outline" tone="neutral">
-          Try again
+        <Button.Root variant="soft" tone="neutral">
+          다시 시도
         </Button.Root>
       </EmptyState.Actions>
     </EmptyState.Root>

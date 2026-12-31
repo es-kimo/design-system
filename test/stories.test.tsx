@@ -9,7 +9,12 @@ import { describe, expect, test } from 'vitest';
 import { page } from 'vitest/browser';
 
 type StoryModule = Parameters<typeof composeStories>[0];
-type ComposedStory = { run: (context: { globals: { scheme: string } }) => Promise<void> };
+type ComposedStory = {
+  run: (context: { globals: { scheme: string } }) => Promise<void>;
+  parameters: { screenshot?: { width: number; height: number } };
+};
+/** A story may ask for its own frame (`parameters.screenshot`), e.g. a whole screen at phone size. */
+const frame = { width: 800, height: 480 };
 
 const modules = import.meta.glob<StoryModule>('../src/**/*.stories.tsx', { eager: true });
 
@@ -19,6 +24,8 @@ for (const module of Object.values(modules)) {
     for (const [name, Story] of Object.entries(stories)) {
       for (const scheme of ['light', 'dark']) {
         test(`${name} (${scheme})`, async () => {
+          const { width, height } = Story.parameters.screenshot ?? frame;
+          await page.viewport(width, height);
           await Story.run({ globals: { scheme } });
           await document.fonts.ready;
 

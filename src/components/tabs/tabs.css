@@ -1,0 +1,99 @@
+@layer ds.components {
+  .ds-tabs {
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+  }
+
+  /* The baseline under the tabs is structure, so it is a line; the selection rides on top of it. */
+  .ds-tabs-list {
+    --ds-tabs-height: var(--ds-size-control-md);
+    --ds-tabs-gap: var(--ds-space-5);
+    --ds-tabs-font-size: var(--ds-font-size-md);
+    --ds-tabs-indicator-size: var(--ds-space-0-5);
+
+    position: relative;
+    display: flex;
+    gap: var(--ds-tabs-gap);
+    box-shadow: inset 0 -1px 0 var(--ds-color-border-default);
+
+    &[data-size="sm"] {
+      --ds-tabs-height: var(--ds-size-control-sm);
+      --ds-tabs-gap: var(--ds-space-4);
+      --ds-tabs-font-size: var(--ds-font-size-sm);
+    }
+
+    &[data-size="lg"] {
+      --ds-tabs-height: var(--ds-size-control-lg);
+      --ds-tabs-gap: var(--ds-space-6);
+    }
+  }
+
+  .ds-tabs-tab {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-space-1);
+    box-sizing: border-box;
+    height: var(--ds-tabs-height);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ds-color-fg-subtle);
+    font-family: inherit;
+    font-size: var(--ds-tabs-font-size);
+    font-weight: var(--ds-font-weight-medium);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--ds-duration-normal) var(--ds-easing-out);
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: calc(-1 * var(--ds-space-1));
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-active]) {
+        color: var(--ds-color-fg-muted);
+      }
+    }
+
+    &[data-active] {
+      color: var(--ds-color-accent-fg);
+      font-weight: var(--ds-font-weight-bold);
+    }
+
+    &[data-disabled] {
+      color: var(--ds-color-fg-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  /* Slides from the tab that was selected to the one that is: the eye follows where the selection went. */
+  .ds-tabs-indicator {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: var(--active-tab-width);
+    height: var(--ds-tabs-indicator-size);
+    translate: var(--active-tab-left) 0;
+    background-color: var(--ds-color-accent-solid);
+    transition-property: translate, width;
+    transition-duration: var(--ds-duration-normal);
+    transition-timing-function: var(--ds-easing-in-out);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-duration: 0s;
+    }
+  }
+
+  .ds-tabs-panel {
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+  }
+}

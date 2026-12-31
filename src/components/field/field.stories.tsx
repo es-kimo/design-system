@@ -10,17 +10,17 @@ export const States: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 24, width: 320, padding: 12 }}>
       <Field.Root>
-        <Field.Label>Email</Field.Label>
+        <Field.Label>이메일</Field.Label>
         <Input.Root placeholder="you@example.com" />
-        <Field.Description>We only use this to sign you in.</Field.Description>
+        <Field.Description>로그인할 때만 써요.</Field.Description>
       </Field.Root>
       <Field.Root invalid>
-        <Field.Label>Email</Field.Label>
+        <Field.Label>이메일</Field.Label>
         <Input.Root defaultValue="you@example" />
-        <Field.Error match>Enter a valid email address.</Field.Error>
+        <Field.Error match>이메일 주소를 다시 확인해 주세요.</Field.Error>
       </Field.Root>
       <Field.Root disabled>
-        <Field.Label>Email</Field.Label>
+        <Field.Label>이메일</Field.Label>
         <Input.Root defaultValue="you@example.com" />
       </Field.Root>
     </div>
