@@ -3,6 +3,12 @@ import { Button } from '../components/button';
 import { Toast } from '../components/toast';
 import { CheckIcon, HouseIcon, ReceiptTextIcon, UserIcon, UsersIcon } from '../icons';
 
+/** A flat drawing stands in for a photograph: nothing is fetched and nobody real is shown. */
+export function photo(back: string, figure: string) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${back}"/><circle cx="32" cy="26" r="11" fill="${figure}"/><ellipse cx="32" cy="64" rx="21" ry="19" fill="${figure}"/></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
 export function IconButton({ label, children }: { label: string; children: ReactNode }) {
   return (
     <Button.Root aria-label={label} variant="ghost" tone="neutral" className="screen-icon-button">
