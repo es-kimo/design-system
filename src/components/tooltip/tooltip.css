@@ -14,8 +14,10 @@
     box-shadow: var(--ds-shadow-md);
     color: var(--ds-color-neutral-on-solid);
     font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
     font-size: var(--ds-tooltip-font-size);
     line-height: var(--ds-font-leading-snug);
+    word-break: keep-all;
     transform-origin: var(--transform-origin);
     transition-property: opacity, scale;
     transition-duration: var(--ds-duration-fast);

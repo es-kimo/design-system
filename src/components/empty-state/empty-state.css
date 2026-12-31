@@ -5,7 +5,7 @@
     --ds-empty-state-gap: var(--ds-space-2);
     --ds-empty-state-icon-size: var(--ds-space-8);
     --ds-empty-state-icon-padding: var(--ds-space-4);
-    --ds-empty-state-icon-radius: var(--ds-radius-lg);
+    --ds-empty-state-icon-radius: var(--ds-radius-full);
 
     display: flex;
     flex-direction: column;
@@ -18,9 +18,11 @@
     padding: var(--ds-empty-state-padding);
     color: var(--ds-color-fg-default);
     font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
     font-size: var(--ds-font-size-sm);
     line-height: var(--ds-font-leading-normal);
     text-align: center;
+    word-break: keep-all;
 
     --_icon: var(--ds-color-fg-muted);
     --_well: var(--ds-color-bg-muted);
@@ -63,7 +65,7 @@
     font-size: var(--ds-font-size-lg);
     font-weight: var(--ds-font-weight-bold);
     line-height: var(--ds-font-leading-snug);
-    letter-spacing: var(--ds-font-tracking-snug);
+    letter-spacing: var(--ds-font-tracking-tight);
   }
 
   .ds-empty-state-description {

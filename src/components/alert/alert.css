@@ -19,8 +19,10 @@
     border-radius: var(--ds-alert-radius);
     color: var(--ds-color-fg-default);
     font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
     font-size: var(--ds-alert-font-size);
     line-height: var(--ds-font-leading-normal);
+    word-break: keep-all;
 
     &:has(> .ds-alert-icon) {
       grid-template-columns: auto minmax(0, 1fr);
@@ -56,13 +58,12 @@
       --_border: var(--ds-color-warning-border);
     }
 
-    /* A tinted box always carries its hairline: the fill alone is too faint on the canvas. */
+    /* A tinted fill and nothing else: lines are kept for structure, not for boxes. */
     &[data-variant="soft"] {
-      border-color: var(--_border);
       background-color: var(--_subtle);
     }
 
-    /* Same rule as an outline Button: filled with the surface, so it reads as a card on the canvas. */
+    /* Same rule as an outline Button: filled with the surface, so it also works on a tinted area. */
     &[data-variant="outline"] {
       border-color: var(--_border);
       background-color: var(--ds-color-bg-surface);

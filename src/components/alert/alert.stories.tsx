@@ -17,34 +17,34 @@ const messages = [
   {
     tone: 'neutral',
     icon: <SettingsIcon />,
-    title: 'Defaults applied',
-    description: 'Workspace settings are used for new projects.',
+    title: '기본 설정을 적용했어요',
+    description: '새 정산은 모임 설정을 그대로 따라가요.',
   },
   {
     tone: 'accent',
     icon: <InfoIcon />,
-    title: 'A new version is available',
-    description: 'Reload the page to get the latest changes.',
+    title: '정산 요청을 보냈어요',
+    description: '세 명이 모두 보내면 알려드릴게요.',
   },
   {
     // Appears in response to a failed action, so it is announced: the consumer picks the role.
     tone: 'danger',
     icon: <CircleAlertIcon />,
-    title: 'Could not save changes',
-    description: 'The server did not respond. Try again.',
+    title: '금액을 다시 확인해 주세요',
+    description: '나눈 금액을 더하면 전체 금액과 달라요.',
     role: 'alert',
   },
   {
     tone: 'success',
     icon: <CircleCheckIcon />,
-    title: 'Payment received',
-    description: 'A receipt was sent to your email address.',
+    title: '모두 보냈어요',
+    description: '받은 돈 96,000원을 내역에 정리해 뒀어요.',
   },
   {
     tone: 'warning',
     icon: <TriangleAlertIcon />,
-    title: 'Your trial ends in 3 days',
-    description: 'Add a payment method to keep your projects.',
+    title: '마감이 하루 남았어요',
+    description: '아직 두 명이 보내지 않았어요.',
   },
 ] as const;
 

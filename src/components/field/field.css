@@ -7,8 +7,10 @@
     align-items: stretch;
     gap: var(--ds-field-gap);
     font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
     font-size: var(--ds-font-size-sm);
     line-height: var(--ds-font-leading-tight);
+    word-break: keep-all;
   }
 
   .ds-field-label {

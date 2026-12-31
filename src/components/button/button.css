@@ -18,6 +18,7 @@
     background: transparent;
     color: var(--_text);
     font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
     font-size: var(--ds-button-font-size);
     font-weight: var(--ds-font-weight-semibold);
     line-height: 1;
@@ -142,7 +143,7 @@
 
     @media (prefers-reduced-motion: no-preference) {
       &:active:not([data-disabled]) {
-        scale: 0.98;
+        scale: 0.97;
       }
     }
 

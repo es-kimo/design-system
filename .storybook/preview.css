@@ -4,4 +4,5 @@ body {
   background-color: var(--ds-color-bg-canvas);
   color: var(--ds-color-fg-default);
   font-family: var(--ds-font-family-sans);
+  letter-spacing: var(--ds-font-tracking-snug);
 }

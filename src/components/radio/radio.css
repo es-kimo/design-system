@@ -80,7 +80,7 @@
 
     @media (prefers-reduced-motion: no-preference) {
       &:active:not([data-disabled], [data-readonly]) {
-        scale: 0.98;
+        scale: 0.97;
       }
     }
 
