@@ -42,7 +42,6 @@ import {
   wholeDate,
 } from './parts';
 import './screens.css';
-import './pc.css';
 
 /**
  * The same screens on a wide one: the navigation at the left, a large name with the main action
