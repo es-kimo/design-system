@@ -9,6 +9,9 @@
   flex-direction: column;
   box-sizing: border-box;
   min-height: 100dvh;
+  /* The smallest thing a finger can hit: icon buttons in the head, text links, option rows. */
+  --screen-touch: calc(var(--ds-space-10) + var(--ds-space-1));
+
   background-color: var(--ds-color-bg-canvas);
   color: var(--ds-color-fg-default);
   font-family: var(--ds-font-family-sans);
@@ -38,7 +41,7 @@
 .screen-head {
   display: grid;
   flex: none;
-  grid-template-columns: var(--ds-size-control-md) minmax(0, 1fr) var(--ds-size-control-md);
+  grid-template-columns: var(--screen-touch) minmax(0, 1fr) var(--screen-touch);
   align-items: center;
   height: var(--ds-size-control-lg);
   padding-inline: var(--ds-space-1);
@@ -68,6 +71,7 @@
 }
 
 .screen-icon-button {
+  --ds-button-height: var(--screen-touch);
   --ds-button-padding: 0;
   --ds-button-icon-size: var(--ds-font-size-2xl);
 
@@ -380,7 +384,7 @@
   display: flex;
   align-items: center;
   gap: var(--ds-space-3);
-  min-height: var(--ds-size-control-md);
+  min-height: var(--screen-touch);
   border-bottom: 1px solid var(--ds-color-border-subtle);
   font-size: var(--ds-font-size-md);
   font-weight: var(--ds-font-weight-regular);
@@ -572,7 +576,7 @@
 .screen-link {
   display: inline-flex;
   align-items: center;
-  min-height: var(--ds-size-control-md);
+  min-height: var(--screen-touch);
   color: var(--ds-color-fg-muted);
   font-size: var(--ds-font-size-sm);
   text-decoration: underline;

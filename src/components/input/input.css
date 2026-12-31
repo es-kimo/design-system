@@ -1,7 +1,7 @@
 @layer ds.components {
   .ds-input {
     --ds-input-height: var(--ds-size-control-md);
-    --ds-input-padding: var(--ds-space-3);
+    --ds-input-padding: calc(var(--ds-space-3) + var(--ds-space-0-5));
     --ds-input-radius: var(--ds-radius-md);
     /* 16px and up: iOS zooms the page when a smaller input takes focus. */
     --ds-input-font-size: var(--ds-font-size-md);

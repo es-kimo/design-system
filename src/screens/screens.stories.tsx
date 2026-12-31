@@ -278,10 +278,10 @@ export const Delete: Story = {
               이미 받은 48,000원의 기록도 함께 사라져요. 지운 뒤에는 되돌릴 수 없어요.
             </Dialog.Description>
             <div className="screen-dialog-actions">
-              <Dialog.Close render={<Button.Root variant="soft" tone="neutral" size="lg" />}>
+              <Dialog.Close render={<Button.Root variant="soft" tone="neutral" />}>
                 취소
               </Dialog.Close>
-              <Dialog.Close render={<Button.Root tone="danger" size="lg" />}>지우기</Dialog.Close>
+              <Dialog.Close render={<Button.Root tone="danger" />}>지우기</Dialog.Close>
             </div>
           </Dialog.Popup>
         </Dialog.Portal>
