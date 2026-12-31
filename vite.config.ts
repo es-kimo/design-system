@@ -1,12 +1,31 @@
+import { readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import { playwright } from '@vitest/browser-playwright';
+import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 /** light-dark() must reach the browser untouched: transpiling it breaks `color-scheme` overrides. */
 export const cssTarget = ['chrome123', 'edge123', 'firefox120', 'safari17.5'];
 
+/** `SCREENS.md` ships beside the code, so an agent finds it in `node_modules`. Library build only. */
+function screensDoc(): Plugin {
+  let library = false;
+  return {
+    name: 'screens-doc',
+    apply: 'build',
+    configResolved(config) {
+      library = Boolean(config.build.lib);
+    },
+    generateBundle() {
+      if (!library) return;
+      const source = readFileSync(new URL('SCREENS.md', import.meta.url), 'utf8');
+      this.emitFile({ type: 'asset', fileName: 'SCREENS.md', source });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), screensDoc()],
   build: {
     cssTarget,
     lib: {
