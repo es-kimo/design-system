@@ -1,0 +1,510 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { type ReactNode, useId, useState } from 'react';
+import { Avatar } from '../components/avatar';
+import { Badge } from '../components/badge';
+import { Button } from '../components/button';
+import { Field } from '../components/field';
+import { Input } from '../components/input';
+import { Select } from '../components/select';
+import { Separator } from '../components/separator';
+import { Sheet } from '../components/sheet';
+import { Switch } from '../components/switch';
+import { Table } from '../components/table';
+import { Toast } from '../components/toast';
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  ChevronsUpDownIcon,
+  PlusIcon,
+  XIcon,
+} from '../icons';
+import { Nudge, SideNav, Tell, Toasts, useTelling } from './parts';
+import './screens.css';
+import './pc.css';
+
+/**
+ * The same screens on a wide one: the navigation at the left, a large name with the main action
+ * beside it, lists as tables, and what a row leads to in a sheet from the right. No foot.
+ */
+const meta = {
+  title: 'Screens',
+  parameters: { screenshot: { width: 1280, height: 800 } },
+} satisfies Meta;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const settlements = [
+  {
+    name: '주말 등산 모임',
+    people: '4명',
+    date: '12월 28일',
+    progress: '2명 남음',
+    kind: '받을 돈',
+    amount: '+24,000원',
+  },
+  {
+    name: '12월 독서 모임',
+    people: '6명',
+    date: '12월 21일',
+    progress: '1명 남음',
+    kind: '받을 돈',
+    amount: '+18,000원',
+  },
+  {
+    name: '팀 점심',
+    tag: { tone: 'danger', label: '오늘 마감' },
+    people: '5명',
+    date: '12월 30일',
+    progress: '3명 보냄',
+    kind: '보낼 돈',
+    amount: '-9,500원',
+  },
+  {
+    name: '집들이 선물',
+    tag: { tone: 'neutral', label: '정산 끝' },
+    people: '3명',
+    date: '12월 14일',
+    progress: '모두 보냄',
+    kind: '받은 돈',
+    amount: '36,000원',
+  },
+] as const;
+
+const people = [
+  { name: '나', short: '하늘', note: '정산을 만든 사람', sent: true },
+  { name: '박서연', short: '서연', note: '12월 28일', sent: true },
+  { name: '최민준', short: '민준', note: '아직 보내지 않았어요', sent: false },
+  { name: '정하린', short: '하린', note: '아직 보내지 않았어요', sent: false },
+];
+const waiting = people.filter(({ sent }) => !sent).map(({ name }) => name);
+
+function CloseButton() {
+  return (
+    <Sheet.Close
+      render={<Button.Root variant="ghost" tone="neutral" size="sm" />}
+      aria-label="닫기"
+    >
+      <XIcon />
+    </Sheet.Close>
+  );
+}
+
+/** What a row leads to opens beside the list instead of replacing it. */
+function DetailSheet({ open, onOpenChange }: { open: boolean; onOpenChange(open: boolean): void }) {
+  const { add } = Toast.useToastManager();
+  const { all, step, everyone, tell, tellAll } = useTelling(waiting, () =>
+    add({ title: '두 명에게 알렸어요.' }),
+  );
+  return (
+    <Sheet.Root open={open} onOpenChange={onOpenChange} swipeDirection="right">
+      <Sheet.Portal>
+        <Sheet.Backdrop />
+        <Sheet.Viewport>
+          <Sheet.Popup>
+            <Sheet.Content>
+              <Sheet.Header>
+                <Sheet.Title>주말 등산 모임</Sheet.Title>
+                <Badge.Root tone="accent">받는 중</Badge.Root>
+                <CloseButton />
+              </Sheet.Header>
+              <Sheet.Body className="pc-sheet">
+                <p className="screen-figure">96,000원</p>
+                <p className="screen-label">4명 · 12월 28일 · 한 사람에 24,000원</p>
+                <section className="pc-sheet-section">
+                  <div className="pc-section-head">
+                    <h3>보낸 사람</h3>
+                    <span>
+                      <strong>2</strong> / 4명
+                    </span>
+                  </div>
+                  {people.map(({ name, short, note, sent }) => (
+                    <div key={name} className="screen-row">
+                      <Avatar.Root>
+                        <Avatar.Fallback aria-hidden>{short}</Avatar.Fallback>
+                      </Avatar.Root>
+                      <div className="screen-row-main">
+                        <div className="screen-row-title">{name}</div>
+                        <div className="screen-row-meta">{note}</div>
+                      </div>
+                      {sent ? (
+                        <span className="screen-sent">
+                          <CheckIcon />
+                          보냄
+                        </span>
+                      ) : (
+                        <Tell step={step(name)} onTell={() => tell(name)} />
+                      )}
+                    </div>
+                  ))}
+                </section>
+                <section className="pc-sheet-section">
+                  <div className="pc-section-head">
+                    <h3>정산 내용</h3>
+                  </div>
+                  <dl className="screen-receipt screen-sheet-receipt">
+                    <dt>저녁 식사</dt>
+                    <dd>62,000원</dd>
+                    <dt>카페</dt>
+                    <dd>18,000원</dd>
+                    <dt>주차</dt>
+                    <dd>16,000원</dd>
+                    <dt data-total>합계</dt>
+                    <dd data-total>96,000원</dd>
+                  </dl>
+                </section>
+              </Sheet.Body>
+              <Sheet.Footer>
+                <Button.Root
+                  variant="soft"
+                  tone="neutral"
+                  onClick={() => add({ title: '링크를 복사했어요' })}
+                >
+                  링크 복사
+                </Button.Root>
+                <Button.Root
+                  loading={all === 'busy'}
+                  disabled={everyone}
+                  focusableWhenDisabled
+                  onClick={tellAll}
+                >
+                  {everyone ? '모두에게 알렸어요' : '한 번에 알려주기'}
+                </Button.Root>
+              </Sheet.Footer>
+            </Sheet.Content>
+          </Sheet.Popup>
+        </Sheet.Viewport>
+      </Sheet.Portal>
+    </Sheet.Root>
+  );
+}
+
+function HomeScreen({ detail = false }: { detail?: boolean }) {
+  const [open, setOpen] = useState(detail);
+  return (
+    <div className="screen pc">
+      <SideNav current="홈" />
+      <main className="pc-main">
+        <div className="pc-content">
+          <header className="pc-head">
+            <h1>홈</h1>
+            <Button.Root size="sm">
+              <PlusIcon />새 정산
+            </Button.Root>
+          </header>
+          <div className="pc-summary">
+            <div>
+              <p className="screen-label">이번 달 받을 돈</p>
+              <p className="screen-figure">42,000원</p>
+              <div className="screen-summary-foot">
+                세 명이 아직 안 보냈어요.
+                <Nudge toast="세 명에게 알렸어요">한 번에 알려주기</Nudge>
+              </div>
+            </div>
+            <Separator.Root orientation="vertical" />
+            <div>
+              <p className="screen-label">이번 달 보낼 돈</p>
+              <p className="screen-figure">9,500원</p>
+              <div className="screen-summary-foot">팀 점심이 오늘 마감이에요.</div>
+            </div>
+            <Separator.Root orientation="vertical" />
+            <div>
+              <p className="screen-label">이번 달 받은 돈</p>
+              <p className="screen-figure">36,000원</p>
+              <div className="screen-summary-foot">정산 한 건이 끝났어요.</div>
+            </div>
+          </div>
+          <section className="pc-section">
+            <div className="pc-section-head">
+              <h2>진행 중인 정산</h2>
+              <Button.Root variant="ghost" tone="neutral" size="sm" render={<a href="#history" />}>
+                전체 보기
+                <ChevronRightIcon />
+              </Button.Root>
+            </div>
+            <Table.Root aria-label="진행 중인 정산">
+              <Table.Header>
+                <Table.Row>
+                  <Table.ColumnHeader>모임</Table.ColumnHeader>
+                  <Table.ColumnHeader>인원</Table.ColumnHeader>
+                  <Table.ColumnHeader sort="none">
+                    <Table.SortTrigger>
+                      만든 날
+                      <ChevronsUpDownIcon />
+                    </Table.SortTrigger>
+                  </Table.ColumnHeader>
+                  <Table.ColumnHeader>진행</Table.ColumnHeader>
+                  <Table.ColumnHeader>구분</Table.ColumnHeader>
+                  <Table.ColumnHeader sort="none" align="end">
+                    <Table.SortTrigger>
+                      금액
+                      <ChevronsUpDownIcon />
+                    </Table.SortTrigger>
+                  </Table.ColumnHeader>
+                </Table.Row>
+              </Table.Header>
+              <Table.Body>
+                {settlements.map(
+                  ({ name, people, date, progress, kind, amount, ...row }, index) => (
+                    <Table.Row key={name}>
+                      <Table.RowHeader>
+                        {/* The first row has its detail here; the others stand for links to theirs. */}
+                        {index === 0 ? (
+                          <Table.RowTrigger onClick={() => setOpen(true)}>{name}</Table.RowTrigger>
+                        ) : (
+                          <Table.RowTrigger render={<a href="#detail" />}>{name}</Table.RowTrigger>
+                        )}
+                        {'tag' in row && (
+                          <Badge.Root tone={row.tag.tone}>{row.tag.label}</Badge.Root>
+                        )}
+                      </Table.RowHeader>
+                      <Table.Cell>{people}</Table.Cell>
+                      <Table.Cell>{date}</Table.Cell>
+                      <Table.Cell>{progress}</Table.Cell>
+                      <Table.Cell>{kind}</Table.Cell>
+                      <Table.Cell numeric tone={kind === '받을 돈' ? 'accent' : 'neutral'}>
+                        {amount}
+                      </Table.Cell>
+                    </Table.Row>
+                  ),
+                )}
+              </Table.Body>
+            </Table.Root>
+          </section>
+        </div>
+      </main>
+      <DetailSheet open={open} onOpenChange={setOpen} />
+    </div>
+  );
+}
+
+export const PcHome: Story = {
+  render: () => (
+    <Toasts className="">
+      <HomeScreen />
+    </Toasts>
+  ),
+};
+
+/** Pressing a row: the list stays where it was and its detail comes in from the right. */
+export const PcDetail: Story = {
+  render: () => (
+    <Toasts className="">
+      <HomeScreen detail />
+    </Toasts>
+  ),
+};
+
+function SwitchRow({ title, note, on }: { title: string; note: string; on?: boolean }) {
+  const id = useId();
+  return (
+    <div className="screen-row" data-setting>
+      <div className="screen-row-main">
+        <label className="screen-row-label" htmlFor={id}>
+          {title}
+        </label>
+        <div className="screen-row-meta" id={`${id}-note`}>
+          {note}
+        </div>
+      </div>
+      <Switch.Root id={id} aria-describedby={`${id}-note`} defaultChecked={on}>
+        <Switch.Thumb />
+      </Switch.Root>
+    </div>
+  );
+}
+
+function Options({ items }: { items: readonly string[] }) {
+  return (
+    <Select.Portal>
+      <Select.Positioner sideOffset={4} alignItemWithTrigger={false}>
+        <Select.Popup>
+          <Select.List>
+            {items.map((item) => (
+              <Select.Item key={item} value={item}>
+                <Select.ItemText>{item}</Select.ItemText>
+                <Select.ItemIndicator>
+                  <CheckIcon />
+                </Select.ItemIndicator>
+              </Select.Item>
+            ))}
+          </Select.List>
+        </Select.Popup>
+      </Select.Positioner>
+    </Select.Portal>
+  );
+}
+
+function Chevron({ children }: { children?: ReactNode }) {
+  return (
+    <span className="screen-chevron">
+      {children}
+      <ChevronRightIcon />
+    </span>
+  );
+}
+
+const banks = ['카카오뱅크', '토스뱅크', '국민은행', '신한은행', '우리은행'];
+const languages = ['한국어', 'English'];
+
+/** A form in a sheet: the fields scroll, and the two answers stay at the foot. */
+function AccountSheet({ onSaved }: { onSaved(): void }) {
+  const [saving, setSaving] = useState(false);
+  const save = () => {
+    setSaving(true);
+    setTimeout(() => {
+      setSaving(false);
+      onSaved();
+    }, 900);
+  };
+  return (
+    <Sheet.Portal>
+      <Sheet.Backdrop />
+      <Sheet.Viewport>
+        <Sheet.Popup>
+          <Sheet.Content>
+            <Sheet.Header>
+              <Sheet.Title>받을 계좌</Sheet.Title>
+              <CloseButton />
+            </Sheet.Header>
+            <Sheet.Body className="pc-sheet">
+              <Sheet.Description>
+                정산을 받을 계좌예요. 바꾸면 다음 정산부터 새 계좌로 받아요.
+              </Sheet.Description>
+              <form className="pc-sheet-form">
+                <Field.Root>
+                  <Field.Label>은행</Field.Label>
+                  <Select.Root defaultValue={banks[0]}>
+                    <Select.Trigger>
+                      <Select.Value />
+                      <Select.Icon>
+                        <ChevronDownIcon />
+                      </Select.Icon>
+                    </Select.Trigger>
+                    <Options items={banks} />
+                  </Select.Root>
+                </Field.Root>
+                <Field.Root>
+                  <Field.Label>계좌 번호</Field.Label>
+                  <Input.Root
+                    className="screen-digits"
+                    inputMode="numeric"
+                    defaultValue="3333-01-2345678"
+                  />
+                  <Field.Description>숫자만 적어도 돼요.</Field.Description>
+                </Field.Root>
+                <Field.Root>
+                  <Field.Label>예금주</Field.Label>
+                  <Input.Root defaultValue="김하늘" />
+                  <Field.Description>받는 분에게 이 이름이 보여요.</Field.Description>
+                </Field.Root>
+              </form>
+            </Sheet.Body>
+            <Sheet.Footer>
+              <Sheet.Close render={<Button.Root variant="soft" tone="neutral" />}>취소</Sheet.Close>
+              <Button.Root loading={saving} onClick={save}>
+                저장하기
+              </Button.Root>
+            </Sheet.Footer>
+          </Sheet.Content>
+        </Sheet.Popup>
+      </Sheet.Viewport>
+    </Sheet.Portal>
+  );
+}
+
+function SettingsScreen() {
+  const { add } = Toast.useToastManager();
+  const [open, setOpen] = useState(true);
+  const language = useId();
+  return (
+    <div className="screen pc">
+      <SideNav current="내 정보" />
+      <main className="pc-main">
+        <div className="pc-content">
+          <header className="pc-head">
+            <h1>내 정보</h1>
+          </header>
+          <section className="pc-settings-section">
+            <h2>프로필</h2>
+            <div className="pc-profile">
+              <Avatar.Root>
+                <Avatar.Fallback aria-hidden>하늘</Avatar.Fallback>
+              </Avatar.Root>
+              <div className="screen-row-main">
+                <strong>김하늘</strong>
+                <p className="screen-row-meta">받을 계좌가 등록되어 있어요</p>
+              </div>
+              <Button.Root variant="soft" tone="neutral" size="sm">
+                프로필 고치기
+              </Button.Root>
+            </div>
+          </section>
+          <section className="pc-settings-section">
+            <h2>알림</h2>
+            <div>
+              <SwitchRow title="정산 알림" note="누가 돈을 보내면 알려드려요" on />
+              <SwitchRow title="마감 하루 전 알림" note="아직 안 보낸 정산을 알려드려요" on />
+              <SwitchRow title="밤에는 조용히" note="밤 10시부터 아침 8시까지" />
+            </div>
+          </section>
+          <section className="pc-settings-section">
+            <h2>계정</h2>
+            <div>
+              <Sheet.Root open={open} onOpenChange={setOpen} swipeDirection="right">
+                <Sheet.Trigger className="screen-row pc-row-button">
+                  <span className="screen-row-main">받을 계좌 관리</span>
+                  <Chevron>
+                    카카오뱅크 <span className="screen-digits">3333-01-2345678</span>
+                  </Chevron>
+                </Sheet.Trigger>
+                <AccountSheet
+                  onSaved={() => {
+                    setOpen(false);
+                    add({ title: '받을 계좌를 바꿨어요.' });
+                  }}
+                />
+              </Sheet.Root>
+              <div className="screen-row" data-setting>
+                <div className="screen-row-main" id={language}>
+                  언어
+                </div>
+                <Select.Root defaultValue={languages[0]}>
+                  <Select.Trigger size="sm" aria-labelledby={language}>
+                    <Select.Value />
+                    <Select.Icon>
+                      <ChevronDownIcon />
+                    </Select.Icon>
+                  </Select.Trigger>
+                  <Options items={languages} />
+                </Select.Root>
+              </div>
+              <a className="screen-row" href="#terms">
+                <span className="screen-row-main">약관과 정책</span>
+                <Chevron />
+              </a>
+            </div>
+          </section>
+          <div className="pc-rest screen-links">
+            <a className="screen-link" href="#logout">
+              로그아웃
+            </a>
+            <Separator.Root orientation="vertical" />
+            <a className="screen-link" href="#leave">
+              탈퇴하기
+            </a>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+/** A form on a wide screen opens in a sheet too: the screen it changes stays in view behind it. */
+export const PcSettings: Story = {
+  render: () => (
+    <Toasts className="">
+      <SettingsScreen />
+    </Toasts>
+  ),
+};

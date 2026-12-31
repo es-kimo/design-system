@@ -26,7 +26,8 @@
   margin: 0;
 }
 
-:where(.screen a) {
+/* The navigation's links are the component's to color; every other link reads as its text. */
+:where(.screen a:not(.ds-nav-link)) {
   color: inherit;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
@@ -582,34 +583,10 @@
   text-underline-offset: var(--ds-space-1);
 }
 
+/* The tab bar leaves room under the tabs for the edge of the phone. */
 .screen-nav {
-  display: grid;
   flex: none;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-6);
-  border-top: 1px solid var(--ds-color-border-subtle);
-  font-size: var(--ds-font-size-2xs);
-  text-align: center;
-
-  & a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: var(--ds-space-1);
-    height: var(--ds-size-control-lg);
-    color: var(--ds-color-fg-subtle);
-    font-weight: var(--ds-font-weight-medium);
-  }
-
-  & svg {
-    font-size: var(--ds-size-icon-lg);
-  }
-
-  & a[aria-current] {
-    color: var(--ds-color-accent-fg);
-    font-weight: var(--ds-font-weight-semibold);
-  }
+  padding-bottom: var(--ds-space-6);
 }
 
 /* Inside a sheet or a dialog the receipt and the actions keep their distance from the text. */

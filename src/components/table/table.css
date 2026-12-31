@@ -1,0 +1,220 @@
+/* A list on a wide screen: the same rows, split into columns. The band belongs to the head only. */
+@layer ds.components {
+  .ds-table {
+    --ds-table-header-height: var(--ds-space-10);
+    --ds-table-row-height: calc(var(--ds-size-control-lg) + var(--ds-space-1));
+    /* Between two columns. */
+    --ds-table-gap: var(--ds-space-4);
+    /* Before the first column and after the last: the band and the text start at the same place. */
+    --ds-table-inset: var(--ds-space-3);
+    --ds-table-radius: var(--ds-radius-md);
+
+    width: 100%;
+    border-spacing: 0;
+    border-collapse: separate;
+    color: var(--ds-color-fg-default);
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--ds-font-size-sm);
+    line-height: var(--ds-font-leading-normal);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ds-table-column-header,
+  .ds-table-row-header,
+  .ds-table-cell {
+    box-sizing: border-box;
+    padding: 0 calc(var(--ds-table-gap) / 2);
+    text-align: start;
+    vertical-align: middle;
+    white-space: nowrap;
+
+    &:first-child {
+      padding-inline-start: var(--ds-table-inset);
+    }
+
+    &:last-child {
+      padding-inline-end: var(--ds-table-inset);
+    }
+
+    &[data-align="end"] {
+      text-align: end;
+    }
+  }
+
+  .ds-table-column-header {
+    height: var(--ds-table-header-height);
+    background-color: var(--ds-color-bg-subtle);
+    color: var(--ds-color-fg-muted);
+    font-size: var(--ds-font-size-xs);
+    font-weight: var(--ds-font-weight-regular);
+
+    /* The band is one piece, rounded at its two ends. */
+    &:first-child {
+      border-start-start-radius: var(--ds-table-radius);
+      border-end-start-radius: var(--ds-table-radius);
+    }
+
+    &:last-child {
+      border-start-end-radius: var(--ds-table-radius);
+      border-end-end-radius: var(--ds-table-radius);
+    }
+
+    &:is([aria-sort="ascending"], [aria-sort="descending"]) {
+      color: var(--ds-color-fg-default);
+      font-weight: var(--ds-font-weight-semibold);
+    }
+  }
+
+  .ds-table-sort-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-space-1);
+    min-height: var(--ds-size-control-sm);
+    padding: 0;
+    border: 0;
+    border-radius: var(--ds-radius-sm);
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    /* Buttons reset it, and `font` does not carry it. */
+    letter-spacing: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--ds-duration-fast) var(--ds-easing-out);
+
+    & > .ds-icon {
+      font-size: var(--ds-size-icon-sm);
+    }
+
+    /* Both arrows mean "not sorted by this yet", so they step back. */
+    [aria-sort="none"] > & > .ds-icon {
+      color: var(--ds-color-border-strong);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--ds-color-fg-default);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  .ds-table-row {
+    /* What the row trigger's face, target and focus ring are measured from. */
+    position: relative;
+    z-index: 0;
+  }
+
+  .ds-table-row-header,
+  .ds-table-cell {
+    height: var(--ds-table-row-height);
+    border-bottom: 1px solid var(--ds-color-border-subtle);
+
+    .ds-table-row:last-child > & {
+      border-bottom-color: transparent;
+    }
+  }
+
+  .ds-table-row-header {
+    /* Takes what the other columns leave; `max-width` lets it shrink below its text. */
+    width: 100%;
+    max-width: 0;
+    overflow: hidden;
+    font-size: var(--ds-font-size-md);
+    font-weight: var(--ds-font-weight-semibold);
+    text-overflow: ellipsis;
+
+    /* What stands beside the name (a badge) keeps a small distance from it. */
+    & > * + * {
+      margin-inline-start: var(--ds-space-1-5);
+    }
+  }
+
+  .ds-table-cell {
+    color: var(--ds-color-fg-muted);
+
+    &[data-numeric] {
+      color: var(--ds-color-fg-default);
+      font-size: var(--ds-font-size-lg);
+      font-weight: var(--ds-font-weight-bold);
+    }
+
+    &[data-tone="accent"] {
+      color: var(--ds-color-accent-fg);
+    }
+
+    /* Things to press inside a row stay above the row's own target. */
+    & > * {
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  .ds-table-row-trigger {
+    display: inline-block;
+    max-width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    /* The face the row answers with: from edge to edge, under the text of every cell. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: var(--ds-table-radius);
+      transition: background-color var(--ds-duration-fast) var(--ds-easing-out);
+    }
+
+    /* The whole row is the target, wherever in it the press lands. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--ds-table-radius);
+    }
+
+    /* Only a row with a trigger answers, so a row to read stays still. */
+    @media (hover: hover) {
+      .ds-table-row:hover &::before {
+        background-color: var(--ds-color-bg-subtle);
+      }
+    }
+
+    &:active::before {
+      background-color: var(--ds-color-bg-muted);
+    }
+
+    &:focus-visible {
+      outline: 0;
+
+      &::after {
+        outline: 2px solid var(--ds-color-border-focus);
+        outline-offset: -2px;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-table-sort-trigger,
+    .ds-table-row-trigger::before {
+      transition-duration: 0s;
+    }
+  }
+}
