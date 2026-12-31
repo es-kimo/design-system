@@ -1,0 +1,171 @@
+@layer ds.components {
+  .ds-slider {
+    --ds-slider-track-size: var(--ds-space-1-5);
+    --ds-slider-thumb-size: var(--ds-space-6);
+    --ds-slider-gap: var(--ds-space-1-5);
+    /* Length of a vertical slider; a horizontal one fills its container. */
+    --ds-slider-length: calc(var(--ds-space-16) * 2);
+    /* Smallest area that takes a press across the track, however thin it is drawn. */
+    --ds-slider-target: calc(var(--ds-space-10) + var(--ds-space-1));
+
+    /* The name on the left, the value on the right, the control on a line of its own. */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--ds-slider-gap) var(--ds-space-3);
+    color: var(--ds-color-fg-default);
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--ds-font-size-sm);
+    line-height: var(--ds-font-leading-tight);
+    word-break: keep-all;
+
+    &[data-size="sm"] {
+      --ds-slider-track-size: var(--ds-space-1);
+      --ds-slider-thumb-size: var(--ds-space-5);
+    }
+
+    &[data-size="lg"] {
+      --ds-slider-track-size: var(--ds-space-2);
+      --ds-slider-thumb-size: calc(var(--ds-space-6) + var(--ds-space-1));
+    }
+
+    &[data-orientation="vertical"] {
+      display: inline-grid;
+      grid-template-columns: auto;
+      justify-items: center;
+    }
+  }
+
+  .ds-slider-label {
+    font-weight: var(--ds-font-weight-semibold);
+
+    &[data-disabled] {
+      color: var(--ds-color-fg-disabled);
+    }
+  }
+
+  /*
+   * The value is always there as text: the position of a thumb alone says too little. It stays
+   * readable while disabled, since it is still what the setting is.
+   */
+  .ds-slider-value {
+    grid-column: 2;
+    justify-self: end;
+    font-weight: var(--ds-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+
+    &[data-orientation="vertical"] {
+      grid-column: 1;
+      justify-self: center;
+    }
+  }
+
+  .ds-slider-control {
+    position: relative;
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--ds-slider-thumb-size);
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: max(100%, var(--ds-slider-target));
+      translate: 0 -50%;
+    }
+
+    &[data-orientation="vertical"] {
+      justify-content: center;
+      width: var(--ds-slider-thumb-size);
+      height: var(--ds-slider-length);
+
+      &::before {
+        top: 0;
+        left: 50%;
+        width: max(100%, var(--ds-slider-target));
+        height: 100%;
+        translate: -50% 0;
+      }
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+  }
+
+  .ds-slider-track {
+    width: 100%;
+    height: var(--ds-slider-track-size);
+    border-radius: var(--ds-radius-full);
+    background-color: var(--ds-color-bg-muted);
+
+    &[data-orientation="vertical"] {
+      width: var(--ds-slider-track-size);
+      height: 100%;
+    }
+
+    /* Backgrounds are dropped in forced colors, so the track needs an edge of its own there. */
+    @media (forced-colors: active) {
+      border: 1px solid ButtonText;
+    }
+  }
+
+  .ds-slider-indicator {
+    border-radius: inherit;
+    background-color: var(--ds-color-accent-solid);
+
+    &[data-orientation="horizontal"] {
+      height: 100%;
+    }
+
+    &[data-orientation="vertical"] {
+      width: 100%;
+    }
+
+    &[data-disabled] {
+      background-color: var(--ds-color-fg-disabled);
+    }
+
+    @media (forced-colors: active) {
+      background-color: Highlight;
+    }
+  }
+
+  .ds-slider-thumb {
+    box-sizing: border-box;
+    width: var(--ds-slider-thumb-size);
+    height: var(--ds-slider-thumb-size);
+    border: 1.5px solid var(--ds-color-border-strong);
+    border-radius: var(--ds-radius-full);
+    background-color: var(--ds-color-bg-surface);
+    transition-property: border-color, box-shadow;
+    transition-duration: var(--ds-duration-fast);
+    transition-timing-function: var(--ds-easing-out);
+
+    /* Being dragged is this control's focus: the same edge and halo an input takes. */
+    &[data-dragging] {
+      border-color: var(--ds-color-accent-solid);
+      box-shadow: 0 0 0 var(--ds-space-1) var(--ds-color-accent-subtle-hover);
+    }
+
+    /* The range input inside the thumb is what takes the keyboard. */
+    &:has(:focus-visible) {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+
+    &[data-disabled] {
+      border-color: var(--ds-color-border-default);
+    }
+  }
+}

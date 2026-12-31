@@ -28,7 +28,9 @@
     font-size: var(--ds-font-size-xs);
   }
 
+  /* Takes the place of the description, so it is set the same. */
   .ds-field-error {
     color: var(--ds-color-danger-fg);
+    font-size: var(--ds-font-size-xs);
   }
 }

@@ -731,3 +731,78 @@
 .screen-rest .screen-link {
   font-size: var(--ds-font-size-xs);
 }
+
+/* Under a field: help on the left, and what the field is counting at the far end of the same line. */
+.screen-help {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+}
+
+.screen-count {
+  flex: none;
+  color: var(--ds-color-fg-subtle);
+  font-size: var(--ds-font-size-xs);
+  font-variant-numeric: tabular-nums;
+
+  &[data-over] {
+    color: var(--ds-color-danger-fg);
+  }
+}
+
+.screen-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A setting inside a form: its name and a note on the left, the control at the far end. */
+.screen-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+
+  & .screen-row-label {
+    font-size: var(--ds-font-size-md);
+    font-weight: var(--ds-font-weight-regular);
+    line-height: var(--ds-font-leading-normal);
+  }
+
+  & .screen-row-meta {
+    display: block;
+    line-height: var(--ds-font-leading-normal);
+  }
+}
+
+/*
+ * A count is read with its unit ("4명"), and `Intl` has no unit for people: the input shrinks to
+ * its digits and the unit follows them, the pair centered between the buttons.
+ */
+.screen-people-count {
+  --ds-number-field-width: calc(var(--ds-size-control-md) * 3 + var(--ds-space-1));
+
+  & input {
+    flex: none;
+    width: auto;
+    margin-inline-start: auto;
+    field-sizing: content;
+  }
+
+  & .screen-unit {
+    margin-inline-end: auto;
+    font-weight: var(--ds-font-weight-semibold);
+  }
+}
+
+/* The ends of a scale, under its slider. */
+.screen-scale {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  color: var(--ds-color-fg-subtle);
+  font-size: var(--ds-font-size-xs);
+}
