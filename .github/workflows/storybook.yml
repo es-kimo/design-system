@@ -1,21 +1,23 @@
 name: Storybook
 
+# main은 Pages 루트에, PR은 pr-<번호>/ 에 올린다. 사이트는 gh-pages 브랜치에 있다.
 on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: storybook-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -27,17 +29,137 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build:storybook
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-artifact@v4
         with:
+          name: storybook
           path: storybook-static
+          retention-days: 7
 
-  deploy:
+  # 쓰기 토큰은 이 job에만 있고, 이 job은 저장소 코드를 받지도 실행하지도 않는다.
+  # fork에서 온 PR은 토큰이 읽기 전용이라 건너뛴다(빌드 결과는 위 아티팩트로 받는다).
+  publish:
     needs: build
+    # build는 PR이 닫힐 때 건너뛰지만 미리보기는 그때도 지워야 한다.
+    if: >-
+      ${{ !cancelled() && needs.build.result != 'failure' && (
+        (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+        (github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
+      ) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: write
+      pull-requests: write
+      pages: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      DEST: ${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || '.' }}
+      SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      REMOVE: ${{ github.event.action == 'closed' }}
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - if: env.REMOVE != 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: storybook
+          path: storybook-static
+
+      - name: gh-pages에 반영
+        run: |
+          set -euo pipefail
+          remote="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config --global credential.helper '!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f'
+
+          # 다른 PR이 먼저 push했으면 그 위에서 다시 만든다. 각자 자기 폴더만 건드리므로 충돌은 없다.
+          for _ in $(seq 8); do
+            rm -rf site
+            git init -q -b gh-pages site
+            base=
+            if git -C site fetch -q --depth=1 "$remote" gh-pages; then
+              base=$(git -C site rev-parse FETCH_HEAD)
+              git -C site checkout -q --detach FETCH_HEAD
+            fi
+
+            if [ "$REMOVE" = true ]; then
+              rm -rf "site/$DEST"
+            elif [ "$DEST" = . ]; then
+              find site -mindepth 1 -maxdepth 1 ! -name .git ! -name 'pr-*' -exec rm -rf {} +
+              cp -R storybook-static/. site/
+              # 충돌이 난 채 닫힌 PR은 closed 워크플로가 돌지 않는다. 남은 미리보기를 여기서 걷는다.
+              open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --paginate --jq '.[].number')
+              for dir in site/pr-*/; do
+                [ -d "$dir" ] || continue
+                number=${dir#site/pr-}
+                grep -qx "${number%/}" <<<"$open" || rm -rf "$dir"
+              done
+            else
+              rm -rf "site/$DEST"
+              cp -R storybook-static "site/$DEST"
+            fi
+            # 배포가 끝났는지는 이 파일이 새 값으로 보이는지로 안다.
+            [ "$REMOVE" = true ] || echo "$SHA" > "site/$DEST/commit.txt"
+            touch site/.nojekyll
+
+            git -C site add -A
+            tree=$(git -C site write-tree)
+            if [ -n "$base" ] && [ "$tree" = "$(git -C site rev-parse "$base^{tree}")" ]; then
+              echo '바뀐 것이 없어요.'
+              exit 0
+            fi
+            # 빌드마다 9MB쯤이라 이력을 쌓지 않는다. 브랜치는 늘 커밋 하나다.
+            commit=$(git -C site commit-tree "$tree" -m "$DEST: $([ "$REMOVE" = true ] && echo 지움 || echo "$SHA")")
+            if git -C site push -q "$remote" "$commit:refs/heads/gh-pages" "--force-with-lease=refs/heads/gh-pages:$base"; then
+              exit 0
+            fi
+            # 같이 밀린 실행끼리 다시 부딪히지 않게 기다리는 시간을 흩는다.
+            sleep $((RANDOM % 15 + 1))
+          done
+          echo '::error::gh-pages에 push하지 못했어요.'
+          exit 1
+
+      - name: Pages에 뜰 때까지 기다리기
+        id: pages
+        if: env.REMOVE != 'true'
+        run: |
+          set -euo pipefail
+          pages=$(gh api "repos/$GITHUB_REPOSITORY/pages" 2>/dev/null || true)
+          if [ "$(jq -r '"\(.build_type) \(.source.branch) \(.source.path)"' <<<"$pages")" != 'legacy gh-pages /' ]; then
+            echo "::error title=GitHub Pages 설정을 바꿔 주세요::Settings → Pages → Build and deployment에서 Source를 'Deploy from a branch', Branch를 'gh-pages'와 '/ (root)'로 고른 뒤 이 job을 다시 실행해 주세요."
+            exit 1
+          fi
+          url=$(jq -r '.html_url' <<<"$pages")
+          url="${url%/}/"
+          [ "$DEST" = . ] || url="$url$DEST/"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+          for _ in $(seq 60); do
+            if [ "$(curl -fsSL "${url}commit.txt" 2>/dev/null || true)" = "$SHA" ]; then
+              echo "$url" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::5분이 지나도 $url 에 새 빌드가 보이지 않아요. Actions의 'pages build and deployment' 실행을 확인해 주세요."
+          exit 1
+
+      - name: PR 댓글 갱신
+        if: github.event_name == 'pull_request'
+        env:
+          URL: ${{ steps.pages.outputs.url }}
+        run: |
+          set -euo pipefail
+          marker='<!-- storybook-preview -->'
+          if [ "$REMOVE" = true ]; then
+            body="$marker"$'\n''PR이 닫혀서 Storybook 미리보기를 지웠어요.'
+          else
+            body="$marker"$'\n'"**Storybook 미리보기** $URL"$'\n\n'"\`${SHA:0:7}\`까지 들어 있어요. 방금 올린 변경이 안 보이면 새로 고침해 주세요."
+          fi
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" --paginate \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id" | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" --silent
+          elif [ "$REMOVE" != true ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$body" --silent
+          fi
