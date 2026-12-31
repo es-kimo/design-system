@@ -1,6 +1,7 @@
 import { Combobox as BaseCombobox } from '@base-ui/react/combobox';
 import { cx } from '../../utils/class-name';
 import { styled } from '../../utils/styled';
+import '../../styles/chip.css';
 import '../../styles/inset-button.css';
 import '../../styles/list.css';
 import '../../styles/surface.css';

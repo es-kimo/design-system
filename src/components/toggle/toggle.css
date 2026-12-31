@@ -138,8 +138,10 @@
       .ds-toggle-group & {
         --_bg: transparent;
 
+        /* Said again here: the band's own rule for the chosen cell would bring the accent back. */
         &[data-pressed] {
           --_bg: var(--ds-color-bg-subtle);
+          --_text: var(--ds-color-fg-disabled);
         }
       }
     }

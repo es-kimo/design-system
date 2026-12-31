@@ -66,3 +66,75 @@ export function weeksOf(month: string) {
   }
   return weeks;
 }
+
+/** A stretch of days. Either end may still be missing while it is being chosen. */
+export interface DateRange {
+  start: string | null;
+  end: string | null;
+}
+
+/** How many days a range covers, both ends counted: Dec 8 to Dec 14 is 7. */
+export function countDays({ start, end }: DateRange) {
+  if (!start || !end) return 0;
+  return Math.round((toDate(end).getTime() - toDate(start).getTime()) / DAY) + 1;
+}
+
+export interface FormatRangeOptions {
+  /** Write the year ("2026년 12월 1일 ~ 12월 24일"). @default true */
+  year?: boolean;
+  /** Leave out what the end shares with the start, the month too ("12월 1일 ~ 24일"). @default false */
+  compact?: boolean;
+  /** @default 'ko-KR' */
+  locale?: string;
+}
+
+/**
+ * A range as text for a trigger or a button. The end drops the year when it is the start's;
+ * a range across two years names both. `null` while either end is missing.
+ */
+export function formatRange(
+  { start, end }: DateRange,
+  { year = true, compact = false, locale = 'ko-KR' }: FormatRangeOptions = {},
+) {
+  if (!start || !end) return null;
+  const sameYear = start.slice(0, 4) === end.slice(0, 4);
+  const sameMonth = monthOf(start) === monthOf(end);
+  const format = (day: string, withYear: boolean, withMonth = true) =>
+    new Intl.DateTimeFormat(locale, {
+      year: withYear ? 'numeric' : undefined,
+      month: withMonth ? 'long' : undefined,
+      day: 'numeric',
+      timeZone: 'UTC',
+    }).format(toDate(day));
+  const from = format(start, year || !sameYear);
+  if (start === end) return from;
+  return `${from} ~ ${format(end, !sameYear, !(compact && sameMonth))}`;
+}
+
+/** What was typed into a date input, read: the day if there is one, or what is wrong with it. */
+export interface TypedDate {
+  /** The day as `YYYY-MM-DD`, or `null` when the digits are not a whole, real date. */
+  value: string | null;
+  /** `incomplete`: fewer than eight digits. `invalid`: eight digits that are no day (13월, 2월 30일). */
+  error: 'incomplete' | 'invalid' | null;
+  /** Only the digits, at most eight. */
+  digits: string;
+}
+
+/** Reads text typed as a date ("2026. 12. 24.", with or without the dots and the day of the week). */
+export function parseTyped(text: string): TypedDate {
+  const digits = text.replace(/\D/g, '').slice(0, 8);
+  if (digits.length === 0) return { value: null, error: null, digits };
+  if (digits.length < 8) return { value: null, error: 'incomplete', digits };
+  const day = `${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6)}`;
+  const real = Number(digits.slice(0, 4)) >= 100 && toDay(toDate(day)) === day;
+  return real ? { value: day, error: null, digits } : { value: null, error: 'invalid', digits };
+}
+
+/** Eight digits with their dots, as far as they have been typed: "2026. 12. 24.". */
+export function formatTyped(digits: string) {
+  if (digits.length <= 4) return digits;
+  if (digits.length <= 6) return `${digits.slice(0, 4)}. ${digits.slice(4)}`;
+  const text = `${digits.slice(0, 4)}. ${digits.slice(4, 6)}. ${digits.slice(6)}`;
+  return digits.length === 8 ? `${text}.` : text;
+}
