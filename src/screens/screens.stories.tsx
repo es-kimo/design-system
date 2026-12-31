@@ -1,29 +1,36 @@
 import { Fieldset } from '@base-ui/react/fieldset';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useId, useRef, useState } from 'react';
 import { Badge } from '../components/badge';
 import { Button } from '../components/button';
+import { Checkbox } from '../components/checkbox';
+import { Dialog } from '../components/dialog';
+import { Drawer } from '../components/drawer';
+import { EmptyState } from '../components/empty-state';
 import { Field } from '../components/field';
 import { Input } from '../components/input';
+import { Progress } from '../components/progress';
 import { Radio, RadioGroup } from '../components/radio';
 import { Select } from '../components/select';
+import { Switch } from '../components/switch';
 import { Tabs } from '../components/tabs';
+import { Toast } from '../components/toast';
 import {
   ArrowLeftIcon,
   BellIcon,
   CheckIcon,
   ChevronDownIcon,
+  ChevronLeftIcon,
   ChevronRightIcon,
   EllipsisIcon,
-  HouseIcon,
   PlusIcon,
   ReceiptTextIcon,
   SearchIcon,
   SendIcon,
-  UserIcon,
   UsersIcon,
   XIcon,
 } from '../icons';
+import { BottomNav, IconButton, Nudge, Toasts } from './parts';
 import './screens.css';
 
 /**
@@ -36,32 +43,6 @@ const meta = {
 } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
-
-function IconButton({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <Button.Root aria-label={label} variant="ghost" tone="neutral" className="screen-icon-button">
-      {children}
-    </Button.Root>
-  );
-}
-
-/** A secondary action that answers in place: once pressed, it becomes its own result. */
-function Nudge({ children = '알려주기' }: { children?: ReactNode }) {
-  const [done, setDone] = useState(false);
-  if (done) {
-    return (
-      <span className="screen-done" role="status">
-        <CheckIcon />
-        알렸어요
-      </span>
-    );
-  }
-  return (
-    <Button.Root variant="soft" size="sm" onClick={() => setDone(true)}>
-      {children}
-    </Button.Root>
-  );
-}
 
 const settlements = [
   { name: '주말 등산 모임', meta: '4명 · 12월 28일 · 2명 남음', amount: '+24,000원', kind: 'in' },
@@ -104,95 +85,82 @@ function SettlementRow({ name, meta, amount, kind }: (typeof settlements)[number
 
 export const Home: Story = {
   render: () => (
-    <div className="screen">
-      <header className="screen-head" data-root>
-        <h1>정산</h1>
-        <div>
-          <IconButton label="검색">
-            <SearchIcon />
-          </IconButton>
-          <IconButton label="알림">
-            <BellIcon />
-          </IconButton>
-        </div>
-      </header>
-      <main className="screen-body">
-        <section className="screen-section">
-          <p className="screen-label">이번 달 받을 돈</p>
-          <p className="screen-figure">42,000원</p>
-          <div className="screen-summary-foot">
-            세 명이 아직 안 보냈어요
-            <Nudge>한 번에 알려주기</Nudge>
+    <Toasts>
+      <div className="screen">
+        <header className="screen-head" data-root>
+          <h1>정산</h1>
+          <div>
+            <IconButton label="검색">
+              <SearchIcon />
+            </IconButton>
+            <IconButton label="알림">
+              <BellIcon />
+            </IconButton>
           </div>
-        </section>
-        <nav aria-label="바로가기" className="screen-quick">
-          <a href="#new">
-            <span>
-              <PlusIcon />
-            </span>
-            새 정산
-          </a>
-          <a href="#groups">
-            <span>
-              <UsersIcon />
-            </span>
-            모임
-          </a>
-          <a href="#sent">
-            <span>
-              <SendIcon />
-            </span>
-            보낸 요청
-          </a>
-          <a href="#history">
-            <span>
-              <ReceiptTextIcon />
-            </span>
-            내역
-          </a>
-        </nav>
-        <div className="screen-band" />
-        <div className="screen-section-head">
-          <h2>진행 중인 정산</h2>
-          <a href="#history">전체 보기</a>
-        </div>
-        <Tabs.Root defaultValue="all">
-          <Tabs.List className="screen-tabs">
-            {filters.map(({ value, label }) => (
-              <Tabs.Tab key={value} value={value}>
-                {label}
-              </Tabs.Tab>
+        </header>
+        <main className="screen-body">
+          <section className="screen-section">
+            <p className="screen-label">이번 달 받을 돈</p>
+            <p className="screen-figure">42,000원</p>
+            <div className="screen-summary-foot">
+              세 명이 아직 안 보냈어요
+              <Nudge toast="세 명에게 알렸어요">한 번에 알려주기</Nudge>
+            </div>
+          </section>
+          <nav aria-label="바로가기" className="screen-quick">
+            <a href="#new">
+              <span>
+                <PlusIcon />
+              </span>
+              새 정산
+            </a>
+            <a href="#groups">
+              <span>
+                <UsersIcon />
+              </span>
+              모임
+            </a>
+            <a href="#sent">
+              <span>
+                <SendIcon />
+              </span>
+              보낸 요청
+            </a>
+            <a href="#history">
+              <span>
+                <ReceiptTextIcon />
+              </span>
+              내역
+            </a>
+          </nav>
+          <div className="screen-band" />
+          <div className="screen-section-head">
+            <h2>진행 중인 정산</h2>
+            <a href="#history">전체 보기</a>
+          </div>
+          <Tabs.Root defaultValue="all">
+            <Tabs.List className="screen-tabs">
+              {filters.map(({ value, label }) => (
+                <Tabs.Tab key={value} value={value}>
+                  {label}
+                </Tabs.Tab>
+              ))}
+              <Tabs.Indicator />
+            </Tabs.List>
+            {filters.map(({ value }) => (
+              <Tabs.Panel key={value} value={value} className="screen-list">
+                {settlements
+                  .filter(({ kind }) => value === 'all' || value === kind)
+                  .map((settlement) => (
+                    <SettlementRow key={settlement.name} {...settlement} />
+                  ))}
+              </Tabs.Panel>
             ))}
-            <Tabs.Indicator />
-          </Tabs.List>
-          {filters.map(({ value }) => (
-            <Tabs.Panel key={value} value={value} className="screen-list">
-              {settlements
-                .filter(({ kind }) => value === 'all' || value === kind)
-                .map((settlement) => (
-                  <SettlementRow key={settlement.name} {...settlement} />
-                ))}
-            </Tabs.Panel>
-          ))}
-        </Tabs.Root>
-      </main>
-      <nav aria-label="주 메뉴" className="screen-nav">
-        <a href="#home" aria-current="page">
-          <HouseIcon />홈
-        </a>
-        <a href="#groups">
-          <UsersIcon />
-          모임
-        </a>
-        <a href="#history">
-          <ReceiptTextIcon />
-          내역
-        </a>
-        <a href="#me">
-          <UserIcon />내 정보
-        </a>
-      </nav>
-    </div>
+          </Tabs.Root>
+        </main>
+        <BottomNav current="홈" />
+      </div>
+    </Toasts>
   ),
 };
 
@@ -203,8 +171,9 @@ const people = [
   { name: '정하린', note: '', sent: false },
 ];
 
-export const Detail: Story = {
-  render: () => (
+function DetailScreen() {
+  const { add } = Toast.useToastManager();
+  return (
     <div className="screen">
       <header className="screen-head">
         <IconButton label="뒤로">
@@ -227,16 +196,11 @@ export const Detail: Story = {
           <span>2 / 4명</span>
         </div>
         <div className="screen-list">
-          <div
-            className="screen-progress"
-            role="progressbar"
-            aria-label="보낸 사람"
-            aria-valuemin={0}
-            aria-valuemax={4}
-            aria-valuenow={2}
-          >
-            <div style={{ width: '50%' }} />
-          </div>
+          <Progress.Root className="screen-progress" value={2} max={4} aria-label="보낸 사람">
+            <Progress.Track>
+              <Progress.Indicator />
+            </Progress.Track>
+          </Progress.Root>
           {people.map(({ name, note, sent }) => (
             <div key={name} className="screen-row">
               <div className="screen-row-main">
@@ -245,7 +209,11 @@ export const Detail: Story = {
                   <span className="screen-row-meta">{note}</span>
                 </span>
               </div>
-              {sent ? <span className="screen-row-meta">보냄</span> : <Nudge />}
+              {sent ? (
+                <span className="screen-row-meta">보냄</span>
+              ) : (
+                <Nudge toast={`${name} 님에게 알렸어요`} />
+              )}
             </div>
           ))}
         </div>
@@ -266,13 +234,54 @@ export const Detail: Story = {
           </dl>
         </section>
       </main>
-      <footer className="screen-foot">
-        <Button.Root variant="soft" tone="neutral" size="lg">
+      <footer className="screen-foot screen-actions">
+        <Button.Root
+          variant="soft"
+          tone="neutral"
+          size="lg"
+          onClick={() => add({ title: '링크를 복사했어요' })}
+        >
           링크 복사
         </Button.Root>
-        <Button.Root size="lg">한 번에 알려주기</Button.Root>
+        <Button.Root size="lg" onClick={() => add({ title: '아직 안 보낸 분들에게 알렸어요' })}>
+          한 번에 알려주기
+        </Button.Root>
       </footer>
     </div>
+  );
+}
+
+export const Detail: Story = {
+  render: () => (
+    <Toasts>
+      <DetailScreen />
+    </Toasts>
+  ),
+};
+
+/** Destroying something is asked once more, in the middle of the screen, in the danger tone. */
+export const Delete: Story = {
+  render: () => (
+    <Toasts>
+      <DetailScreen />
+      <Dialog.Root defaultOpen>
+        <Dialog.Portal>
+          <Dialog.Backdrop />
+          <Dialog.Popup>
+            <Dialog.Title>이 정산을 지울까요?</Dialog.Title>
+            <Dialog.Description>
+              이미 받은 48,000원의 기록도 함께 사라져요. 지운 뒤에는 되돌릴 수 없어요.
+            </Dialog.Description>
+            <div className="screen-dialog-actions">
+              <Dialog.Close render={<Button.Root variant="soft" tone="neutral" size="lg" />}>
+                취소
+              </Dialog.Close>
+              <Dialog.Close render={<Button.Root tone="danger" size="lg" />}>지우기</Dialog.Close>
+            </div>
+          </Dialog.Popup>
+        </Dialog.Portal>
+      </Dialog.Root>
+    </Toasts>
   ),
 };
 
@@ -287,8 +296,8 @@ const required = (
   </span>
 );
 
-export const Form: Story = {
-  render: () => (
+function FormScreen() {
+  return (
     <div className="screen">
       <header className="screen-head">
         <IconButton label="닫기">
@@ -354,12 +363,345 @@ export const Form: Story = {
           </Field.Root>
         </form>
       </main>
-      <footer className="screen-foot">
+      <footer className="screen-foot screen-actions">
         <Button.Root size="lg">
           다음
           <ChevronRightIcon />
         </Button.Root>
       </footer>
+    </div>
+  );
+}
+
+export const Form: Story = { render: () => <FormScreen /> };
+
+/**
+ * Before anything is sent, a sheet comes up from the bottom with what will be sent. The main
+ * button says why it cannot be pressed yet.
+ */
+function ConfirmSheet() {
+  const [agreed, setAgreed] = useState(false);
+  // Agreeing is the first thing to do here, so that is where the sheet opens.
+  const agree = useRef<HTMLElement>(null);
+  return (
+    <Drawer.Root defaultOpen>
+      <Drawer.Portal>
+        <Drawer.Backdrop />
+        <Drawer.Viewport>
+          <Drawer.Popup initialFocus={agree}>
+            <Drawer.Content>
+              <Drawer.Title>이대로 보낼까요?</Drawer.Title>
+              <Drawer.Description>보낸 뒤에도 마감 전까지는 고칠 수 있어요.</Drawer.Description>
+              <dl className="screen-receipt screen-sheet-receipt">
+                <dt>모임</dt>
+                <dd>주말 등산 모임</dd>
+                <dt>전체 금액</dt>
+                <dd>96,000원</dd>
+                <dt>나눌 사람</dt>
+                <dd>나 포함 4명</dd>
+                <dt>마감일</dt>
+                <dd>12월 31일 수요일</dd>
+                <dt data-total>한 사람에</dt>
+                <dd data-total data-strong>
+                  24,000원
+                </dd>
+              </dl>
+              {/* biome-ignore lint/a11y/noLabelWithoutControl: Checkbox.Root is the control. */}
+              <label className="screen-agree">
+                <Checkbox.Root ref={agree} checked={agreed} onCheckedChange={setAgreed}>
+                  <Checkbox.Indicator />
+                </Checkbox.Root>
+                <span>
+                  받는 분에게 내 이름과 받을 계좌가 보여요. <strong>동의해요</strong>
+                </span>
+              </label>
+              <div className="screen-actions">
+                <Drawer.Close render={<Button.Root variant="soft" tone="neutral" size="lg" />}>
+                  고치기
+                </Drawer.Close>
+                <Drawer.Close render={<Button.Root size="lg" disabled={!agreed} />}>
+                  {agreed ? '보내기' : '동의하면 보낼 수 있어요'}
+                </Drawer.Close>
+              </div>
+            </Drawer.Content>
+          </Drawer.Popup>
+        </Drawer.Viewport>
+      </Drawer.Portal>
+    </Drawer.Root>
+  );
+}
+
+export const Confirm: Story = {
+  render: () => (
+    <>
+      <FormScreen />
+      <ConfirmSheet />
+    </>
+  ),
+};
+
+/** The result takes the whole screen, and the next places to go are right under it. */
+function DoneScreen() {
+  const { add } = Toast.useToastManager();
+  return (
+    <div className="screen">
+      <main className="screen-body screen-result">
+        <span className="screen-mark">
+          <CheckIcon />
+        </span>
+        <h1 className="screen-result-title">정산 요청을 보냈어요</h1>
+        <p className="screen-result-note">세 명이 모두 보내면 알려드릴게요.</p>
+        <dl className="screen-receipt">
+          <dt>모임</dt>
+          <dd>주말 등산 모임</dd>
+          <dt>한 사람에</dt>
+          <dd>24,000원</dd>
+          <dt>받을 돈</dt>
+          <dd data-strong>72,000원</dd>
+          <dt>마감일</dt>
+          <dd>12월 31일 수요일</dd>
+        </dl>
+        <a className="screen-link" href="#detail">
+          정산 자세히 보기
+        </a>
+      </main>
+      <footer className="screen-foot screen-actions">
+        <Button.Root
+          variant="soft"
+          tone="neutral"
+          size="lg"
+          onClick={() => add({ title: '링크를 복사했어요' })}
+        >
+          링크 공유
+        </Button.Root>
+        <Button.Root size="lg">홈으로</Button.Root>
+      </footer>
+    </div>
+  );
+}
+
+export const Done: Story = {
+  render: () => (
+    <Toasts>
+      <DoneScreen />
+    </Toasts>
+  ),
+};
+
+const months = [
+  {
+    date: '12월 30일 화요일',
+    rows: [{ name: '팀 점심', meta: '이도윤에게 보냄', amount: '-9,500원', kind: 'out' }],
+  },
+  {
+    date: '12월 28일 일요일',
+    rows: [
+      { name: '주말 등산 모임', meta: '박서연이 보냄', amount: '+24,000원', kind: 'in' },
+      { name: '주말 등산 모임', meta: '최민준이 보냄', amount: '+24,000원', kind: 'in' },
+    ],
+  },
+  {
+    date: '12월 21일 일요일',
+    rows: [
+      { name: '12월 독서 모임', meta: '정하린이 보냄', amount: '+18,000원', kind: 'in' },
+      { name: '연말 선물', meta: '김하늘에게 보냄', amount: '-24,000원', kind: 'out' },
+    ],
+  },
+  {
+    date: '12월 14일 일요일',
+    rows: [{ name: '집들이 선물', meta: '한지우가 보냄', amount: '+12,000원', kind: 'in' }],
+  },
+] as const;
+const directions = [
+  { value: 'all', label: '전체' },
+  { value: 'in', label: '받은 돈' },
+  { value: 'out', label: '보낸 돈' },
+] as const;
+
+/** A long list is read by date: the day is the title of its rows, and the month sums up on top. */
+export const History: Story = {
+  render: () => (
+    <div className="screen">
+      <header className="screen-head" data-root>
+        <h1>내역</h1>
+        <div>
+          <IconButton label="검색">
+            <SearchIcon />
+          </IconButton>
+        </div>
+      </header>
+      <main className="screen-body">
+        <div className="screen-month">
+          <IconButton label="이전 달">
+            <ChevronLeftIcon />
+          </IconButton>
+          2026년 12월
+          <IconButton label="다음 달">
+            <ChevronRightIcon />
+          </IconButton>
+        </div>
+        <div className="screen-totals">
+          <div>
+            <p className="screen-label">받은 돈</p>
+            <p className="screen-amount" data-kind="in">
+              +78,000원
+            </p>
+          </div>
+          <div>
+            <p className="screen-label">보낸 돈</p>
+            <p className="screen-amount">-33,500원</p>
+          </div>
+        </div>
+        <Tabs.Root defaultValue="all">
+          <Tabs.List className="screen-tabs">
+            {directions.map(({ value, label }) => (
+              <Tabs.Tab key={value} value={value}>
+                {label}
+              </Tabs.Tab>
+            ))}
+            <Tabs.Indicator />
+          </Tabs.List>
+          {directions.map(({ value }) => (
+            <Tabs.Panel key={value} value={value}>
+              {months.map(({ date, rows }) => {
+                const shown = rows.filter(({ kind }) => value === 'all' || value === kind);
+                if (shown.length === 0) return null;
+                return (
+                  <section key={date}>
+                    <h2 className="screen-group">{date}</h2>
+                    <div className="screen-list">
+                      {shown.map(({ name, meta, amount, kind }) => (
+                        <div key={name + meta} className="screen-row">
+                          <div className="screen-row-main">
+                            <div className="screen-row-title">{name}</div>
+                            <div className="screen-row-meta">{meta}</div>
+                          </div>
+                          <div className="screen-amount" data-kind={kind}>
+                            {amount}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
+            </Tabs.Panel>
+          ))}
+        </Tabs.Root>
+      </main>
+      <BottomNav current="내역" />
+    </div>
+  ),
+};
+
+/** Nothing yet is not an error: say what this place is for and offer the first step, softly. */
+export const Empty: Story = {
+  render: () => (
+    <div className="screen">
+      <header className="screen-head" data-root>
+        <h1>모임</h1>
+        <div>
+          <IconButton label="모임 만들기">
+            <PlusIcon />
+          </IconButton>
+        </div>
+      </header>
+      <main className="screen-body screen-center">
+        <EmptyState.Root>
+          <EmptyState.Icon>
+            <UsersIcon />
+          </EmptyState.Icon>
+          <EmptyState.Title>아직 모임이 없어요</EmptyState.Title>
+          <EmptyState.Description>
+            자주 정산하는 사람들을 모임으로 묶어 두면 다음부터 한 번에 나눌 수 있어요.
+          </EmptyState.Description>
+          <EmptyState.Actions>
+            <Button.Root variant="soft">모임 만들기</Button.Root>
+          </EmptyState.Actions>
+        </EmptyState.Root>
+      </main>
+      <BottomNav current="모임" />
+    </div>
+  ),
+};
+
+function SwitchRow({ title, note, on }: { title: string; note: string; on?: boolean }) {
+  const id = useId();
+  return (
+    <div className="screen-row">
+      <div className="screen-row-main">
+        <label className="screen-row-title" htmlFor={id}>
+          {title}
+        </label>
+        <div className="screen-row-meta" id={`${id}-note`}>
+          {note}
+        </div>
+      </div>
+      <Switch.Root id={id} aria-describedby={`${id}-note`} defaultChecked={on}>
+        <Switch.Thumb />
+      </Switch.Root>
+    </div>
+  );
+}
+
+function LinkRow({ title, value, href }: { title: string; value?: ReactNode; href: string }) {
+  return (
+    <a className="screen-row" href={href}>
+      <div className="screen-row-main">
+        <div className="screen-row-title">{title}</div>
+      </div>
+      <span className="screen-chevron">
+        {value}
+        <ChevronRightIcon />
+      </span>
+    </a>
+  );
+}
+
+/** Settings change the moment they are touched, so this screen has no foot and no save button. */
+export const Settings: Story = {
+  render: () => (
+    <div className="screen">
+      <header className="screen-head" data-root>
+        <h1>내 정보</h1>
+      </header>
+      <main className="screen-body">
+        <div className="screen-profile">
+          <div>
+            <h2>김하늘</h2>
+            <p className="screen-row-meta">받을 계좌가 등록되어 있어요</p>
+          </div>
+          <Button.Root variant="soft" tone="neutral" size="sm">
+            프로필 고치기
+          </Button.Root>
+        </div>
+        <div className="screen-band" />
+        <h2 className="screen-overline">알림</h2>
+        <div className="screen-list">
+          <SwitchRow title="정산 알림" note="누가 돈을 보내면 알려드려요" on />
+          <SwitchRow title="마감 하루 전 알림" note="아직 안 보낸 정산을 알려드려요" on />
+          <SwitchRow title="밤에는 조용히" note="밤 10시부터 아침 8시까지" />
+        </div>
+        <div className="screen-band" />
+        <h2 className="screen-overline">계정</h2>
+        <div className="screen-list">
+          <LinkRow title="받을 계좌 관리" href="#account" />
+          <LinkRow title="언어" value="한국어" href="#language" />
+          <LinkRow title="약관과 정책" href="#terms" />
+        </div>
+        <div className="screen-band" />
+        <div className="screen-list">
+          <a className="screen-row" href="#logout">
+            <div className="screen-row-title">로그아웃</div>
+          </a>
+        </div>
+        <div className="screen-rest">
+          <a className="screen-link" href="#leave">
+            탈퇴하기
+          </a>
+        </div>
+      </main>
+      <BottomNav current="내 정보" />
     </div>
   ),
 };

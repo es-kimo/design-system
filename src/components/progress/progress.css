@@ -1,0 +1,56 @@
+@layer ds.components {
+  /* Label on the left, value on the right, the bar on a line of its own below them. */
+  .ds-progress {
+    --ds-progress-height: var(--ds-space-1-5);
+    --ds-progress-gap: var(--ds-space-2);
+    --ds-progress-radius: var(--ds-radius-full);
+    --ds-progress-font-size: var(--ds-font-size-sm);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--ds-progress-gap);
+    color: var(--ds-color-fg-default);
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--ds-progress-font-size);
+    line-height: var(--ds-font-leading-tight);
+
+    &[data-size="sm"] {
+      --ds-progress-height: var(--ds-space-1);
+    }
+
+    &[data-size="lg"] {
+      --ds-progress-height: var(--ds-space-2);
+    }
+  }
+
+  .ds-progress-label {
+    grid-column: 1;
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .ds-progress-value {
+    grid-column: 2;
+    color: var(--ds-color-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ds-progress-track {
+    grid-column: 1 / -1;
+    height: var(--ds-progress-height);
+    overflow: hidden;
+    border-radius: var(--ds-progress-radius);
+    background-color: var(--ds-color-bg-muted);
+  }
+
+  /* The bar moves to its new length instead of jumping: it stays one thing that grew. */
+  .ds-progress-indicator {
+    border-radius: var(--ds-progress-radius);
+    background-color: var(--ds-color-accent-solid);
+    transition: width var(--ds-duration-slow) var(--ds-easing-in-out);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-duration: 0s;
+    }
+  }
+}

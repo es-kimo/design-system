@@ -193,7 +193,9 @@
   display: flex;
   align-items: center;
   gap: var(--ds-space-3);
+  box-sizing: border-box;
   min-height: var(--ds-size-control-lg);
+  padding-block: var(--ds-space-3);
   border-bottom: 1px solid var(--ds-color-border-subtle);
 
   &:last-child {
@@ -203,7 +205,7 @@
   /* A row that leads somewhere answers the press with a surface that reaches past its text. */
   &[href] {
     margin-inline: calc(-1 * var(--ds-space-2));
-    padding: var(--ds-space-3) var(--ds-space-2);
+    padding-inline: var(--ds-space-2);
     border-radius: var(--ds-radius-md);
     transition: background-color var(--ds-duration-fast) var(--ds-easing-out);
 
@@ -255,18 +257,9 @@
   }
 }
 
+/* The bar sits right under the count it draws. */
 .screen-progress {
-  height: var(--ds-space-1-5);
   margin-bottom: var(--ds-space-1);
-  overflow: hidden;
-  border-radius: var(--ds-radius-full);
-  background-color: var(--ds-color-bg-muted);
-
-  & div {
-    height: 100%;
-    border-radius: var(--ds-radius-full);
-    background-color: var(--ds-color-accent-solid);
-  }
 }
 
 /* A receipt: names on the left, numbers on the right, a stronger line only above the total. */
@@ -294,6 +287,12 @@
   }
 
   & dd[data-total] {
+    font-weight: var(--ds-font-weight-bold);
+  }
+
+  /* The one line that matters most takes the accent. */
+  & dd[data-strong] {
+    color: var(--ds-color-accent-fg);
     font-weight: var(--ds-font-weight-bold);
   }
 }
@@ -341,13 +340,10 @@
   }
 }
 
-/* Foot: the one thing this screen is for. Two buttons side by side split 1:2. */
-.screen-foot {
+/* Two buttons side by side split 1:2, and the filled one takes the wide side. */
+.screen-actions {
   display: flex;
-  flex: none;
   gap: var(--ds-space-2);
-  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-8);
-  border-top: 1px solid var(--ds-color-border-subtle);
 
   & > * {
     flex: 1;
@@ -356,6 +352,172 @@
   & > [data-variant="solid"]:not(:only-child) {
     flex: 2;
   }
+}
+
+/* Foot: the one thing this screen is for. */
+.screen-foot {
+  flex: none;
+  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-8);
+  border-top: 1px solid var(--ds-color-border-subtle);
+}
+
+/* Toasts clear the foot (or the tab bar) instead of covering the main action. */
+.screen-toasts {
+  --ds-toast-offset: calc(var(--ds-size-control-lg) + var(--ds-space-12));
+}
+
+.screen-center {
+  align-items: center;
+  justify-content: center;
+}
+
+.screen-month {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-1);
+  padding-top: var(--ds-space-1);
+  font-weight: var(--ds-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Two totals side by side with a hairline between them; only the incoming one takes the accent. */
+.screen-totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: var(--ds-space-2) var(--ds-space-4) var(--ds-space-4);
+  text-align: center;
+
+  & > :last-child {
+    border-inline-start: 1px solid var(--ds-color-border-default);
+  }
+
+  & .screen-amount {
+    font-size: var(--ds-font-size-xl);
+    letter-spacing: var(--ds-font-tracking-tight);
+  }
+}
+
+/* In a long list the date is the section title, so it sits on a band of its own. */
+.screen-group {
+  margin: 0;
+  padding: var(--ds-space-2) var(--ds-space-4);
+  background-color: var(--ds-color-bg-subtle);
+  color: var(--ds-color-fg-muted);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.screen-overline {
+  padding: var(--ds-space-4) var(--ds-space-4) 0;
+  color: var(--ds-color-fg-subtle);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.screen-profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-4);
+
+  & h2 {
+    font-size: var(--ds-font-size-xl);
+    font-weight: var(--ds-font-weight-bold);
+    letter-spacing: var(--ds-font-tracking-tight);
+  }
+}
+
+/* What is left of the screen after the last section: the place for what is rarely needed. */
+.screen-rest {
+  flex: 1;
+  padding: var(--ds-space-2) var(--ds-space-4);
+  background-color: var(--ds-color-bg-subtle);
+}
+
+.screen-chevron {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  color: var(--ds-color-fg-subtle);
+  font-size: var(--ds-font-size-sm);
+}
+
+/* What the user agrees to sits on a tinted box: it is the one thing to read before the button. */
+.screen-agree {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-3);
+  margin-block: var(--ds-space-4);
+  padding: var(--ds-space-3);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-color-bg-subtle);
+  color: var(--ds-color-fg-muted);
+  font-size: var(--ds-font-size-sm);
+  cursor: pointer;
+}
+
+/* A result: the only place where text is centered and a sentence is the title. */
+.screen-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--ds-space-16) var(--ds-space-4) 0;
+  text-align: center;
+
+  & .screen-result-title {
+    margin-top: var(--ds-space-5);
+    font-size: var(--ds-font-size-2xl);
+    font-weight: var(--ds-font-weight-bold);
+    line-height: var(--ds-font-leading-snug);
+    letter-spacing: var(--ds-font-tracking-tight);
+  }
+
+  & .screen-result-note {
+    margin-top: var(--ds-space-1);
+    color: var(--ds-color-fg-muted);
+  }
+
+  & .screen-receipt {
+    align-self: stretch;
+    margin-top: var(--ds-space-8);
+    padding-block: var(--ds-space-4);
+    border-block: 1px solid var(--ds-color-border-default);
+    text-align: start;
+  }
+}
+
+.screen-mark {
+  display: grid;
+  place-items: center;
+  width: var(--ds-space-16);
+  height: var(--ds-space-16);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-accent-subtle);
+  color: var(--ds-color-accent-fg);
+  font-size: var(--ds-font-size-3xl);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: screen-pop var(--ds-duration-slow) var(--ds-easing-out) both;
+  }
+}
+
+@keyframes screen-pop {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+.screen-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ds-size-control-md);
+  color: var(--ds-color-fg-muted);
+  font-size: var(--ds-font-size-sm);
+  text-decoration: underline;
+  text-underline-offset: var(--ds-space-1);
 }
 
 .screen-nav {
@@ -386,4 +548,20 @@
     color: var(--ds-color-accent-fg);
     font-weight: var(--ds-font-weight-semibold);
   }
+}
+
+/* Inside a sheet or a dialog the receipt and the actions keep their distance from the text. */
+.screen-sheet-receipt {
+  margin-top: var(--ds-space-5);
+  padding-top: var(--ds-space-4);
+  border-top: 1px solid var(--ds-color-border-default);
+}
+
+/* Keeping and destroying weigh the same, so a destructive question splits its buttons evenly. */
+.screen-dialog-actions {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--ds-space-2);
+  margin-top: var(--ds-space-6);
 }

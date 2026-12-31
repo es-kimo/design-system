@@ -1,0 +1,140 @@
+/*
+ * Says once more what just happened, then leaves. It sits above the foot of the screen:
+ * raise `--ds-toast-offset` by the height of whatever is fixed to the bottom edge.
+ */
+@layer ds.components {
+  .ds-toast-viewport {
+    --ds-toast-offset: var(--ds-space-4);
+    --ds-toast-margin: var(--ds-space-4);
+    --ds-toast-width: 24rem;
+    --ds-toast-gap: var(--ds-space-2);
+
+    position: fixed;
+    right: var(--ds-toast-margin);
+    bottom: calc(var(--ds-toast-offset) + env(safe-area-inset-bottom, 0px));
+    left: var(--ds-toast-margin);
+    width: min(var(--ds-toast-width), 100% - 2 * var(--ds-toast-margin));
+    margin-inline: auto;
+  }
+
+  /* Every toast is pinned to the bottom of the viewport and lifted by the ones in front of it. */
+  .ds-toast {
+    --ds-toast-padding: var(--ds-space-3) var(--ds-space-4);
+    --ds-toast-radius: var(--ds-radius-lg);
+    --ds-toast-font-size: var(--ds-font-size-sm);
+
+    --_lift: calc(-1 * var(--toast-offset-y, 0px) - var(--toast-index, 0) * var(--ds-toast-gap));
+
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    box-sizing: border-box;
+    border-radius: var(--ds-toast-radius);
+    background-color: var(--ds-color-neutral-solid);
+    box-shadow: var(--ds-shadow-md);
+    color: var(--ds-color-neutral-on-solid);
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--ds-toast-font-size);
+    line-height: var(--ds-font-leading-normal);
+    word-break: keep-all;
+    cursor: default;
+    user-select: none;
+    translate: var(--toast-swipe-movement-x, 0px)
+      calc(var(--_lift) + var(--toast-swipe-movement-y, 0px));
+    transition-property: opacity, translate;
+    transition-duration: var(--ds-duration-slow);
+    transition-timing-function: var(--ds-easing-out);
+
+    /* Rises into place, like everything else that appears. */
+    &[data-starting-style] {
+      opacity: 0;
+      translate: 0 calc(var(--_lift) + var(--ds-space-2));
+    }
+
+    &[data-ending-style],
+    &[data-limited] {
+      opacity: 0;
+    }
+
+    &[data-swiping] {
+      transition-duration: 0s;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-duration: 0s;
+    }
+  }
+
+  /* Icons are 1em and sit on the first line; title and description stack in the middle column. */
+  .ds-toast-content {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-2);
+    padding: var(--ds-toast-padding);
+
+    /* An icon reads as the first word of the message, so it is a step larger than the text. */
+    & > .ds-icon {
+      flex: none;
+      font-size: var(--ds-font-size-lg);
+    }
+  }
+
+  .ds-toast-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: inherit;
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .ds-toast-description {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: inherit;
+  }
+
+  .ds-toast-action {
+    text-decoration: underline;
+    text-underline-offset: var(--ds-space-1);
+  }
+
+  .ds-toast-action,
+  .ds-toast-close {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: var(--ds-space-6);
+    min-height: var(--ds-space-6);
+    padding: 0 var(--ds-space-1);
+    border: 0;
+    border-radius: var(--ds-radius-sm);
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--ds-font-weight-bold);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: scale var(--ds-duration-fast) var(--ds-easing-out);
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-neutral-on-solid);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:active {
+        scale: 0.97;
+      }
+    }
+  }
+}
