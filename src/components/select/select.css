@@ -272,6 +272,8 @@
   }
 
   .ds-select-item-indicator {
+    --ds-icon-stroke: var(--ds-stroke-mark);
+
     display: flex;
     flex: none;
     color: var(--ds-color-accent-fg);

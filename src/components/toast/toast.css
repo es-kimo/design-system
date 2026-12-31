@@ -21,7 +21,7 @@
   .ds-toast {
     --ds-toast-padding: var(--ds-space-3) var(--ds-space-4);
     --ds-toast-radius: var(--ds-radius-lg);
-    --ds-toast-font-size: var(--ds-font-size-sm);
+    --ds-toast-font-size: var(--ds-font-size-md);
 
     --_lift: calc(-1 * var(--toast-offset-y, 0px) - var(--toast-index, 0) * var(--ds-toast-gap));
 
@@ -79,8 +79,10 @@
     gap: var(--ds-space-2);
     padding: var(--ds-toast-padding);
 
-    /* An icon reads as the first word of the message, so it is a step larger than the text. */
+    /* An icon reads as the first word of the message: a step larger than the text, and heavier. */
     & > .ds-icon {
+      --ds-icon-stroke: var(--ds-stroke-mark);
+
       flex: none;
       font-size: var(--ds-font-size-lg);
     }
@@ -91,7 +93,7 @@
     min-width: 0;
     margin: 0;
     font-size: inherit;
-    font-weight: var(--ds-font-weight-semibold);
+    font-weight: var(--ds-font-weight-medium);
   }
 
   .ds-toast-description {

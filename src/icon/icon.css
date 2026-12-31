@@ -1,5 +1,11 @@
 @layer ds.components {
+  /*
+   * Line icons are drawn lighter than the icon set's own default: thin lines sit better beside
+   * Korean text. A place where the icon is the state itself (a check, a small mark) asks for
+   * `--ds-stroke-mark` through `--ds-icon-stroke`.
+   */
   .ds-icon {
     flex: none;
+    stroke-width: var(--ds-icon-stroke, var(--ds-stroke-icon));
   }
 }

@@ -42,9 +42,9 @@
       "border": { "$value": "{color.blue.200}", "$extensions": { "mode": { "dark": "{color.blue.800}" } } }
     },
     "danger": {
-      "solid": { "$value": "{color.red.700}" },
-      "solid-hover": { "$value": "{color.red.800}" },
-      "solid-active": { "$value": "{color.red.900}" },
+      "solid": { "$value": "{color.red.600}" },
+      "solid-hover": { "$value": "{color.red.700}" },
+      "solid-active": { "$value": "{color.red.800}" },
       "on-solid": { "$value": "{color.white}" },
       "subtle": { "$value": "{color.red.50}", "$extensions": { "mode": { "dark": "{color.red.950}" } } },
       "subtle-hover": { "$value": "{color.red.100}", "$extensions": { "mode": { "dark": "{color.red.900}" } } },
@@ -79,6 +79,11 @@
       "md": { "$value": { "value": 2.75, "unit": "rem" } },
       "lg": { "$value": { "value": 3.25, "unit": "rem" } }
     }
+  },
+  "stroke": {
+    "$type": "number",
+    "icon": { "$value": 1.5 },
+    "mark": { "$value": 2.5 }
   },
   "shadow": {
     "$type": "shadow",

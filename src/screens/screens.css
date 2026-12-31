@@ -69,7 +69,7 @@
 
 .screen-icon-button {
   --ds-button-padding: 0;
-  --ds-button-font-size: var(--ds-font-size-2xl);
+  --ds-button-icon-size: var(--ds-font-size-2xl);
 
   width: var(--ds-button-height);
 }
@@ -105,11 +105,32 @@
     letter-spacing: var(--ds-font-tracking-tight);
   }
 
-  & a,
-  & span {
+  /* A way to the whole list, and the count the section is about. */
+  & a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--ds-size-control-sm);
+    /* Tall enough to touch without making the heading row taller. */
+    margin-block: calc(-1 * var(--ds-space-2));
     color: var(--ds-color-fg-subtle);
     font-size: var(--ds-font-size-sm);
   }
+
+  & span {
+    color: var(--ds-color-fg-muted);
+    font-size: var(--ds-font-size-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & strong {
+    color: var(--ds-color-accent-fg);
+    font-weight: var(--ds-font-weight-bold);
+  }
+}
+
+/* A mark that has to read at a glance (three dots, a check) is drawn heavier than a line icon. */
+.screen-heavy {
+  --ds-icon-stroke: var(--ds-stroke-mark);
 }
 
 /* Summary: label, big number, one line of explanation. */
@@ -146,6 +167,17 @@
   color: var(--ds-color-accent-fg);
   font-size: var(--ds-font-size-sm);
   font-weight: var(--ds-font-weight-semibold);
+
+  --ds-icon-stroke: var(--ds-stroke-mark);
+}
+
+/* Already done by someone else: said quietly, with a check. */
+.screen-sent {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  color: var(--ds-color-fg-muted);
+  font-size: var(--ds-font-size-sm);
 }
 
 .screen-quick {
@@ -202,6 +234,11 @@
     border-bottom: 0;
   }
 
+  /* A setting carries a control instead of a number, so it sits a little tighter. */
+  &[data-setting] {
+    padding-block: var(--ds-space-2);
+  }
+
   /* A row that leads somewhere answers the press with a surface that reaches past its text. */
   &[href] {
     margin-inline: calc(-1 * var(--ds-space-2));
@@ -231,6 +268,11 @@
   align-items: center;
   gap: var(--ds-space-1-5);
   font-weight: var(--ds-font-weight-semibold);
+}
+
+/* A setting or a menu row names a thing rather than an item of content, so it is not bold. */
+.screen-row-label {
+  display: block;
 }
 
 .screen-row-meta {
@@ -277,8 +319,18 @@
   & dd {
     margin: 0;
     padding-inline-start: var(--ds-space-4);
+    font-weight: var(--ds-font-weight-medium);
     font-variant-numeric: tabular-nums;
     text-align: end;
+  }
+
+  & strong {
+    font-weight: var(--ds-font-weight-bold);
+  }
+
+  /* The line the whole receipt leads to is a step larger. */
+  & [data-lead] {
+    font-size: var(--ds-font-size-lg);
   }
 
   & [data-total] {
@@ -442,6 +494,12 @@
   gap: var(--ds-space-1);
   color: var(--ds-color-fg-subtle);
   font-size: var(--ds-font-size-sm);
+
+  /* The arrow only says "this leads somewhere", so it is quieter than the value beside it. */
+  & svg {
+    color: var(--ds-color-border-strong);
+    font-size: var(--ds-font-size-lg);
+  }
 }
 
 /* What the user agrees to sits on a tinted box: it is the one thing to read before the button. */
@@ -483,7 +541,8 @@
     align-self: stretch;
     margin-top: var(--ds-space-8);
     padding-block: var(--ds-space-4);
-    border-block: 1px solid var(--ds-color-border-default);
+    border-top: 1px solid var(--ds-color-fg-default);
+    border-bottom: 1px solid var(--ds-color-border-default);
     text-align: start;
   }
 }
@@ -552,9 +611,9 @@
 
 /* Inside a sheet or a dialog the receipt and the actions keep their distance from the text. */
 .screen-sheet-receipt {
-  margin-top: var(--ds-space-5);
+  margin-top: var(--ds-space-4);
   padding-top: var(--ds-space-4);
-  border-top: 1px solid var(--ds-color-border-default);
+  border-top: 1px solid var(--ds-color-fg-default);
 }
 
 /* Keeping and destroying weigh the same, so a destructive question splits its buttons evenly. */
@@ -564,4 +623,94 @@
   grid-auto-flow: column;
   gap: var(--ds-space-2);
   margin-top: var(--ds-space-6);
+}
+
+/* A unit that belongs to the number sits inside the field, at its end. */
+.screen-affix {
+  position: relative;
+
+  & input {
+    padding-inline-end: var(--ds-space-10);
+    font-weight: var(--ds-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .screen-affix-unit {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: var(--ds-space-4);
+    display: flex;
+    align-items: center;
+    color: var(--ds-color-fg-muted);
+    font-size: var(--ds-font-size-md);
+    pointer-events: none;
+  }
+}
+
+/* What the form worked out for the user is theirs to receive, so it takes the accent. */
+.screen-hint {
+  color: var(--ds-color-accent-fg);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+/* People picked so far: each is a small face that can be taken away, and the last one adds. */
+.screen-people {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  & .screen-legend-note {
+    color: var(--ds-color-fg-subtle);
+    font-weight: var(--ds-font-weight-regular);
+  }
+
+  & ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-1-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.screen-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-0-5);
+  height: var(--ds-size-control-sm);
+  padding-inline: var(--ds-space-3) var(--ds-space-1);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-color-neutral-subtle);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+
+  & button {
+    display: grid;
+    place-items: center;
+    width: var(--ds-space-6);
+    height: var(--ds-space-6);
+    padding: 0;
+    border: 0;
+    border-radius: var(--ds-radius-sm);
+    background-color: transparent;
+    color: var(--ds-color-fg-subtle);
+    font-size: var(--ds-font-size-md);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--ds-duration-fast) var(--ds-easing-out);
+
+    &:active {
+      background-color: var(--ds-color-neutral-subtle-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+  }
 }

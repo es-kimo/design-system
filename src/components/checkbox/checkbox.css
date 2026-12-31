@@ -1,7 +1,9 @@
 @layer ds.components {
   .ds-checkbox {
-    --ds-checkbox-size: var(--ds-space-5);
+    --ds-checkbox-size: calc(var(--ds-space-5) + var(--ds-space-0-5));
     --ds-checkbox-icon-size: var(--ds-font-size-sm);
+    /* The check is the state itself, so it is drawn heavier than an ordinary icon. */
+    --ds-icon-stroke: var(--ds-stroke-mark);
     --ds-checkbox-radius: var(--ds-radius-sm);
     /* Smallest area that takes a click, whatever the size of the box (WCAG 2.2 target size). */
     --ds-checkbox-target: var(--ds-space-6);
@@ -20,7 +22,7 @@
     box-sizing: border-box;
     width: var(--ds-checkbox-size);
     height: var(--ds-checkbox-size);
-    border: 1px solid var(--_border);
+    border: 1.5px solid var(--_border);
     border-radius: var(--ds-checkbox-radius);
     background-color: var(--ds-color-bg-surface);
     color: var(--_mark);
@@ -51,13 +53,13 @@
     }
 
     &[data-size="sm"] {
-      --ds-checkbox-size: var(--ds-space-4);
+      --ds-checkbox-size: calc(var(--ds-space-4) + var(--ds-space-0-5));
       --ds-checkbox-icon-size: var(--ds-font-size-xs);
     }
 
     &[data-size="lg"] {
-      --ds-checkbox-size: var(--ds-space-6);
-      --ds-checkbox-icon-size: var(--ds-font-size-lg);
+      --ds-checkbox-size: calc(var(--ds-space-6) + var(--ds-space-0-5));
+      --ds-checkbox-icon-size: var(--ds-font-size-md);
     }
 
     &[data-invalid] {
@@ -116,8 +118,20 @@
     }
   }
 
+  /* The mark grows into the box as the box fills. */
   .ds-checkbox-indicator {
     display: flex;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity var(--ds-duration-fast) var(--ds-easing-out),
+        scale var(--ds-duration-normal) var(--ds-easing-out);
+
+      &[data-starting-style] {
+        opacity: 0;
+        scale: 0.5;
+      }
+    }
 
     &[data-indeterminate] > .ds-checkbox-check,
     &:not([data-indeterminate]) > .ds-checkbox-minus {

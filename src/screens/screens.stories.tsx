@@ -16,13 +16,14 @@ import { Switch } from '../components/switch';
 import { Tabs } from '../components/tabs';
 import { Toast } from '../components/toast';
 import {
-  ArrowLeftIcon,
   BellIcon,
   CheckIcon,
   ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   EllipsisIcon,
+  LinkIcon,
+  ListFilterIcon,
   PlusIcon,
   ReceiptTextIcon,
   SearchIcon,
@@ -64,12 +65,8 @@ function SettlementRow({ name, meta, amount, kind }: (typeof settlements)[number
       <div className="screen-row-main">
         <div className="screen-row-title">
           {name}
-          {kind === 'out' && (
-            <Badge.Root tone="danger" size="sm">
-              오늘 마감
-            </Badge.Root>
-          )}
-          {kind === 'done' && <Badge.Root size="sm">정산 끝</Badge.Root>}
+          {kind === 'out' && <Badge.Root tone="danger">오늘 마감</Badge.Root>}
+          {kind === 'done' && <Badge.Root>정산 끝</Badge.Root>}
         </div>
         <div className="screen-row-meta">{meta}</div>
       </div>
@@ -136,7 +133,10 @@ export const Home: Story = {
           <div className="screen-band" />
           <div className="screen-section-head">
             <h2>진행 중인 정산</h2>
-            <a href="#history">전체 보기</a>
+            <a href="#history">
+              전체 보기
+              <ChevronRightIcon />
+            </a>
           </div>
           <Tabs.Root defaultValue="all">
             <Tabs.List className="screen-tabs">
@@ -177,11 +177,11 @@ function DetailScreen() {
     <div className="screen">
       <header className="screen-head">
         <IconButton label="뒤로">
-          <ArrowLeftIcon />
+          <ChevronLeftIcon />
         </IconButton>
         <h1>주말 등산 모임</h1>
         <IconButton label="더보기">
-          <EllipsisIcon />
+          <EllipsisIcon className="screen-heavy" />
         </IconButton>
       </header>
       <main className="screen-body">
@@ -193,7 +193,9 @@ function DetailScreen() {
         <div className="screen-band" />
         <div className="screen-section-head">
           <h2>보낸 사람</h2>
-          <span>2 / 4명</span>
+          <span>
+            <strong>2</strong> / 4명
+          </span>
         </div>
         <div className="screen-list">
           <Progress.Root className="screen-progress" value={2} max={4} aria-label="보낸 사람">
@@ -210,7 +212,10 @@ function DetailScreen() {
                 </span>
               </div>
               {sent ? (
-                <span className="screen-row-meta">보냄</span>
+                <span className="screen-sent">
+                  <CheckIcon />
+                  보냄
+                </span>
               ) : (
                 <Nudge toast={`${name} 님에게 알렸어요`} />
               )}
@@ -296,7 +301,13 @@ const required = (
   </span>
 );
 
+const counts = ['', '', '두', '세', '네', '다섯', '여섯'];
+const friends = ['박서연', '최민준', '정하린', '한지우', '이도윤'];
+
 function FormScreen() {
+  const [people, setPeople] = useState(friends.slice(0, 3));
+  const rest = friends.filter((name) => !people.includes(name));
+  const share = Math.round(96000 / (people.length + 1)).toLocaleString('ko-KR');
   return (
     <div className="screen">
       <header className="screen-head">
@@ -312,10 +323,51 @@ function FormScreen() {
             <Input.Root required defaultValue="주말 등산 모임" />
           </Field.Root>
           <Field.Root>
-            <Field.Label>전체 금액(원){required}</Field.Label>
-            <Input.Root required inputMode="numeric" defaultValue="96,000" />
-            <Field.Description>네 명이 나누면 한 사람에 24,000원이에요.</Field.Description>
+            <Field.Label>전체 금액{required}</Field.Label>
+            <div className="screen-affix">
+              <Input.Root required inputMode="numeric" defaultValue="96,000" />
+              <span className="screen-affix-unit" aria-hidden>
+                원
+              </span>
+            </div>
+            {people.length > 0 && (
+              <Field.Description className="screen-hint">
+                {counts[people.length + 1]} 명이 나누면 한 사람에 {share}원이에요.
+              </Field.Description>
+            )}
           </Field.Root>
+          <Fieldset.Root className="screen-people">
+            <Fieldset.Legend className="screen-legend">
+              나눌 사람{required}{' '}
+              <span className="screen-legend-note">나 포함 {people.length + 1}명</span>
+            </Fieldset.Legend>
+            <ul>
+              {people.map((name) => (
+                <li key={name} className="screen-chip">
+                  {name}
+                  <button
+                    type="button"
+                    aria-label={`${name} 빼기`}
+                    onClick={() => setPeople(people.filter((other) => other !== name))}
+                  >
+                    <XIcon />
+                  </button>
+                </li>
+              ))}
+              {rest.length > 0 && (
+                <li>
+                  <Button.Root
+                    variant="soft"
+                    size="sm"
+                    onClick={() => setPeople([...people, rest[0]])}
+                  >
+                    <PlusIcon />
+                    추가
+                  </Button.Root>
+                </li>
+              )}
+            </ul>
+          </Fieldset.Root>
           <Field.Root name="method">
             <Fieldset.Root
               className="screen-options"
@@ -364,10 +416,7 @@ function FormScreen() {
         </form>
       </main>
       <footer className="screen-foot screen-actions">
-        <Button.Root size="lg">
-          다음
-          <ChevronRightIcon />
-        </Button.Root>
+        <Button.Root size="lg">다음</Button.Root>
       </footer>
     </div>
   );
@@ -401,8 +450,10 @@ function ConfirmSheet() {
                 <dd>나 포함 4명</dd>
                 <dt>마감일</dt>
                 <dd>12월 31일 수요일</dd>
-                <dt data-total>한 사람에</dt>
-                <dd data-total data-strong>
+                <dt data-total data-lead>
+                  한 사람에
+                </dt>
+                <dd data-total data-lead data-strong>
                   24,000원
                 </dd>
               </dl>
@@ -455,7 +506,9 @@ function DoneScreen() {
           <dt>모임</dt>
           <dd>주말 등산 모임</dd>
           <dt>한 사람에</dt>
-          <dd>24,000원</dd>
+          <dd>
+            <strong>24,000원</strong>
+          </dd>
           <dt>받을 돈</dt>
           <dd data-strong>72,000원</dd>
           <dt>마감일</dt>
@@ -466,12 +519,8 @@ function DoneScreen() {
         </a>
       </main>
       <footer className="screen-foot screen-actions">
-        <Button.Root
-          variant="soft"
-          tone="neutral"
-          size="lg"
-          onClick={() => add({ title: '링크를 복사했어요' })}
-        >
+        <Button.Root variant="soft" size="lg" onClick={() => add({ title: '링크를 복사했어요' })}>
+          <LinkIcon />
           링크 공유
         </Button.Root>
         <Button.Root size="lg">홈으로</Button.Root>
@@ -522,13 +571,11 @@ const directions = [
 export const History: Story = {
   render: () => (
     <div className="screen">
-      <header className="screen-head" data-root>
+      <header className="screen-head">
         <h1>내역</h1>
-        <div>
-          <IconButton label="검색">
-            <SearchIcon />
-          </IconButton>
-        </div>
+        <IconButton label="조건 걸러 보기">
+          <ListFilterIcon />
+        </IconButton>
       </header>
       <main className="screen-body">
         <div className="screen-month">
@@ -598,13 +645,11 @@ export const History: Story = {
 export const Empty: Story = {
   render: () => (
     <div className="screen">
-      <header className="screen-head" data-root>
+      <header className="screen-head">
         <h1>모임</h1>
-        <div>
-          <IconButton label="모임 만들기">
-            <PlusIcon />
-          </IconButton>
-        </div>
+        <IconButton label="모임 만들기">
+          <PlusIcon />
+        </IconButton>
       </header>
       <main className="screen-body screen-center">
         <EmptyState.Root>
@@ -628,9 +673,9 @@ export const Empty: Story = {
 function SwitchRow({ title, note, on }: { title: string; note: string; on?: boolean }) {
   const id = useId();
   return (
-    <div className="screen-row">
+    <div className="screen-row" data-setting>
       <div className="screen-row-main">
-        <label className="screen-row-title" htmlFor={id}>
+        <label className="screen-row-label" htmlFor={id}>
           {title}
         </label>
         <div className="screen-row-meta" id={`${id}-note`}>
@@ -648,7 +693,7 @@ function LinkRow({ title, value, href }: { title: string; value?: ReactNode; hre
   return (
     <a className="screen-row" href={href}>
       <div className="screen-row-main">
-        <div className="screen-row-title">{title}</div>
+        <div className="screen-row-label">{title}</div>
       </div>
       <span className="screen-chevron">
         {value}
@@ -662,7 +707,7 @@ function LinkRow({ title, value, href }: { title: string; value?: ReactNode; hre
 export const Settings: Story = {
   render: () => (
     <div className="screen">
-      <header className="screen-head" data-root>
+      <header className="screen-head">
         <h1>내 정보</h1>
       </header>
       <main className="screen-body">
@@ -691,9 +736,7 @@ export const Settings: Story = {
         </div>
         <div className="screen-band" />
         <div className="screen-list">
-          <a className="screen-row" href="#logout">
-            <div className="screen-row-title">로그아웃</div>
-          </a>
+          <LinkRow title="로그아웃" href="#logout" />
         </div>
         <div className="screen-rest">
           <a className="screen-link" href="#leave">

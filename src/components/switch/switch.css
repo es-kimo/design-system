@@ -1,17 +1,18 @@
 @layer ds.components {
   .ds-switch {
-    --ds-switch-width: calc(var(--ds-space-8) + var(--ds-space-1));
-    --ds-switch-height: var(--ds-space-5);
-    /* Gap between the track's border and the thumb. */
-    --ds-switch-padding: var(--ds-space-0-5);
+    --ds-switch-width: calc(var(--ds-space-10) + var(--ds-space-1-5));
+    --ds-switch-height: calc(var(--ds-space-6) + var(--ds-space-1));
+    /* Gap between the edge of the track and the thumb. */
+    --ds-switch-padding: calc(var(--ds-space-1) * 0.75);
     /* Smallest area that takes a click, whatever the size of the track (WCAG 2.2 target size). */
     --ds-switch-target: var(--ds-space-6);
 
+    /* Off is a filled gray track, not an outline: a switch is something to touch, so it is a face. */
+    --_track: var(--ds-color-border-strong);
     --_fill: var(--ds-color-accent-solid);
     --_fill-hover: var(--ds-color-accent-solid-hover);
     --_fill-active: var(--ds-color-accent-solid-active);
-    --_mark: var(--ds-color-accent-on-solid);
-    --_border: var(--ds-color-border-strong);
+    --_thumb: var(--ds-color-accent-on-solid);
 
     position: relative;
     display: inline-flex;
@@ -21,20 +22,19 @@
     width: var(--ds-switch-width);
     height: var(--ds-switch-height);
     padding-inline: var(--ds-switch-padding);
-    border: 1px solid var(--_border);
+    border: 0;
     border-radius: var(--ds-radius-full);
-    background-color: var(--ds-color-bg-surface);
-    /* The thumb takes the border's color while off, so it clears 3:1 like the border does. */
-    color: var(--_border);
+    background-color: var(--_track);
+    /* The thumb is white on both faces; the track is what changes, and it clears 3:1 either way. */
+    color: var(--_thumb);
     vertical-align: middle;
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
     /* The fill is the state changing, so it takes `normal`; only the press itself is `fast`. */
-    transition-property: background-color, border-color, color, scale;
+    transition-property: background-color, filter, scale;
     transition-duration:
-      var(--ds-duration-normal), var(--ds-duration-normal), var(--ds-duration-normal),
-      var(--ds-duration-fast);
+      var(--ds-duration-normal), var(--ds-duration-fast), var(--ds-duration-fast);
     transition-timing-function: var(--ds-easing-out);
 
     &::before {
@@ -53,47 +53,49 @@
     }
 
     &[data-size="sm"] {
-      --ds-switch-width: calc(var(--ds-space-6) + var(--ds-space-1));
-      --ds-switch-height: var(--ds-space-4);
+      --ds-switch-width: calc(var(--ds-space-8) + var(--ds-space-1));
+      --ds-switch-height: var(--ds-space-5);
+      --ds-switch-padding: var(--ds-space-0-5);
     }
 
     &[data-size="lg"] {
-      --ds-switch-width: calc(var(--ds-space-10) + var(--ds-space-1));
-      --ds-switch-height: var(--ds-space-6);
+      --ds-switch-width: calc(var(--ds-space-12) + var(--ds-space-1-5));
+      --ds-switch-height: var(--ds-space-8);
     }
 
+    /* Off has no fill to recolor, so an invalid switch is marked by a ring in the danger tone. */
     &[data-invalid] {
       --_fill: var(--ds-color-danger-solid);
       --_fill-hover: var(--ds-color-danger-solid-hover);
       --_fill-active: var(--ds-color-danger-solid-active);
-      --_mark: var(--ds-color-danger-on-solid);
-      --_border: var(--ds-color-danger-fg);
+      --_thumb: var(--ds-color-danger-on-solid);
+
+      box-shadow: 0 0 0 2px var(--ds-color-danger-fg);
     }
 
     &[data-checked] {
-      border-color: var(--_fill);
       background-color: var(--_fill);
-      color: var(--_mark);
     }
 
+    /* The gray track has no darker step of its own, so hover and press dim it instead. */
     @media (hover: hover) {
       &:hover:not([data-disabled], [data-readonly]) {
-        background-color: var(--ds-color-bg-subtle);
+        filter: brightness(0.94);
 
         &[data-checked] {
-          border-color: var(--_fill-hover);
           background-color: var(--_fill-hover);
+          filter: none;
         }
       }
     }
 
     /* A press answers where there is no hover too: one step darker than the hover face. */
     &:active:not([data-disabled], [data-readonly]) {
-      background-color: var(--ds-color-bg-muted);
+      filter: brightness(0.88);
 
       &[data-checked] {
-        border-color: var(--_fill-active);
         background-color: var(--_fill-active);
+        filter: none;
       }
     }
 
@@ -107,9 +109,13 @@
       cursor: default;
     }
 
+    /* Backgrounds are dropped in forced colors, so the track needs an edge of its own there. */
+    @media (forced-colors: active) {
+      border: 1px solid ButtonText;
+    }
+
     /* Disabled drops the tone, on or off. */
     &[data-disabled] {
-      border-color: var(--ds-color-border-default);
       background-color: var(--ds-color-bg-muted);
       color: var(--ds-color-fg-disabled);
       cursor: not-allowed;
@@ -117,7 +123,7 @@
   }
 
   .ds-switch-thumb {
-    --_size: calc(var(--ds-switch-height) - 2 * var(--ds-switch-padding) - 2px);
+    --_size: calc(var(--ds-switch-height) - 2 * var(--ds-switch-padding));
     --_travel: calc(var(--ds-switch-width) - var(--ds-switch-height));
 
     flex: none;

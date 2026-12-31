@@ -30,7 +30,7 @@
     --ds-drawer-width: 32rem;
     --ds-drawer-padding: var(--ds-space-4);
     --ds-drawer-radius: var(--ds-radius-xl);
-    --ds-drawer-handle-width: var(--ds-space-10);
+    --ds-drawer-handle-width: calc(var(--ds-space-8) + var(--ds-space-1));
 
     /* Extends below the edge so dragging the sheet upwards never shows what is behind it. */
     --_bleed: var(--ds-space-12);
@@ -67,7 +67,7 @@
       height: var(--_handle);
       margin: var(--ds-space-3) auto var(--ds-space-4);
       border-radius: var(--ds-radius-full);
-      background-color: var(--ds-color-border-default);
+      background-color: var(--ds-color-neutral-border);
     }
 
     &[data-starting-style],

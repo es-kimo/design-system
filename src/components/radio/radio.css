@@ -1,7 +1,8 @@
 @layer ds.components {
   .ds-radio {
-    --ds-radio-size: var(--ds-space-5);
-    --ds-radio-dot-size: var(--ds-space-2);
+    --ds-radio-size: calc(var(--ds-space-5) + var(--ds-space-0-5));
+    /* A thick ring around a small dot: the dot is two fifths of the circle. */
+    --ds-radio-dot-size: calc(var(--ds-radio-size) * 0.4);
     /* Smallest area that takes a click, whatever the size of the circle (WCAG 2.2 target size). */
     --ds-radio-target: var(--ds-space-6);
 
@@ -19,7 +20,7 @@
     box-sizing: border-box;
     width: var(--ds-radio-size);
     height: var(--ds-radio-size);
-    border: 1px solid var(--_border);
+    border: 1.5px solid var(--_border);
     border-radius: var(--ds-radius-full);
     background-color: var(--ds-color-bg-surface);
     color: var(--_mark);
@@ -49,13 +50,11 @@
     }
 
     &[data-size="sm"] {
-      --ds-radio-size: var(--ds-space-4);
-      --ds-radio-dot-size: var(--ds-space-1-5);
+      --ds-radio-size: calc(var(--ds-space-4) + var(--ds-space-0-5));
     }
 
     &[data-size="lg"] {
-      --ds-radio-size: var(--ds-space-6);
-      --ds-radio-dot-size: calc(var(--ds-space-2) + var(--ds-space-0-5));
+      --ds-radio-size: calc(var(--ds-space-6) + var(--ds-space-0-5));
     }
 
     &[data-invalid] {
@@ -116,6 +115,14 @@
     height: var(--ds-radio-dot-size);
     border-radius: var(--ds-radius-full);
     background-color: currentColor;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: scale var(--ds-duration-normal) var(--ds-easing-out);
+
+      &[data-starting-style] {
+        scale: 0.5;
+      }
+    }
   }
 
   .ds-radio-group {
