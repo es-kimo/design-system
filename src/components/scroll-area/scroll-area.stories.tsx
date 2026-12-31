@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useEffect, useRef } from 'react';
 import { CheckIcon } from '../../icons';
 import { Table } from '../table';
 import { ScrollArea } from '.';
@@ -61,13 +60,9 @@ interface BanksProps {
 }
 
 function Banks({ label, top = 0, bar = false }: BanksProps) {
-  const viewport = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (viewport.current) viewport.current.scrollTop = top;
-  }, [top]);
   return (
     <ScrollArea.Root style={{ height: 184 }}>
-      <ScrollArea.Viewport ref={viewport} aria-label={label}>
+      <ScrollArea.Viewport aria-label={label} data-top={top}>
         <ul style={list}>
           {banks.map((bank) => (
             <li
@@ -178,4 +173,11 @@ export const BarsAndEdges: Story = {
       </div>
     </div>
   ),
+  play: async ({ canvasElement }) => {
+    // Once the text has its font, so that every run scrolls the same rows to the same place.
+    await document.fonts.ready;
+    for (const viewport of canvasElement.querySelectorAll<HTMLElement>('[data-top]')) {
+      viewport.scrollTop = Number(viewport.dataset.top);
+    }
+  },
 };
