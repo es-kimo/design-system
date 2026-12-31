@@ -72,10 +72,7 @@
 
 .screen-icon-button {
   --ds-button-height: var(--screen-touch);
-  --ds-button-padding: 0;
   --ds-button-icon-size: var(--ds-size-icon-lg);
-
-  width: var(--ds-button-height);
 }
 
 .screen-body {
@@ -730,7 +727,8 @@
 }
 
 /* Sizes that depend on where a part sits. */
-.screen-row[href] .screen-row-title {
+.screen-row[href] .screen-row-title,
+.screen-row:has(> .ds-avatar, > .screen-face) .screen-row-title {
   font-size: var(--ds-font-size-lg);
 }
 
@@ -843,9 +841,7 @@
 /* Smaller than a finger, so it borrows the height of the row it sits in. */
 .screen-info-button {
   --ds-button-height: var(--ds-space-8);
-  --ds-button-padding: 0;
 
-  width: var(--ds-button-height);
   margin-block: calc(-1 * var(--ds-space-1));
 }
 
@@ -934,4 +930,60 @@
   height: var(--screen-touch);
   color: var(--ds-color-fg-subtle);
   font-size: var(--ds-size-icon-md);
+}
+
+/* Part of a figure that only gives it scale ("3 / 5명") steps back. */
+.screen-figure-rest {
+  color: var(--ds-color-fg-subtle);
+}
+
+/* Where a face, a big number and an amount will be, while they are on their way. */
+.screen-face {
+  --ds-skeleton-width: var(--ds-space-10);
+  --ds-skeleton-height: var(--ds-space-10);
+  --ds-skeleton-radius: var(--ds-radius-full);
+
+  flex: none;
+}
+
+.screen-figure-wait {
+  --ds-skeleton-width: calc(var(--ds-space-10) * 3);
+}
+
+.screen-amount-wait {
+  --ds-skeleton-width: calc(var(--ds-space-16) + var(--ds-space-2));
+}
+
+/* In a row of a person the answer's check is the size of the button's icon it replaces. */
+.screen-row .screen-done svg {
+  font-size: var(--ds-size-icon-sm);
+}
+
+/* Text links side by side: a short upright line between things that can be pressed. */
+.screen-links {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-3);
+
+  & .ds-separator {
+    --ds-separator-length: var(--ds-space-3);
+
+    align-self: auto;
+    height: var(--screen-touch);
+  }
+}
+
+/* A text link that does something here instead of leading away is a button underneath. */
+.screen-link-action {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--ds-color-border-focus);
+    outline-offset: 2px;
+  }
 }

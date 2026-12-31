@@ -42,6 +42,13 @@
       font-size: var(--ds-button-icon-size);
     }
 
+    /* Only an icon inside, named by `aria-label`: a square. */
+    &[aria-label]:has(> .ds-icon:only-child) {
+      flex: none;
+      width: var(--ds-button-height);
+      padding: 0;
+    }
+
     &[data-size="sm"] {
       --ds-button-height: var(--ds-size-control-sm);
       --ds-button-padding: var(--ds-space-3);

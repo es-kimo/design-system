@@ -1,8 +1,10 @@
 import { Fieldset } from '@base-ui/react/fieldset';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type * as React from 'react';
 import { type ReactNode, useId, useRef, useState } from 'react';
 import { Accordion } from '../components/accordion';
 import { AlertDialog } from '../components/alert-dialog';
+import { Avatar } from '../components/avatar';
 import { Badge } from '../components/badge';
 import { Button } from '../components/button';
 import { Checkbox, CheckboxGroup } from '../components/checkbox';
@@ -21,6 +23,8 @@ import { Popover } from '../components/popover';
 import { Progress } from '../components/progress';
 import { Radio, RadioGroup } from '../components/radio';
 import { Select } from '../components/select';
+import { Separator } from '../components/separator';
+import { Skeleton } from '../components/skeleton';
 import { Slider } from '../components/slider';
 import { Switch } from '../components/switch';
 import { Tabs } from '../components/tabs';
@@ -46,7 +50,7 @@ import {
   UsersIcon,
   XIcon,
 } from '../icons';
-import { BottomNav, IconButton, Nudge, Toasts } from './parts';
+import { BottomNav, IconButton, Nudge, photo, Toasts } from './parts';
 import './screens.css';
 
 /**
@@ -1398,3 +1402,229 @@ function AccountScreen() {
 }
 
 export const Account: Story = { render: () => <AccountScreen /> };
+
+const unsent = [
+  { name: '이도윤', short: '도윤', note: '알림을 한 번 보냈어요', widths: ['24%', '42%'] },
+  {
+    name: '한지호',
+    short: '지호',
+    src: photo('#d5dcee', '#44557f'),
+    note: '아직 알리지 않았어요',
+    widths: ['24%', '36%'],
+  },
+];
+const paid = [
+  {
+    name: '박서연',
+    short: '서연',
+    src: photo('#f3d9c4', '#8a5a44'),
+    note: '12월 28일',
+    widths: ['40%', '25%'],
+  },
+  {
+    name: '최하준',
+    short: '하준',
+    src: photo('#cfe0d4', '#3f6b57'),
+    note: '12월 29일',
+    widths: ['34%', '28%'],
+  },
+  { name: '정유나', short: '유나', note: '12월 29일', widths: ['44%', '22%'] },
+];
+type Member = (typeof unsent)[number];
+type Step = 'idle' | 'busy' | 'done';
+const skeletonWidth = (value: string) => ({ '--ds-skeleton-width': value }) as React.CSSProperties;
+
+/**
+ * A person: the face, the name and one line of meta, then what the row is for. While the list is
+ * loading the same row is drawn with a skeleton in each place, so nothing moves when it arrives.
+ */
+function MemberRow({
+  member: { name, short, src, note, widths },
+  loading,
+  children,
+}: {
+  member: Member;
+  loading: boolean;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="screen-row">
+      {loading ? (
+        <Skeleton.Root className="screen-face" />
+      ) : (
+        // The name is written right beside it, so the face itself says nothing.
+        <Avatar.Root>
+          {src && <Avatar.Image src={src} alt="" />}
+          <Avatar.Fallback aria-hidden>{short}</Avatar.Fallback>
+        </Avatar.Root>
+      )}
+      <div className="screen-row-main">
+        <div className="screen-row-title">
+          {loading ? <Skeleton.Root variant="text" style={skeletonWidth(widths[0])} /> : name}
+        </div>
+        <div className="screen-row-meta">
+          {loading ? <Skeleton.Root variant="text" style={skeletonWidth(widths[1])} /> : note}
+        </div>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Waiting keeps the frame: the head, the label, the section titles, the bands and the links are
+ * real, and only the content is a skeleton. The main button is never one: it is disabled and says
+ * why.
+ */
+function MembersScreen({ loading = false }: { loading?: boolean }) {
+  const { add } = Toast.useToastManager();
+  const [told, setTold] = useState<Record<string, Step>>({});
+  const [all, setAll] = useState<Step>('idle');
+  const step = (name: string) => (all === 'idle' ? (told[name] ?? 'idle') : all);
+  const everyone = unsent.every(({ name }) => step(name) === 'done');
+  const tell = (name: string) => {
+    setTold((now) => ({ ...now, [name]: 'busy' }));
+    setTimeout(() => setTold((now) => ({ ...now, [name]: 'done' })), 900);
+  };
+  const tellAll = () => {
+    setAll('busy');
+    setTimeout(() => {
+      setAll('done');
+      add({ title: '두 명에게 알렸어요.' });
+    }, 900);
+  };
+  return (
+    <div className="screen">
+      <header className="screen-head">
+        <IconButton label="뒤로">
+          <ChevronLeftIcon />
+        </IconButton>
+        <h1>멤버</h1>
+        <IconButton label="멤버 초대">
+          <PlusIcon />
+        </IconButton>
+      </header>
+      <main className="screen-body" aria-busy={loading || undefined}>
+        <section className="screen-section">
+          <p className="screen-label">보낸 사람</p>
+          <p className="screen-figure">
+            {loading ? (
+              <Skeleton.Root variant="text" className="screen-figure-wait" />
+            ) : (
+              <>
+                3<span className="screen-figure-rest"> / 5명</span>
+              </>
+            )}
+          </p>
+          <p className="screen-label">
+            {loading ? (
+              <Skeleton.Root variant="text" style={skeletonWidth('62%')} />
+            ) : (
+              '두 명이 아직 보내지 않았어요.'
+            )}
+          </p>
+        </section>
+        <div className="screen-band" />
+        <div className="screen-section-head">
+          <h2>아직 안 보낸 사람</h2>
+        </div>
+        <div className="screen-list">
+          {unsent.map((member) => (
+            <MemberRow key={member.name} member={member} loading={loading}>
+              {loading ? null : step(member.name) === 'done' ? (
+                <span className="screen-done" role="status">
+                  <CheckIcon />
+                  알렸어요
+                </span>
+              ) : (
+                <Button.Root
+                  variant="soft"
+                  size="sm"
+                  loading={step(member.name) === 'busy'}
+                  onClick={() => tell(member.name)}
+                >
+                  알려주기
+                </Button.Root>
+              )}
+            </MemberRow>
+          ))}
+        </div>
+        <div className="screen-band" />
+        <div className="screen-section-head">
+          <h2>보낸 사람</h2>
+        </div>
+        <div className="screen-list">
+          {paid.map((member) => (
+            <MemberRow key={member.name} member={member} loading={loading}>
+              <div className="screen-amount" data-kind="in">
+                {loading ? (
+                  <Skeleton.Root variant="text" className="screen-amount-wait" />
+                ) : (
+                  '+24,000원'
+                )}
+              </div>
+            </MemberRow>
+          ))}
+        </div>
+        <div className="screen-rest screen-links">
+          <button
+            type="button"
+            className="screen-link screen-link-action"
+            onClick={() => add({ title: '초대 링크를 복사했어요' })}
+          >
+            초대 링크 복사
+          </button>
+          <Separator.Root orientation="vertical" />
+          <a className="screen-link" href="#leave">
+            모임 나가기
+          </a>
+        </div>
+      </main>
+      <footer className="screen-foot screen-actions">
+        {loading ? (
+          <Button.Root size="lg" disabled>
+            멤버를 불러오고 있어요
+          </Button.Root>
+        ) : (
+          <Button.Root
+            size="lg"
+            loading={all === 'busy'}
+            disabled={everyone}
+            focusableWhenDisabled
+            onClick={tellAll}
+          >
+            {everyone ? '모두에게 알렸어요' : '한 번에 알려주기'}
+          </Button.Root>
+        )}
+      </footer>
+    </div>
+  );
+}
+
+/** The pictures arrive a moment after the first paint: the screenshot waits for them. */
+async function pictures({ canvasElement }: { canvasElement: HTMLElement }) {
+  const expected = [...unsent, ...paid].filter(({ src }) => src).length;
+  for (let tries = 0; tries < 200; tries += 1) {
+    const images = [...canvasElement.querySelectorAll('img')];
+    if (images.length === expected && images.every((image) => image.complete)) return;
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  throw new Error('The pictures did not load');
+}
+
+export const Members: Story = {
+  play: pictures,
+  render: () => (
+    <Toasts>
+      <MembersScreen />
+    </Toasts>
+  ),
+};
+
+export const MembersLoading: Story = {
+  render: () => (
+    <Toasts>
+      <MembersScreen loading />
+    </Toasts>
+  ),
+};
