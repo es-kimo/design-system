@@ -99,13 +99,110 @@ export const SizesAndStates: Story = {
   ),
 };
 
+const reason = {
+  display: 'block',
+  color: 'var(--ds-color-fg-subtle)',
+  fontSize: 'var(--ds-font-size-xs)',
+} as const;
+
+interface Option {
+  value: string;
+  label: string;
+  /** Why it cannot be picked. A row that cannot be pressed says when it can. */
+  disabled?: string;
+}
+
+function Row({ value, label, disabled }: Option) {
+  return (
+    <Select.Item value={value} disabled={disabled != null}>
+      <span style={{ flex: 1, minWidth: 0 }}>
+        <Select.ItemText>{label}</Select.ItemText>
+        {disabled && <span style={reason}>{disabled}</span>}
+      </span>
+      <Select.ItemIndicator>
+        <CheckIcon />
+      </Select.ItemIndicator>
+    </Select.Item>
+  );
+}
+
+const methods: Option[] = [
+  { value: 'even', label: '똑같이 나누기' },
+  { value: 'amount', label: '금액 직접 정하기' },
+  { value: 'ratio', label: '비율로 나누기', disabled: '세 명부터 쓸 수 있어요.' },
+];
+const months: Option[] = [
+  { value: 'this', label: '이번 달' },
+  { value: 'last', label: '지난달' },
+  { value: 'three', label: '최근 3개월' },
+];
+const custom: Option = { value: 'custom', label: '직접 정하기' };
+const banks: Option[] = [
+  '국민은행',
+  '신한은행',
+  '우리은행',
+  '하나은행',
+  '농협은행',
+  '기업은행',
+  '카카오뱅크',
+  '토스뱅크',
+  '케이뱅크',
+].map((label) => ({ value: label, label }));
+
+interface OpenExampleProps {
+  label: string;
+  items: Option[];
+  children: React.ReactNode;
+}
+
+function OpenExample({ label, items, children }: OpenExampleProps) {
+  return (
+    <Field.Root style={{ flex: 1 }}>
+      <Field.Label>{label}</Field.Label>
+      {/* Not modal, so that the three lists stay open side by side. */}
+      <Select.Root items={items} defaultValue={items[0]?.value} defaultOpen modal={false}>
+        <Select.Trigger>
+          <Select.Value />
+          <Select.Icon>
+            <ChevronDownIcon />
+          </Select.Icon>
+        </Select.Trigger>
+        <Select.Portal>
+          <Select.Positioner sideOffset={4} alignItemWithTrigger={false}>
+            <Select.Popup>
+              <Select.List>{children}</Select.List>
+            </Select.Popup>
+          </Select.Positioner>
+        </Select.Portal>
+      </Select.Root>
+    </Field.Root>
+  );
+}
+
 export const Open: Story = {
   render: () => (
-    <div style={{ width: 320, padding: 12 }}>
-      <Field.Root>
-        <Field.Label>모임</Field.Label>
-        <Example defaultValue="reading" defaultOpen />
-      </Field.Root>
+    <div style={{ display: 'flex', alignItems: 'start', gap: 24, padding: 12 }}>
+      <OpenExample label="정산 방식" items={methods}>
+        {methods.map((item) => (
+          <Row key={item.value} {...item} />
+        ))}
+      </OpenExample>
+      <OpenExample label="기간" items={[...months, custom]}>
+        <Select.Group>
+          <Select.GroupLabel>달</Select.GroupLabel>
+          {months.map((item) => (
+            <Row key={item.value} {...item} />
+          ))}
+        </Select.Group>
+        <Select.Separator />
+        <Row {...custom} />
+      </OpenExample>
+      {/* More than six rows: the list stops halfway through the seventh to say there is more. */}
+      <OpenExample label="받을 은행" items={banks}>
+        {banks.map((item) => (
+          <Row key={item.value} {...item} />
+        ))}
+      </OpenExample>
     </div>
   ),
 };

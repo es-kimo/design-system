@@ -7,7 +7,8 @@
   .ds-textarea,
   .ds-select-trigger,
   .ds-password-field-group,
-  .ds-number-field-group {
+  .ds-number-field-group,
+  .ds-combobox-input-group {
     --_ring: var(--ds-color-border-focus);
     --_halo: var(--ds-color-accent-subtle-hover);
 
@@ -29,10 +30,11 @@
 
     /*
      * The outline replaces the border; the halo around it is decoration on top of that.
-     * A group takes them for the input inside it, and leaves its buttons their own ring.
+     * A group takes them for the input inside it (a combobox keeps its input among the chips),
+     * and leaves its buttons their own ring.
      */
     &:focus-visible,
-    &:has(> input:focus-visible) {
+    &:has(> input:focus-visible, > .ds-combobox-chips > input:focus-visible) {
       outline: 2px solid var(--_ring);
       outline-offset: -1px;
       box-shadow: 0 0 0 var(--ds-space-1) var(--_halo);
@@ -54,6 +56,22 @@
       &::placeholder {
         color: var(--ds-color-fg-disabled);
       }
+    }
+  }
+
+  /* Their own `Label` part, for use outside a `Field`: set like the field's label. */
+  .ds-select-label,
+  .ds-combobox-label {
+    color: var(--ds-color-fg-default);
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--ds-font-size-sm);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: var(--ds-font-leading-tight);
+    word-break: keep-all;
+
+    &[data-disabled] {
+      color: var(--ds-color-fg-disabled);
     }
   }
 }

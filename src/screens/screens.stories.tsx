@@ -1,16 +1,19 @@
 import { Fieldset } from '@base-ui/react/fieldset';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { type ReactNode, useId, useRef, useState } from 'react';
+import { AlertDialog } from '../components/alert-dialog';
 import { Badge } from '../components/badge';
 import { Button } from '../components/button';
 import { Checkbox } from '../components/checkbox';
-import { Dialog } from '../components/dialog';
+import { Combobox } from '../components/combobox';
 import { Drawer } from '../components/drawer';
 import { EmptyState } from '../components/empty-state';
 import { Field } from '../components/field';
 import { Input } from '../components/input';
+import { Menu } from '../components/menu';
 import { NumberField } from '../components/number-field';
 import { PasswordField } from '../components/password-field';
+import { Popover } from '../components/popover';
 import { Progress } from '../components/progress';
 import { Radio, RadioGroup } from '../components/radio';
 import { Select } from '../components/select';
@@ -26,6 +29,7 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   EllipsisIcon,
+  InfoIcon,
   LinkIcon,
   ListFilterIcon,
   MinusIcon,
@@ -33,6 +37,7 @@ import {
   ReceiptTextIcon,
   SearchIcon,
   SendIcon,
+  Trash2Icon,
   UsersIcon,
   XIcon,
 } from '../icons';
@@ -269,28 +274,43 @@ export const Detail: Story = {
   ),
 };
 
-/** Destroying something is asked once more, in the middle of the screen, in the danger tone. */
+/** What the question says, and which button it starts on, are the same wherever it is asked. */
+function DeleteDialog({
+  title,
+  children,
+  ...props
+}: React.ComponentProps<typeof AlertDialog.Root> & { title: string; children: ReactNode }) {
+  const cancel = useRef<HTMLButtonElement>(null);
+  return (
+    <AlertDialog.Root {...props}>
+      <AlertDialog.Portal>
+        <AlertDialog.Backdrop />
+        <AlertDialog.Popup className="screen-confirm" initialFocus={cancel}>
+          <AlertDialog.Title>{title}</AlertDialog.Title>
+          <AlertDialog.Description>{children}</AlertDialog.Description>
+          <div className="screen-dialog-actions">
+            <AlertDialog.Close ref={cancel} render={<Button.Root variant="soft" tone="neutral" />}>
+              취소
+            </AlertDialog.Close>
+            <AlertDialog.Close render={<Button.Root tone="danger" />}>지우기</AlertDialog.Close>
+          </div>
+        </AlertDialog.Popup>
+      </AlertDialog.Portal>
+    </AlertDialog.Root>
+  );
+}
+
+/**
+ * Destroying something is asked once more, in the middle of the screen, in the danger tone.
+ * The title asks and the buttons answer; nothing else closes it.
+ */
 export const Delete: Story = {
   render: () => (
     <Toasts>
       <DetailScreen />
-      <Dialog.Root defaultOpen>
-        <Dialog.Portal>
-          <Dialog.Backdrop />
-          <Dialog.Popup>
-            <Dialog.Title>이 정산을 지울까요?</Dialog.Title>
-            <Dialog.Description>
-              이미 받은 48,000원의 기록도 함께 사라져요. 지운 뒤에는 되돌릴 수 없어요.
-            </Dialog.Description>
-            <div className="screen-dialog-actions">
-              <Dialog.Close render={<Button.Root variant="soft" tone="neutral" />}>
-                취소
-              </Dialog.Close>
-              <Dialog.Close render={<Button.Root tone="danger" />}>지우기</Dialog.Close>
-            </div>
-          </Dialog.Popup>
-        </Dialog.Portal>
-      </Dialog.Root>
+      <DeleteDialog title="이 정산을 지울까요?" defaultOpen>
+        받은 48,000원의 기록도 함께 사라져요. 지운 뒤에는 되돌릴 수 없어요.
+      </DeleteDialog>
     </Toasts>
   ),
 };
@@ -531,6 +551,209 @@ function GroupFormScreen() {
 }
 
 export const GroupForm: Story = { render: () => <GroupFormScreen /> };
+
+const splits = [
+  { value: 'even', label: '똑같이 나누기' },
+  { value: 'amount', label: '금액 직접 정하기' },
+  { value: 'ratio', label: '비율로 나누기' },
+];
+const banks = [
+  '국민은행',
+  '신한은행',
+  '우리은행',
+  '하나은행',
+  '농협은행',
+  '기업은행',
+  '카카오뱅크',
+  '토스뱅크',
+  '케이뱅크',
+];
+
+/** "이" after a final consonant, "가" after a vowel. */
+function subject(word: string) {
+  const code = word.charCodeAt(word.length - 1) - 0xac00;
+  return code >= 0 && code <= 11171 && code % 28 === 0 ? '가' : '이';
+}
+
+/**
+ * The layers that open from a trigger, on one screen: rare actions behind the ⋯ of the head, a
+ * short list in a Select, a long one in a Combobox, an explanation behind an ⓘ. The dangerous
+ * action sits last in the menu, under a line, and asks once more before it does anything.
+ */
+function GroupEditScreen() {
+  const { add } = Toast.useToastManager();
+  const [bank, setBank] = useState('카카오뱅크');
+  const [confirm, setConfirm] = useState(false);
+  return (
+    <div className="screen">
+      <header className="screen-head">
+        <IconButton label="뒤로">
+          <ChevronLeftIcon />
+        </IconButton>
+        <h1>모임 편집</h1>
+        <Menu.Root defaultOpen>
+          <Menu.Trigger
+            render={<Button.Root variant="ghost" tone="neutral" className="screen-icon-button" />}
+            aria-label="모임 메뉴"
+          >
+            <EllipsisIcon className="screen-heavy" />
+          </Menu.Trigger>
+          <Menu.Portal>
+            <Menu.Positioner align="end" sideOffset={4}>
+              <Menu.Popup>
+                <Menu.Item>
+                  <UsersIcon />
+                  멤버 초대
+                </Menu.Item>
+                <Menu.Item onClick={() => add({ title: '링크를 복사했어요' })}>
+                  <LinkIcon />
+                  링크 복사
+                </Menu.Item>
+                <Menu.CheckboxItem defaultChecked>
+                  <BellIcon />
+                  알림 받기
+                  <Menu.CheckboxItemIndicator>
+                    <CheckIcon />
+                  </Menu.CheckboxItemIndicator>
+                </Menu.CheckboxItem>
+                <Menu.Separator />
+                <Menu.Item tone="danger" onClick={() => setConfirm(true)}>
+                  <Trash2Icon />
+                  모임 지우기
+                </Menu.Item>
+              </Menu.Popup>
+            </Menu.Positioner>
+          </Menu.Portal>
+        </Menu.Root>
+      </header>
+      <main className="screen-body">
+        <form className="screen-form">
+          <Field.Root>
+            <Field.Label>모임 이름</Field.Label>
+            <Input.Root defaultValue="주말 등산 모임" />
+          </Field.Root>
+          <Field.Root>
+            <Field.Label>정산 방식</Field.Label>
+            <Select.Root items={splits} defaultValue="even">
+              <Select.Trigger>
+                <Select.Value />
+                <Select.Icon>
+                  <ChevronDownIcon />
+                </Select.Icon>
+              </Select.Trigger>
+              <Select.Portal>
+                <Select.Positioner sideOffset={4} alignItemWithTrigger={false}>
+                  <Select.Popup>
+                    <Select.List>
+                      {splits.map(({ value, label }) => (
+                        <Select.Item key={value} value={value}>
+                          <Select.ItemText>{label}</Select.ItemText>
+                          <Select.ItemIndicator>
+                            <CheckIcon />
+                          </Select.ItemIndicator>
+                        </Select.Item>
+                      ))}
+                    </Select.List>
+                  </Select.Popup>
+                </Select.Positioner>
+              </Select.Portal>
+            </Select.Root>
+          </Field.Root>
+          <Field.Root>
+            <Field.Label>받을 은행</Field.Label>
+            <Combobox.Root
+              items={banks}
+              defaultValue="카카오뱅크"
+              inputValue={bank}
+              onInputValueChange={setBank}
+              autoHighlight
+            >
+              <Combobox.InputGroup>
+                <Combobox.Input placeholder="은행 이름" />
+                <Combobox.Clear aria-label="지우기">
+                  <XIcon />
+                </Combobox.Clear>
+                <Combobox.Trigger aria-label="목록 열기">
+                  <ChevronDownIcon />
+                </Combobox.Trigger>
+              </Combobox.InputGroup>
+              <Combobox.Portal>
+                <Combobox.Positioner sideOffset={4}>
+                  <Combobox.Popup>
+                    <Combobox.Empty>
+                      '{bank}'{subject(bank)} 들어간 은행이 없어요.
+                    </Combobox.Empty>
+                    <Combobox.List>
+                      {(item: string) => (
+                        <Combobox.Item key={item} value={item}>
+                          {item}
+                          <Combobox.ItemIndicator>
+                            <CheckIcon />
+                          </Combobox.ItemIndicator>
+                        </Combobox.Item>
+                      )}
+                    </Combobox.List>
+                  </Combobox.Popup>
+                </Combobox.Positioner>
+              </Combobox.Portal>
+            </Combobox.Root>
+          </Field.Root>
+          <Field.Root>
+            <Field.Label>계좌 번호</Field.Label>
+            <Input.Root
+              className="screen-digits"
+              inputMode="numeric"
+              defaultValue="3333-01-2345678"
+            />
+          </Field.Root>
+          <div className="screen-fee">
+            <span className="screen-fee-name">
+              보내는 수수료
+              <Popover.Root>
+                <Popover.Trigger
+                  render={
+                    <Button.Root variant="ghost" tone="neutral" className="screen-info-button" />
+                  }
+                  aria-label="보내는 수수료 설명"
+                >
+                  <InfoIcon />
+                </Popover.Trigger>
+                <Popover.Portal>
+                  <Popover.Positioner sideOffset={10} collisionPadding={16}>
+                    <Popover.Popup>
+                      <Popover.Arrow />
+                      <Popover.Title>보내는 수수료</Popover.Title>
+                      <Popover.Description>
+                        같은 은행끼리는 무료예요. 다른 은행으로 보낼 때는 한 번에 500원이 들어요.
+                      </Popover.Description>
+                    </Popover.Popup>
+                  </Popover.Positioner>
+                </Popover.Portal>
+              </Popover.Root>
+            </span>
+            <strong>무료</strong>
+          </div>
+        </form>
+      </main>
+      <footer className="screen-foot screen-actions">
+        <Button.Root size="lg" onClick={() => add({ title: '바꾼 내용을 저장했어요' })}>
+          저장하기
+        </Button.Root>
+      </footer>
+      <DeleteDialog title="이 모임을 지울까요?" open={confirm} onOpenChange={setConfirm}>
+        모임의 정산과 받은 기록이 함께 사라져요. 지운 뒤에는 되돌릴 수 없어요.
+      </DeleteDialog>
+    </div>
+  );
+}
+
+export const GroupEdit: Story = {
+  render: () => (
+    <Toasts>
+      <GroupEditScreen />
+    </Toasts>
+  ),
+};
 
 /**
  * Before anything is sent, a sheet comes up from the bottom with what will be sent. The main

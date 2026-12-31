@@ -6,7 +6,11 @@
  */
 @layer ds.components {
   .ds-dialog-popup,
-  .ds-select-popup {
+  .ds-alert-dialog-popup,
+  .ds-select-popup,
+  .ds-menu-popup,
+  .ds-combobox-popup,
+  .ds-popover-popup {
     box-sizing: border-box;
     border: 1px solid var(--ds-color-border-default);
     background-color: var(--ds-color-bg-surface);
@@ -25,6 +29,47 @@
 
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
+    }
+  }
+
+  /* The corner that points back at the trigger: a square of the same surface, turned 45 degrees. */
+  .ds-select-arrow,
+  .ds-menu-arrow,
+  .ds-combobox-arrow,
+  .ds-popover-arrow {
+    --_size: calc(var(--ds-space-2) + var(--ds-space-0-5));
+    --_offset: calc(var(--_size) / -2);
+
+    box-sizing: border-box;
+    width: var(--_size);
+    height: var(--_size);
+    border: 1px solid var(--ds-color-border-default);
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    background-color: var(--ds-color-bg-surface);
+    background-clip: padding-box;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+
+    &[data-side="bottom"] {
+      top: var(--_offset);
+      rotate: 45deg;
+    }
+
+    &[data-side="top"] {
+      bottom: var(--_offset);
+      rotate: 225deg;
+    }
+
+    &[data-side="right"],
+    &[data-side="inline-end"] {
+      left: var(--_offset);
+      rotate: -45deg;
+    }
+
+    &[data-side="left"],
+    &[data-side="inline-start"] {
+      right: var(--_offset);
+      rotate: 135deg;
     }
   }
 }

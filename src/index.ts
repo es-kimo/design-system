@@ -1,16 +1,20 @@
 import './generated/tokens.css';
 
 export * from './components/alert';
+export * from './components/alert-dialog';
 export * from './components/badge';
 export * from './components/button';
 export * from './components/checkbox';
+export * from './components/combobox';
 export * from './components/dialog';
 export * from './components/drawer';
 export * from './components/empty-state';
 export * from './components/field';
 export * from './components/input';
+export * from './components/menu';
 export * from './components/number-field';
 export * from './components/password-field';
+export * from './components/popover';
 export * from './components/progress';
 export * from './components/radio';
 export * from './components/select';

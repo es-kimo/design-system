@@ -1,18 +1,4 @@
 @layer ds.components {
-  .ds-select-label {
-    color: var(--ds-color-fg-default);
-    font-family: var(--ds-font-family-sans);
-    letter-spacing: var(--ds-font-tracking-snug);
-    font-size: var(--ds-font-size-sm);
-    font-weight: var(--ds-font-weight-semibold);
-    line-height: var(--ds-font-leading-tight);
-    word-break: keep-all;
-
-    &[data-disabled] {
-      color: var(--ds-color-fg-disabled);
-    }
-  }
-
   .ds-select-trigger {
     --ds-select-height: var(--ds-size-control-md);
     --ds-select-padding: calc(var(--ds-space-3) + var(--ds-space-0-5));
@@ -80,221 +66,15 @@
     outline: 0;
   }
 
+  /* The box, its rows and what goes in them are in `styles/list.css`, shared with Menu and Combobox. */
   .ds-select-popup {
-    --ds-select-popup-padding: var(--ds-space-1);
-    --ds-select-popup-radius: var(--ds-radius-lg);
-    --ds-select-popup-font-size: var(--ds-font-size-lg);
-    --ds-select-item-height: var(--ds-size-control-sm);
-    --ds-select-item-padding: var(--ds-space-2);
-    --ds-select-item-gap: var(--ds-space-2);
-    --ds-select-item-radius: var(--ds-radius-sm);
-
-    display: flex;
-    flex-direction: column;
     min-width: var(--anchor-width);
-    max-width: var(--available-width);
-    max-height: var(--available-height);
-    padding: var(--ds-select-popup-padding);
-    border-radius: var(--ds-select-popup-radius);
-    box-shadow: var(--ds-shadow-md);
-    font-size: var(--ds-select-popup-font-size);
-    line-height: var(--ds-font-leading-tight);
-    word-break: keep-all;
-    transform-origin: var(--transform-origin);
-
-    &:focus-visible {
-      outline: 0;
-    }
-
-    /* `List` scrolls when there is one, which leaves `Arrow` free to stick out of the popup. */
-    &:not(:has(> .ds-select-list)) {
-      overflow-y: auto;
-    }
 
     /* Laid over the trigger (`alignItemWithTrigger`): it appears in place instead of growing out of it. */
     &[data-side="none"] {
       scale: 1;
       transition-duration: 0s;
     }
-  }
-
-  .ds-select-arrow {
-    --_size: var(--ds-space-2);
-    --_offset: calc(var(--_size) / -2);
-
-    box-sizing: border-box;
-    width: var(--_size);
-    height: var(--_size);
-    border: 1px solid var(--ds-color-border-default);
-    border-right-color: transparent;
-    border-bottom-color: transparent;
-    background-color: var(--ds-color-bg-surface);
-    background-clip: padding-box;
-    clip-path: polygon(0 0, 100% 0, 0 100%);
-
-    &[data-side="bottom"] {
-      top: var(--_offset);
-      rotate: 45deg;
-    }
-
-    &[data-side="top"] {
-      bottom: var(--_offset);
-      rotate: 225deg;
-    }
-
-    &[data-side="right"],
-    &[data-side="inline-end"] {
-      left: var(--_offset);
-      rotate: -45deg;
-    }
-
-    &[data-side="left"],
-    &[data-side="inline-start"] {
-      right: var(--_offset);
-      rotate: 135deg;
-    }
-  }
-
-  .ds-select-input {
-    box-sizing: border-box;
-    flex: none;
-    /* Fills the popup without widening it to the input's intrinsic width. */
-    width: 0;
-    min-width: 100%;
-    height: var(--ds-size-control-sm);
-    margin-bottom: var(--ds-select-popup-padding);
-    padding: 0 var(--ds-select-item-padding);
-    border: 1px solid var(--ds-color-border-strong);
-    border-radius: var(--ds-radius-md);
-    outline: 0;
-    background-color: var(--ds-color-bg-surface);
-    color: var(--ds-color-fg-default);
-    font: inherit;
-    /* Form controls reset it, and `font` does not carry it. */
-    letter-spacing: inherit;
-
-    &::placeholder {
-      color: var(--ds-color-fg-subtle);
-      opacity: 1;
-    }
-
-    /* Focus never leaves the input while the popup is open; Base UI says when the ring belongs to it. */
-    &[data-highlighted] {
-      outline: 2px solid var(--ds-color-border-focus);
-      outline-offset: -1px;
-    }
-  }
-
-  .ds-select-clear {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    align-self: end;
-    width: var(--ds-select-item-height);
-    height: var(--ds-select-item-height);
-    padding: 0;
-    border: 0;
-    border-radius: var(--ds-select-item-radius);
-    background-color: transparent;
-    color: var(--ds-color-fg-muted);
-    font: inherit;
-    letter-spacing: inherit;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition-property: background-color, color, scale;
-    transition-duration: var(--ds-duration-fast);
-    transition-timing-function: var(--ds-easing-out);
-
-    @media (hover: hover) {
-      &:hover {
-        background-color: var(--ds-color-bg-subtle);
-        color: var(--ds-color-fg-default);
-      }
-    }
-
-    &:active {
-      background-color: var(--ds-color-bg-muted);
-      color: var(--ds-color-fg-default);
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      &:active {
-        scale: 0.97;
-      }
-    }
-  }
-
-  .ds-select-empty {
-    padding: var(--ds-space-3) var(--ds-select-item-padding);
-    color: var(--ds-color-fg-muted);
-    font-size: var(--ds-font-size-sm);
-    text-align: center;
-  }
-
-  .ds-select-list {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    scroll-padding-block: var(--ds-space-6);
-    outline: 0;
-  }
-
-  .ds-select-item {
-    display: flex;
-    align-items: center;
-    gap: var(--ds-select-item-gap);
-    box-sizing: border-box;
-    min-height: var(--ds-select-item-height);
-    padding: var(--ds-space-1) var(--ds-select-item-padding);
-    border-radius: var(--ds-select-item-radius);
-    outline: 0;
-    cursor: default;
-    user-select: none;
-
-    &[data-highlighted] {
-      background-color: var(--ds-color-bg-subtle);
-    }
-
-    /* The row answers the press itself, one step darker than where the pointer merely rests. */
-    &:active:not([data-disabled]) {
-      background-color: var(--ds-color-bg-muted);
-    }
-
-    &[data-disabled] {
-      color: var(--ds-color-fg-disabled);
-    }
-  }
-
-  .ds-select-item-text {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .ds-select-item-indicator {
-    --ds-icon-stroke: var(--ds-stroke-mark);
-
-    display: flex;
-    flex: none;
-    color: var(--ds-color-accent-fg);
-
-    [data-disabled] > & {
-      color: inherit;
-    }
-  }
-
-  .ds-select-group-label {
-    padding: var(--ds-space-2) var(--ds-select-item-padding) var(--ds-space-1);
-    color: var(--ds-color-fg-muted);
-    font-size: var(--ds-font-size-2xs);
-    font-weight: var(--ds-font-weight-semibold);
-  }
-
-  /* A line between rows, so it is the faint one; the popup's own edge is the boundary. */
-  .ds-select-separator {
-    height: 1px;
-    margin: var(--ds-select-popup-padding) calc(var(--ds-select-popup-padding) * -1);
-    background-color: var(--ds-color-border-subtle);
   }
 
   .ds-select-scroll-arrow {
@@ -304,7 +84,7 @@
     justify-content: center;
     inset-inline: 0;
     height: var(--ds-space-6);
-    border-radius: var(--ds-select-popup-radius);
+    border-radius: var(--ds-list-radius);
     background-color: var(--ds-color-bg-surface);
     color: var(--ds-color-fg-muted);
     cursor: default;

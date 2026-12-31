@@ -1,0 +1,222 @@
+/*
+ * A list that opens from a trigger, and its rows: Select, Menu and Combobox are the same list.
+ * Each component adds only its width and its font size (`--ds-list-font-size`).
+ */
+@layer ds.components {
+  .ds-select-popup,
+  .ds-menu-popup,
+  .ds-combobox-popup {
+    --ds-list-padding: var(--ds-space-1);
+    --ds-list-radius: var(--ds-radius-lg);
+    --ds-list-font-size: var(--ds-font-size-lg);
+    /* The size of a finger. */
+    --ds-list-item-height: calc(var(--ds-size-control-sm) + var(--ds-space-2));
+    --ds-list-item-padding: var(--ds-space-3);
+    --ds-list-item-gap: var(--ds-space-3);
+    --ds-list-item-radius: var(--ds-radius-md);
+    /* Six rows and a half: the row cut in two says there is more below. */
+    --ds-list-max-height: calc(6.5 * var(--ds-list-item-height) + 2 * var(--ds-list-padding) + 2px);
+
+    display: flex;
+    flex-direction: column;
+    max-width: var(--available-width);
+    max-height: min(var(--ds-list-max-height), var(--available-height));
+    padding: var(--ds-list-padding);
+    border-radius: var(--ds-list-radius);
+    box-shadow: var(--ds-shadow-md);
+    font-size: var(--ds-list-font-size);
+    line-height: var(--ds-font-leading-normal);
+    word-break: keep-all;
+    transform-origin: var(--transform-origin);
+
+    &:focus-visible {
+      outline: 0;
+    }
+
+    /* `List` scrolls when there is one, which leaves `Arrow` free to stick out of the popup. */
+    &:not(:has(> :is(.ds-select-list, .ds-menu-list, .ds-combobox-list))) {
+      overflow-y: auto;
+    }
+  }
+
+  .ds-select-list,
+  .ds-menu-list,
+  .ds-combobox-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scroll-padding-block: var(--ds-space-6);
+    outline: 0;
+
+    /* Base UI keeps the element when nothing matches; `Empty` speaks in its place. */
+    &:empty {
+      display: none;
+    }
+  }
+
+  .ds-select-input,
+  .ds-menu-input {
+    box-sizing: border-box;
+    flex: none;
+    /* Fills the popup without widening it to the input's intrinsic width. */
+    width: 0;
+    min-width: 100%;
+    height: var(--ds-size-control-sm);
+    margin-bottom: var(--ds-list-padding);
+    padding: 0 var(--ds-list-item-padding);
+    border: 1px solid var(--ds-color-border-strong);
+    border-radius: var(--ds-radius-md);
+    outline: 0;
+    background-color: var(--ds-color-bg-surface);
+    color: var(--ds-color-fg-default);
+    font: inherit;
+    /* Form controls reset it, and `font` does not carry it. */
+    letter-spacing: inherit;
+
+    &::placeholder {
+      color: var(--ds-color-fg-subtle);
+      opacity: 1;
+    }
+
+    /* Focus never leaves the input while the popup is open; Base UI says when the ring belongs to it. */
+    &[data-highlighted] {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: -1px;
+    }
+  }
+
+  .ds-select-clear,
+  .ds-menu-clear {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    align-self: end;
+    width: var(--ds-size-control-sm);
+    height: var(--ds-size-control-sm);
+    padding: 0;
+    border: 0;
+    border-radius: var(--ds-list-item-radius);
+    background-color: transparent;
+    color: var(--ds-color-fg-muted);
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: background-color, color, scale;
+    transition-duration: var(--ds-duration-fast);
+    transition-timing-function: var(--ds-easing-out);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--ds-color-bg-subtle);
+        color: var(--ds-color-fg-default);
+      }
+    }
+
+    &:active {
+      background-color: var(--ds-color-bg-muted);
+      color: var(--ds-color-fg-default);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:active {
+        scale: 0.97;
+      }
+    }
+  }
+
+  /* Nothing matched: said in words, in the place of the rows. */
+  .ds-select-empty,
+  .ds-menu-empty,
+  .ds-combobox-empty,
+  .ds-combobox-status {
+    padding: var(--ds-space-3);
+    color: var(--ds-color-fg-muted);
+    font-size: var(--ds-font-size-sm);
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .ds-select-item,
+  .ds-menu-item,
+  .ds-combobox-item {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-list-item-gap);
+    box-sizing: border-box;
+    min-height: var(--ds-list-item-height);
+    padding: var(--ds-space-2) var(--ds-list-item-padding);
+    border-radius: var(--ds-list-item-radius);
+    outline: 0;
+    color: inherit;
+    text-decoration: none;
+    cursor: default;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    /* The grey face belongs to the row being pointed at, and to nothing else. */
+    &[data-highlighted] {
+      background-color: var(--ds-color-bg-subtle);
+    }
+
+    /* The row answers the press itself, one step darker than where the pointer merely rests. */
+    &:active:not([data-disabled]) {
+      background-color: var(--ds-color-bg-muted);
+    }
+
+    &[data-disabled] {
+      color: var(--ds-color-fg-disabled);
+    }
+  }
+
+  /* The chosen row is told by its weight and the check at its end, never by a face. */
+  .ds-select-item[data-selected],
+  .ds-combobox-item[data-selected],
+  .ds-menu-radio-item[data-checked] {
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .ds-select-item-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ds-select-item-indicator,
+  .ds-menu-item-indicator,
+  .ds-combobox-item-indicator {
+    --ds-icon-stroke: var(--ds-stroke-mark);
+
+    display: flex;
+    flex: none;
+    /* The end of the row, whatever comes before it. */
+    margin-inline-start: auto;
+    color: var(--ds-color-accent-fg);
+    font-size: var(--ds-size-icon-md);
+
+    [data-disabled] > & {
+      color: inherit;
+    }
+  }
+
+  .ds-select-group-label,
+  .ds-menu-group-label,
+  .ds-combobox-group-label {
+    padding: var(--ds-space-2) var(--ds-list-item-padding) var(--ds-space-1);
+    color: var(--ds-color-fg-subtle);
+    font-size: var(--ds-font-size-2xs);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  /* A line between rows, so it is the faint one; the popup's own edge is the boundary. */
+  .ds-select-separator,
+  .ds-menu-separator,
+  .ds-combobox-separator {
+    flex: none;
+    height: 1px;
+    margin: var(--ds-list-padding) calc(var(--ds-list-padding) * -1);
+    background-color: var(--ds-color-border-subtle);
+  }
+}

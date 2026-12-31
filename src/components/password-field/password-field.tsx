@@ -2,6 +2,7 @@ import { PasswordFieldPreview as BasePasswordField } from '@base-ui/react/passwo
 import { EyeIcon, EyeOffIcon } from '../../icons';
 import { cx } from '../../utils/class-name';
 import { styled } from '../../utils/styled';
+import '../../styles/inset-button.css';
 import '../../styles/text-control.css';
 import './password-field.css';
 
