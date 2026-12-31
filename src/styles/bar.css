@@ -1,0 +1,53 @@
+/*
+ * A bar that fills: Progress (work under way) and Meter (how much there is). Label on the left,
+ * value on the right, the bar on a line of its own below them. Each component gives the box its
+ * numbers (`--_height`, `--_gap`, `--_radius`, `--_font-size`) and, for a tone, `--_fill`.
+ */
+@layer ds.components {
+  .ds-progress,
+  .ds-meter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--_gap);
+    color: var(--ds-color-fg-default);
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--_font-size);
+    line-height: var(--ds-font-leading-tight);
+    word-break: keep-all;
+  }
+
+  .ds-progress-label,
+  .ds-meter-label {
+    grid-column: 1;
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .ds-progress-value,
+  .ds-meter-value {
+    grid-column: 2;
+    color: var(--ds-color-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ds-progress-track,
+  .ds-meter-track {
+    grid-column: 1 / -1;
+    height: var(--_height);
+    overflow: hidden;
+    border-radius: var(--_radius);
+    background-color: var(--ds-color-bg-muted);
+  }
+
+  /* The bar moves to its new length instead of jumping: it stays one thing that grew. */
+  .ds-progress-indicator,
+  .ds-meter-indicator {
+    border-radius: var(--_radius);
+    background-color: var(--_fill, var(--ds-color-accent-solid));
+    transition: width var(--ds-duration-slow) var(--ds-easing-in-out);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-duration: 0s;
+    }
+  }
+}
