@@ -241,3 +241,18 @@ export function matched(text: string, query: string) {
     </span>
   );
 }
+
+/**
+ * Takes a chip away without losing the keyboard's place: focus moves to the X of the next chip,
+ * or of the one before when this was the last, and only then is the chip removed.
+ */
+export function removeChip(event: React.MouseEvent<HTMLElement>, remove: () => void) {
+  const button = event.currentTarget;
+  const all = [
+    ...(button.parentElement?.parentElement?.querySelectorAll<HTMLElement>('.ds-chip-remove') ??
+      []),
+  ];
+  const at = all.indexOf(button);
+  (all[at + 1] ?? all[at - 1])?.focus();
+  remove();
+}
