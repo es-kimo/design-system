@@ -32,8 +32,13 @@ for (const module of Object.values(modules)) {
           // Base UI's focus guards are focusable and `aria-hidden` on purpose: they hand focus on
           // the moment they receive it, which axe cannot know (`aria-hidden-focus`).
           const context = { include: document.body, exclude: '[data-base-ui-focus-guard]' };
+          // While the list of an input that is typed in (Combobox, Autocomplete) is open, Base UI
+          // hides the rest of the page from assistive technology without trapping focus: Tab
+          // leaves the input and closes the list. axe sees only focusable things that are hidden.
+          const typing = document.querySelector('input[role="combobox"][aria-expanded="true"]');
           const { violations } = await axe.run(context, {
             runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'],
+            rules: { 'aria-hidden-focus': { enabled: !typing } },
           });
           expect(
             violations.map(({ id, nodes }) => ({ id, nodes: nodes.map((n) => n.html) })),

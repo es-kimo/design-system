@@ -1,0 +1,43 @@
+/* The box is in `combobox.css`, the popup and its rows in `styles/list.css`. */
+@layer ds.components {
+  .ds-autocomplete-input-group {
+    /* What waits at the end of the box while suggestions are being fetched. */
+    & > .ds-spinner {
+      flex: none;
+      margin-inline: var(--ds-space-2);
+      color: var(--ds-color-fg-subtle);
+    }
+  }
+
+  /* Nothing matches: the list goes away without a word, and typing goes on. */
+  .ds-autocomplete-positioner[data-empty]:not(:has(.ds-combobox-empty:not(:empty))) {
+    display: none;
+  }
+
+  .ds-autocomplete-popup {
+    /* Six rows on a wide screen; a narrow one, where the keyboard covers half, sets four. */
+    --ds-autocomplete-list-max-height: calc(
+      6 * var(--ds-list-item-height) +
+      2 * var(--ds-list-padding) +
+      2px
+    );
+    --ds-list-max-height: var(--ds-autocomplete-list-max-height);
+
+    /* As wide as the box it hangs from, no wider. */
+    width: var(--anchor-width);
+  }
+
+  .ds-autocomplete-item {
+    /* An icon says where the row comes from (a clock: written before). */
+    & > .ds-icon {
+      flex: none;
+      color: var(--ds-color-fg-subtle);
+      font-size: var(--ds-size-icon-md);
+    }
+
+    /* The letters that matched what was typed. */
+    & strong {
+      font-weight: var(--ds-font-weight-semibold);
+    }
+  }
+}
