@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useId, useState } from 'react';
 import { Field } from '../field';
 import { Checkbox, CheckboxGroup } from '.';
 
@@ -84,6 +85,127 @@ export const StatesAndGroup: Story = {
           </label>
         ))}
       </CheckboxGroup.Root>
+    </div>
+  ),
+};
+
+const terms = [
+  { value: 'service', label: '서비스 이용약관', kind: '필수' },
+  { value: 'privacy', label: '개인정보 수집·이용', kind: '필수' },
+  { value: 'marketing', label: '마케팅 정보 받기', kind: '선택' },
+];
+const alerts = [
+  { value: 'request', label: '정산 요청', note: '누가 정산을 요청하면 알려요.' },
+  { value: 'deadline', label: '마감 하루 전', note: '아직 보내지 않은 정산이 있을 때만.' },
+  { value: 'member', label: '새 멤버', note: '모임에 누가 들어오면 알려요.' },
+];
+const line = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 12,
+  fontSize: 15,
+  fontWeight: 400,
+  lineHeight: 1.5,
+};
+const note = { color: 'var(--ds-color-fg-subtle)', fontSize: 13 };
+const name = { color: 'var(--ds-color-fg-muted)', fontSize: 12, fontWeight: 600 };
+const block = { display: 'grid', alignContent: 'start', gap: 10 };
+
+interface TermsProps {
+  label: string;
+  defaultValue?: string[];
+  disabled?: boolean;
+  /** Says which required terms are missing, once someone tried to go on without them. */
+  checking?: boolean;
+}
+
+function Terms({ label, defaultValue = [], disabled, checking }: TermsProps) {
+  const [value, setValue] = useState(defaultValue);
+  const error = useId();
+  const missing = (term: (typeof terms)[number]) =>
+    checking && term.kind === '필수' && !value.includes(term.value);
+  return (
+    <div style={block}>
+      <div style={name}>{label}</div>
+      <CheckboxGroup.Root
+        aria-label="약관 동의"
+        aria-describedby={terms.some(missing) ? error : undefined}
+        value={value}
+        onValueChange={setValue}
+        allValues={terms.map((term) => term.value)}
+        disabled={disabled}
+      >
+        <Field.Root>
+          <Field.Label style={{ ...line, fontWeight: 600 }}>
+            <Checkbox.Root parent>
+              <Checkbox.Indicator />
+            </Checkbox.Root>
+            전체 동의
+          </Field.Label>
+        </Field.Root>
+        {terms.map((term) => (
+          <Field.Root key={term.value} invalid={missing(term)}>
+            <Field.Label style={line}>
+              <Checkbox.Root value={term.value}>
+                <Checkbox.Indicator />
+              </Checkbox.Root>
+              <span>
+                {term.label} <span style={note}>{term.kind}</span>
+              </span>
+            </Field.Label>
+          </Field.Root>
+        ))}
+      </CheckboxGroup.Root>
+      {terms.some(missing) && (
+        <Field.Root invalid style={{ marginTop: -4 }}>
+          <Field.Error match id={error}>
+            필수 항목에 동의해 주세요.
+          </Field.Error>
+        </Field.Root>
+      )}
+    </div>
+  );
+}
+
+export const Group: Story = {
+  render: () => (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+        gap: '28px 32px',
+        padding: 16,
+      }}
+    >
+      <Terms label="None" />
+      <Terms label="Some" defaultValue={['service', 'marketing']} />
+      <Terms label="All" defaultValue={['service', 'privacy', 'marketing']} />
+      <Terms label="Invalid" defaultValue={['marketing']} checking />
+      <div style={block}>
+        <div id="alerts" style={{ fontSize: 14, fontWeight: 600 }}>
+          알림 받을 일
+        </div>
+        <CheckboxGroup.Root aria-labelledby="alerts" defaultValue={['request', 'deadline']}>
+          {alerts.map((alert) => (
+            <div key={alert.value} style={{ ...line, alignItems: 'start' }}>
+              <Checkbox.Root
+                id={`alert-${alert.value}`}
+                value={alert.value}
+                aria-describedby={`alert-${alert.value}-note`}
+              >
+                <Checkbox.Indicator />
+              </Checkbox.Root>
+              <div>
+                <label htmlFor={`alert-${alert.value}`}>{alert.label}</label>
+                <div id={`alert-${alert.value}-note`} style={note}>
+                  {alert.note}
+                </div>
+              </div>
+            </div>
+          ))}
+        </CheckboxGroup.Root>
+      </div>
+      <Terms label="Disabled" defaultValue={['service', 'privacy']} disabled />
     </div>
   ),
 };

@@ -1,5 +1,6 @@
 import './generated/tokens.css';
 
+export * from './components/accordion';
 export * from './components/alert';
 export * from './components/alert-dialog';
 export * from './components/badge';
@@ -10,9 +11,11 @@ export * from './components/dialog';
 export * from './components/drawer';
 export * from './components/empty-state';
 export * from './components/field';
+export * from './components/fieldset';
 export * from './components/input';
 export * from './components/menu';
 export * from './components/number-field';
+export * from './components/pagination';
 export * from './components/password-field';
 export * from './components/popover';
 export * from './components/progress';
@@ -25,4 +28,5 @@ export * from './components/switch';
 export * from './components/tabs';
 export * from './components/textarea';
 export * from './components/toast';
+export * from './components/toggle';
 export * from './components/tooltip';

@@ -1,0 +1,121 @@
+@layer ds.components {
+  .ds-accordion {
+    --ds-accordion-trigger-min-height: var(--ds-size-control-lg);
+    --ds-accordion-trigger-padding-block: calc(var(--ds-space-3) + var(--ds-space-0-5));
+    /*
+     * How far the pressed face reaches past the text on each side. The list keeps at least this
+     * much room around itself, the same way a row that leads somewhere does.
+     */
+    --ds-accordion-trigger-inset: var(--ds-space-2);
+    --ds-accordion-trigger-radius: var(--ds-radius-md);
+    --ds-accordion-gap: var(--ds-space-3);
+    --ds-accordion-icon-size: var(--ds-size-icon-md);
+    --ds-accordion-font-size: var(--ds-font-size-md);
+    --ds-accordion-panel-padding-bottom: var(--ds-space-4);
+
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--ds-accordion-font-size);
+    line-height: var(--ds-font-leading-normal);
+    word-break: keep-all;
+  }
+
+  /* A line between rows only: nothing above the first, nothing under the last, no box around. */
+  .ds-accordion-item + .ds-accordion-item {
+    border-top: 1px solid var(--ds-color-border-subtle);
+  }
+
+  .ds-accordion-header {
+    margin: 0;
+    font: inherit;
+  }
+
+  .ds-accordion-trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-accordion-gap);
+    box-sizing: border-box;
+    width: calc(100% + 2 * var(--ds-accordion-trigger-inset));
+    min-height: var(--ds-accordion-trigger-min-height);
+    margin: 0 calc(-1 * var(--ds-accordion-trigger-inset));
+    padding: var(--ds-accordion-trigger-padding-block) var(--ds-accordion-trigger-inset);
+    border: 0;
+    border-radius: var(--ds-accordion-trigger-radius);
+    background-color: transparent;
+    color: var(--ds-color-fg-default);
+    font: inherit;
+    /* Buttons reset it, and `font` does not carry it. */
+    letter-spacing: inherit;
+    font-weight: var(--ds-font-weight-semibold);
+    text-align: start;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    /* A row, not a button: it answers with its face and does not shrink. */
+    transition: background-color var(--ds-duration-fast) var(--ds-easing-out);
+
+    /* Drawn inside the row, so a neighbor or a clipping parent does not cut it. */
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: -2px;
+    }
+
+    & > .ds-icon {
+      /* The end of the row, whatever the length of the title. */
+      margin-inline-start: auto;
+      color: var(--ds-color-fg-muted);
+      font-size: var(--ds-accordion-icon-size);
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: rotate var(--ds-duration-normal) var(--ds-easing-in-out);
+      }
+    }
+
+    &[data-panel-open] > .ds-icon {
+      rotate: 180deg;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--ds-color-bg-subtle);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--ds-color-bg-muted);
+    }
+
+    &[data-disabled] {
+      color: var(--ds-color-fg-disabled);
+      cursor: not-allowed;
+
+      & > .ds-icon {
+        color: inherit;
+      }
+    }
+  }
+
+  .ds-accordion-panel {
+    box-sizing: border-box;
+    height: var(--accordion-panel-height);
+    /* The answer stops short of the chevron's column. */
+    padding-inline-end: calc(var(--ds-accordion-icon-size) + var(--ds-accordion-gap));
+    overflow: hidden;
+    color: var(--ds-color-fg-muted);
+
+    /* The room under the answer is content, so it folds away with the rest of the height. */
+    &::after {
+      content: "";
+      display: block;
+      height: var(--ds-accordion-panel-padding-bottom);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: height var(--ds-duration-normal) var(--ds-easing-in-out);
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      height: 0;
+    }
+  }
+}

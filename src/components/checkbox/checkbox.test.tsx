@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import { Field } from '../field';
-import { Checkbox } from '.';
+import { Checkbox, CheckboxGroup } from '.';
 
 test('toggles from its field label and receives the invalid state', async () => {
   await render(
@@ -39,4 +39,30 @@ test('shows the dash instead of the check while indeterminate', async () => {
     checkbox.element().querySelector<SVGElement>(`.ds-checkbox-${name}`);
   await expect.element(icon('minus')).toBeVisible();
   await expect.element(icon('check')).not.toBeVisible();
+});
+
+test('the parent checks every child, and is mixed while only some are checked', async () => {
+  await render(
+    <CheckboxGroup.Root aria-label="Terms" allValues={['service', 'privacy']}>
+      <Checkbox.Root parent aria-label="All">
+        <Checkbox.Indicator />
+      </Checkbox.Root>
+      <Checkbox.Root value="service" aria-label="Service">
+        <Checkbox.Indicator />
+      </Checkbox.Root>
+      <Checkbox.Root value="privacy" aria-label="Privacy">
+        <Checkbox.Indicator />
+      </Checkbox.Root>
+    </CheckboxGroup.Root>,
+  );
+  const all = page.getByRole('checkbox', { name: 'All' });
+  const service = page.getByRole('checkbox', { name: 'Service' });
+
+  await all.click();
+  await expect.element(service).toBeChecked();
+  await expect.element(page.getByRole('checkbox', { name: 'Privacy' })).toBeChecked();
+
+  await service.click();
+  await expect.element(all).toHaveAttribute('aria-checked', 'mixed');
+  await expect.element(page.getByRole('group')).toHaveClass('ds-checkbox-group');
 });

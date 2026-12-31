@@ -1,0 +1,49 @@
+@layer ds.components {
+  /* Fields that travel together under one name. Held together by spacing alone: no box, no line. */
+  .ds-fieldset {
+    /* Between one field and the next. */
+    --ds-fieldset-gap: var(--ds-space-2);
+    /* Between the legend and the first field: what a field keeps under its own label. */
+    --ds-fieldset-legend-gap: var(--ds-space-1-5);
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--ds-fieldset-gap);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    word-break: keep-all;
+
+    /* Rows to pick from keep the gap of their own group, and the legend stands as far from them. */
+    &:is(.ds-radio-group, .ds-checkbox-group),
+    &:has(> .ds-radio-group, > .ds-checkbox-group) {
+      --ds-fieldset-gap: var(--ds-space-3);
+      --ds-fieldset-legend-gap: var(--ds-space-3);
+    }
+
+    /* When the group is the fieldset itself, the two classes meet: the group's layout stays. */
+    &:is(.ds-radio-group, .ds-checkbox-group) {
+      align-items: flex-start;
+      gap: var(--ds-fieldset-gap);
+    }
+  }
+
+  /* Set like a field's label: it is the one label the fields inside share. */
+  .ds-fieldset-legend {
+    /* The legend is one of the stacked children, so the gap is already under it. */
+    margin-bottom: calc(var(--ds-fieldset-legend-gap) - var(--ds-fieldset-gap));
+    padding: 0;
+    color: var(--ds-color-fg-default);
+    font-size: var(--ds-font-size-sm);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: var(--ds-font-leading-tight);
+
+    &[data-disabled] {
+      color: var(--ds-color-fg-disabled);
+    }
+  }
+}
