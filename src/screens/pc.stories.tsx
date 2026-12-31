@@ -2,20 +2,26 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { type ReactNode, useId, useState } from 'react';
 import { Avatar } from '../components/avatar';
 import { Badge } from '../components/badge';
+import { Breadcrumb } from '../components/breadcrumb';
 import { Button } from '../components/button';
 import { Field } from '../components/field';
 import { Input } from '../components/input';
+import { Menu } from '../components/menu';
 import { Select } from '../components/select';
 import { Separator } from '../components/separator';
 import { Sheet } from '../components/sheet';
 import { Switch } from '../components/switch';
 import { Table } from '../components/table';
+import { Textarea } from '../components/textarea';
 import { Toast } from '../components/toast';
+import { Tooltip } from '../components/tooltip';
 import {
   CheckIcon,
   ChevronDownIcon,
   ChevronRightIcon,
   ChevronsUpDownIcon,
+  EllipsisIcon,
+  LinkIcon,
   PlusIcon,
   XIcon,
 } from '../icons';
@@ -280,7 +286,7 @@ function HomeScreen({ detail = false }: { detail?: boolean }) {
 
 export const PcHome: Story = {
   render: () => (
-    <Toasts className="">
+    <Toasts className="pc-toasts">
       <HomeScreen />
     </Toasts>
   ),
@@ -289,7 +295,7 @@ export const PcHome: Story = {
 /** Pressing a row: the list stays where it was and its detail comes in from the right. */
 export const PcDetail: Story = {
   render: () => (
-    <Toasts className="">
+    <Toasts className="pc-toasts">
       <HomeScreen detail />
     </Toasts>
   ),
@@ -503,8 +509,159 @@ function SettingsScreen() {
 /** A form on a wide screen opens in a sheet too: the screen it changes stays in view behind it. */
 export const PcSettings: Story = {
   render: () => (
-    <Toasts className="">
+    <Toasts className="pc-toasts">
       <SettingsScreen />
+    </Toasts>
+  ),
+};
+
+const reminders = ['알리지 않기', '하루 전에 알려 주기', '사흘 전에 알려 주기'];
+
+/**
+ * A button that is only an icon says its name when pointed at or focused, in the words of its
+ * `aria-label`. In the head the name hangs below the button.
+ */
+function HeadTip({
+  label,
+  open,
+  children,
+}: {
+  label: string;
+  open?: boolean;
+  children: React.ReactElement;
+}) {
+  return (
+    <Tooltip.Root defaultOpen={open}>
+      <Tooltip.Trigger render={children} aria-label={label} />
+      <Tooltip.Portal>
+        <Tooltip.Positioner side="bottom" sideOffset={8}>
+          <Tooltip.Popup>
+            <Tooltip.Arrow />
+            {label}
+          </Tooltip.Popup>
+        </Tooltip.Positioner>
+      </Tooltip.Portal>
+    </Tooltip.Root>
+  );
+}
+
+function GroupEditScreen() {
+  const { add } = Toast.useToastManager();
+  const [saving, setSaving] = useState(false);
+  const save = () => {
+    setSaving(true);
+    setTimeout(() => {
+      setSaving(false);
+      add({ title: '바꾼 내용을 저장했어요.' });
+    }, 900);
+  };
+  return (
+    <div className="screen pc">
+      <SideNav current="모임" />
+      <main className="pc-main">
+        <div className="pc-content">
+          <Breadcrumb.Root aria-label="현재 위치">
+            <Breadcrumb.List>
+              <Breadcrumb.Item>
+                <Breadcrumb.Link href="#groups">모임</Breadcrumb.Link>
+              </Breadcrumb.Item>
+              <Breadcrumb.Item>
+                <Breadcrumb.Link href="#group">주말 등산 모임</Breadcrumb.Link>
+              </Breadcrumb.Item>
+              <Breadcrumb.Item>
+                <Breadcrumb.Page>정보 고치기</Breadcrumb.Page>
+              </Breadcrumb.Item>
+            </Breadcrumb.List>
+          </Breadcrumb.Root>
+          <header className="pc-head">
+            <h1>정보 고치기</h1>
+            <div className="pc-head-actions">
+              <HeadTip label="링크 복사" open>
+                <Button.Root
+                  variant="ghost"
+                  tone="neutral"
+                  size="sm"
+                  onClick={() => add({ title: '링크를 복사했어요.' })}
+                >
+                  <LinkIcon />
+                </Button.Root>
+              </HeadTip>
+              <Menu.Root>
+                <HeadTip label="더 보기">
+                  <Menu.Trigger render={<Button.Root variant="ghost" tone="neutral" size="sm" />}>
+                    <EllipsisIcon />
+                  </Menu.Trigger>
+                </HeadTip>
+                <Menu.Portal>
+                  <Menu.Positioner align="end" sideOffset={4}>
+                    <Menu.Popup>
+                      <Menu.Item>멤버 초대</Menu.Item>
+                      <Menu.Item>정산 내역 보기</Menu.Item>
+                    </Menu.Popup>
+                  </Menu.Positioner>
+                </Menu.Portal>
+              </Menu.Root>
+            </div>
+          </header>
+          <form
+            className="pc-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              save();
+            }}
+          >
+            <Field.Root orientation="horizontal">
+              <Field.Label>모임 이름*</Field.Label>
+              <Input.Root required defaultValue="주말 등산 모임" />
+              <Field.Description>정산을 받는 사람에게 보여요.</Field.Description>
+            </Field.Root>
+            <Field.Root orientation="horizontal">
+              <Field.Label>기본 금액</Field.Label>
+              <Input.Group>
+                <Input.Root inputMode="numeric" defaultValue="24,000" />
+                <Input.Suffix>원</Input.Suffix>
+              </Input.Group>
+              <Field.Description>새 정산을 만들 때 미리 채워져요.</Field.Description>
+            </Field.Root>
+            <Field.Root orientation="horizontal">
+              <Field.Label>마감 알림</Field.Label>
+              <Select.Root defaultValue={reminders[1]}>
+                <Select.Trigger>
+                  <Select.Value />
+                  <Select.Icon>
+                    <ChevronDownIcon />
+                  </Select.Icon>
+                </Select.Trigger>
+                <Options items={reminders} />
+              </Select.Root>
+            </Field.Root>
+            <Field.Root orientation="horizontal">
+              <Field.Label>소개(선택)</Field.Label>
+              <Textarea.Root defaultValue="토요일 아침마다 산에 가요." />
+            </Field.Root>
+            <div className="screen-actions pc-form-actions">
+              <Button.Root variant="soft" tone="neutral" render={<a href="#group" />}>
+                취소
+              </Button.Root>
+              <Button.Root type="submit" loading={saving}>
+                저장하기
+              </Button.Root>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+/**
+ * A screen two steps down says where it is, right above its name. The form to edit it stands
+ * open on the screen, labels in a column of their own, and the toast centers on the content.
+ */
+export const PcGroupEdit: Story = {
+  render: () => (
+    <Toasts className="pc-toasts">
+      <GroupEditScreen />
     </Toasts>
   ),
 };

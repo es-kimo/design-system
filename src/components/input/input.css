@@ -1,5 +1,6 @@
 @layer ds.components {
-  .ds-input {
+  .ds-input,
+  .ds-input-group {
     --ds-input-height: var(--ds-size-control-md);
     --ds-input-padding: calc(var(--ds-space-3) + var(--ds-space-0-5));
     --ds-input-radius: var(--ds-radius-md);
@@ -20,5 +21,85 @@
       --ds-input-height: var(--ds-size-control-lg);
       --ds-input-padding: var(--ds-space-4);
     }
+  }
+
+  /* The box when something sits beside the text: an icon or a unit, and one small button. */
+  .ds-input-group {
+    --ds-input-gap: var(--ds-space-2);
+    --ds-input-icon-size: var(--ds-size-icon-md);
+    /* Space left around the action, measured from the outer edge of the box. */
+    --ds-input-inset: var(--ds-space-1-5);
+
+    display: flex;
+    align-items: center;
+    gap: var(--ds-input-gap);
+    cursor: text;
+
+    &[data-size="sm"] {
+      --ds-input-gap: var(--ds-space-1-5);
+      --ds-input-icon-size: var(--ds-size-icon-sm);
+    }
+
+    &:has(> .ds-input-action:last-child) {
+      padding-inline-end: calc(var(--ds-input-inset) - 1px);
+    }
+
+    &:has(> .ds-input[data-disabled]) {
+      cursor: not-allowed;
+    }
+  }
+
+  /* The group is the box; the input is only the text in it, whatever state it is in. */
+  .ds-input-group > .ds-input {
+    &,
+    &:focus-visible,
+    &[data-invalid],
+    &[data-disabled] {
+      flex: 1;
+      /* A percentage keeps the input's own default width from holding the group open. */
+      width: 100%;
+      min-width: 0;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      outline: 0;
+      background: transparent;
+      box-shadow: none;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+    }
+  }
+
+  /* Text beside the value is its unit: the size of the value, a step quieter. Icons are quieter still. */
+  .ds-input-prefix,
+  .ds-input-suffix {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    color: var(--ds-color-fg-muted);
+    white-space: nowrap;
+    user-select: none;
+
+    & > .ds-icon {
+      color: var(--ds-color-fg-subtle);
+      font-size: var(--ds-input-icon-size);
+    }
+
+    .ds-input-group:has(> .ds-input[data-disabled]) > & {
+      &,
+      & > .ds-icon {
+        color: var(--ds-color-fg-disabled);
+      }
+    }
+  }
+
+  /* The button itself is in `styles/inset-button.css`. */
+  .ds-input-action {
+    --_size: calc(var(--ds-input-height) - 2 * var(--ds-input-inset));
+
+    color: var(--ds-color-fg-subtle);
+    font-size: var(--ds-input-icon-size);
   }
 }

@@ -1,6 +1,7 @@
 /*
  * Says once more what just happened, then leaves. It sits above the foot of the screen:
- * raise `--ds-toast-offset` by the height of whatever is fixed to the bottom edge.
+ * raise `--ds-toast-offset` by the height of whatever is fixed to the bottom edge, and give
+ * `--ds-toast-inset-start` the width of a side nav so it centers on the content, not the window.
  */
 @layer ds.components {
   .ds-toast-viewport {
@@ -8,12 +9,19 @@
     --ds-toast-margin: var(--ds-space-4);
     --ds-toast-width: 24rem;
     --ds-toast-gap: var(--ds-space-2);
+    /* Width of whatever is fixed to the start edge (a side nav): the toast centers on what is left. */
+    --ds-toast-inset-start: 0px;
 
     position: fixed;
-    right: var(--ds-toast-margin);
+    inset-inline: calc(var(--ds-toast-inset-start) + var(--ds-toast-margin)) var(--ds-toast-margin);
     bottom: calc(var(--ds-toast-offset) + env(safe-area-inset-bottom, 0px));
-    left: var(--ds-toast-margin);
-    width: min(var(--ds-toast-width), 100% - 2 * var(--ds-toast-margin));
+    width: min(
+      var(--ds-toast-width),
+      100% -
+      var(--ds-toast-inset-start) -
+      2 *
+      var(--ds-toast-margin)
+    );
     margin-inline: auto;
   }
 
@@ -128,7 +136,16 @@
     font-weight: var(--ds-font-weight-bold);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: scale var(--ds-duration-fast) var(--ds-easing-out);
+    transition-property: background-color, scale;
+    transition-duration: var(--ds-duration-fast);
+    transition-timing-function: var(--ds-easing-out);
+
+    /* The toast is a dark face, so the hover is a wash of its own text color. */
+    @media (hover: hover) {
+      &:hover {
+        background-color: color-mix(in oklab, var(--ds-color-neutral-on-solid) 16%, transparent);
+      }
+    }
 
     &:focus-visible {
       outline: 2px solid var(--ds-color-neutral-on-solid);

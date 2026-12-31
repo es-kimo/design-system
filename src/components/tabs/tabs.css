@@ -1,8 +1,16 @@
 @layer ds.components {
   .ds-tabs {
+    /* Between a vertical list and the panel beside it. */
+    --ds-tabs-panel-gap: var(--ds-space-8);
+
     font-family: var(--ds-font-family-sans);
     letter-spacing: var(--ds-font-tracking-snug);
     word-break: keep-all;
+
+    &[data-orientation="vertical"] {
+      display: flex;
+      gap: var(--ds-tabs-panel-gap);
+    }
   }
 
   /* The baseline under the tabs is structure, so it is a line; the selection rides on top of it. */
@@ -15,7 +23,14 @@
     position: relative;
     display: flex;
     gap: var(--ds-tabs-gap);
+    /* More tabs than fit slide sideways: no second row, no scrollbar, no arrows. */
+    overflow: auto;
+    scrollbar-width: none;
     box-shadow: inset 0 -1px 0 var(--ds-color-border-default);
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
 
     &[data-size="sm"] {
       --ds-tabs-height: var(--ds-size-control-sm);
@@ -26,6 +41,17 @@
     &[data-size="lg"] {
       --ds-tabs-height: var(--ds-size-control-lg);
       --ds-tabs-gap: var(--ds-space-6);
+    }
+
+    /* A column of rows: the line runs down its end edge. How wide it is, the place that uses it says. */
+    &[data-orientation="vertical"] {
+      --ds-tabs-height: calc(var(--ds-space-10) + var(--ds-space-1));
+      --ds-tabs-gap: var(--ds-space-0);
+      --ds-tabs-padding: var(--ds-space-3);
+
+      flex: none;
+      flex-direction: column;
+      box-shadow: inset -1px 0 0 var(--ds-color-border-default);
     }
   }
 
@@ -64,6 +90,11 @@
       }
     }
 
+    &[data-orientation="vertical"] {
+      justify-content: flex-start;
+      padding-inline: var(--ds-tabs-padding);
+    }
+
     &[data-active] {
       color: var(--ds-color-accent-fg);
       font-weight: var(--ds-font-weight-bold);
@@ -88,12 +119,28 @@
     transition-duration: var(--ds-duration-normal);
     transition-timing-function: var(--ds-easing-in-out);
 
+    &[data-orientation="vertical"] {
+      top: 0;
+      right: 0;
+      bottom: auto;
+      left: auto;
+      width: var(--ds-tabs-indicator-size);
+      height: var(--active-tab-height);
+      translate: 0 var(--active-tab-top);
+      transition-property: translate, height;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
   }
 
   .ds-tabs-panel {
+    &[data-orientation="vertical"] {
+      flex: 1;
+      min-width: 0;
+    }
+
     &:focus-visible {
       outline: 2px solid var(--ds-color-border-focus);
       outline-offset: 2px;

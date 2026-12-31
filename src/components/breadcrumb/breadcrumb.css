@@ -1,0 +1,133 @@
+/* Where this screen belongs, and the way back up. It sits right above the name of the screen. */
+@layer ds.components {
+  .ds-breadcrumb {
+    --ds-breadcrumb-font-size: var(--ds-font-size-sm);
+    --ds-breadcrumb-line-height: var(--ds-space-5);
+    /* A long name is cut short here; the screen itself is given a little more room. */
+    --ds-breadcrumb-max-width: 12.5rem;
+    --ds-breadcrumb-page-max-width: 15rem;
+    --ds-breadcrumb-arrow-size: var(--ds-size-icon-sm);
+    --ds-breadcrumb-arrow-gap: var(--ds-space-1);
+    /* The "⋯" button of the steps folded away. */
+    --ds-breadcrumb-button-size: var(--ds-space-6);
+
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--ds-breadcrumb-font-size);
+    line-height: var(--ds-breadcrumb-line-height);
+  }
+
+  .ds-breadcrumb-list {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-breadcrumb-item {
+    /* The chevron is the corner of a square a quarter-turn round: its side for a given height. */
+    --_side: calc(var(--ds-breadcrumb-arrow-size) * 0.3536);
+
+    display: flex;
+    align-items: center;
+    min-width: 0;
+
+    /* The arrow between two steps is decoration: no element, nothing for a screen reader. */
+    & + &::before {
+      content: "";
+      flex: none;
+      box-sizing: border-box;
+      width: var(--_side);
+      height: var(--_side);
+      /* The corner points right of the square's middle, so the square is set back to center it. */
+      margin-inline: calc(
+          var(--ds-breadcrumb-arrow-gap) +
+          (var(--ds-breadcrumb-arrow-size) - var(--_side)) /
+          2 -
+          var(--_side) *
+          0.3536
+        )
+        calc(
+          var(--ds-breadcrumb-arrow-gap) +
+          (var(--ds-breadcrumb-arrow-size) - var(--_side)) /
+          2 +
+          var(--_side) *
+          0.3536
+        );
+      border-block-start: calc(var(--ds-stroke-icon) * 1px) solid var(--ds-color-fg-subtle);
+      border-inline-end: calc(var(--ds-stroke-icon) * 1px) solid var(--ds-color-fg-subtle);
+      rotate: 45deg;
+    }
+
+    /* Size only: what the button opens (a `Menu`) is up to the place that uses it. */
+    & > button:not(.ds-button) {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      width: var(--ds-breadcrumb-button-size);
+      height: var(--ds-breadcrumb-button-size);
+      padding: 0;
+      border: 0;
+      border-radius: var(--ds-radius-sm);
+      background-color: transparent;
+      color: var(--ds-color-fg-muted);
+      font-size: var(--ds-size-icon-sm);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color var(--ds-duration-fast) var(--ds-easing-out);
+
+      &:focus-visible {
+        outline: 2px solid var(--ds-color-border-focus);
+        outline-offset: 2px;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--ds-color-bg-subtle);
+        }
+      }
+
+      &:active,
+      &[data-popup-open] {
+        background-color: var(--ds-color-bg-muted);
+      }
+    }
+  }
+
+  .ds-breadcrumb-link,
+  .ds-breadcrumb-page {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ds-breadcrumb-link {
+    max-width: var(--ds-breadcrumb-max-width);
+    border-radius: var(--ds-radius-sm);
+    color: var(--ds-color-fg-muted);
+    text-decoration: none;
+    transition: color var(--ds-duration-fast) var(--ds-easing-out);
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--ds-color-fg-default);
+      }
+    }
+  }
+
+  .ds-breadcrumb-page {
+    max-width: var(--ds-breadcrumb-page-max-width);
+    color: var(--ds-color-fg-default);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+}

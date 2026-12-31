@@ -152,6 +152,13 @@
     transition-duration: var(--ds-duration-fast);
     transition-timing-function: var(--ds-easing-out);
 
+    /* Pointing takes the edge only; the halo waits for the press. */
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        border-color: var(--ds-color-accent-solid);
+      }
+    }
+
     /* Being dragged is this control's focus: the same edge and halo an input takes. */
     &[data-dragging] {
       border-color: var(--ds-color-accent-solid);

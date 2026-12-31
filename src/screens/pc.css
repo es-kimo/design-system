@@ -41,6 +41,47 @@
   }
 }
 
+/* Where the screen belongs sits right above its name. */
+.pc-content > .ds-breadcrumb {
+  margin-bottom: var(--ds-space-2);
+}
+
+.pc-head-actions {
+  display: flex;
+  gap: var(--ds-space-1);
+}
+
+/*
+ * The toast centers on the content, not on the window: it steps aside by the width of the
+ * navigation (`--ds-nav-width`). It is drawn outside the screen, so the width is repeated here.
+ */
+.pc-toasts {
+  --ds-toast-inset-start: 15rem;
+}
+
+/*
+ * A form that stands on the screen: labels in a column of their own, controls up to a width
+ * that is still easy to read, and the two answers under the controls, not under the labels.
+ */
+.pc-form {
+  --pc-form-label: 10rem;
+  --pc-form-gap: var(--ds-space-6);
+  --pc-form-control: 25rem;
+
+  display: grid;
+  gap: var(--ds-space-6);
+  max-width: calc(var(--pc-form-label) + var(--pc-form-gap) + var(--pc-form-control));
+
+  & .ds-field {
+    --ds-field-label-width: var(--pc-form-label);
+    --ds-field-label-gap: var(--pc-form-gap);
+  }
+}
+
+.pc-form-actions {
+  margin-inline-start: calc(var(--pc-form-label) + var(--pc-form-gap));
+}
+
 .pc-section {
   margin-top: var(--ds-space-10);
 }
