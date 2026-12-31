@@ -1,5 +1,6 @@
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import { styled } from '../../utils/styled';
+import '../../styles/surface.css';
 import './dialog.css';
 
 export const { Root, Trigger, Portal, Viewport, Close, createHandle } = BaseDialog;

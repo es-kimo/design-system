@@ -1,0 +1,28 @@
+/*
+ * What every floating surface shares: background, border, text color and the enter/exit transition.
+ * Each component adds only its own box (position, size, padding, radius) and its elevation:
+ * `shadow.md` when attached to a trigger, `shadow.lg` when modal.
+ */
+@layer ds.components {
+  .ds-dialog-popup,
+  .ds-select-popup {
+    box-sizing: border-box;
+    border: 1px solid var(--ds-color-border-default);
+    background-color: var(--ds-color-bg-surface);
+    color: var(--ds-color-fg-default);
+    font-family: var(--ds-font-family-sans);
+    transition-property: opacity, scale;
+    transition-duration: var(--ds-duration-normal);
+    transition-timing-function: var(--ds-easing-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.96;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-duration: 0s;
+    }
+  }
+}

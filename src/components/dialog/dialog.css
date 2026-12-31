@@ -21,32 +21,18 @@
     top: 50%;
     left: 50%;
     translate: -50% -50%;
-    box-sizing: border-box;
     width: min(var(--ds-dialog-width), 100vw - 2 * var(--ds-dialog-margin));
     max-height: calc(100dvh - 2 * var(--ds-dialog-margin));
     padding: var(--ds-dialog-padding);
     overflow-y: auto;
-    border: 1px solid var(--ds-color-border-default);
     border-radius: var(--ds-dialog-radius);
-    background-color: var(--ds-color-bg-surface);
     box-shadow: var(--ds-shadow-lg);
-    color: var(--ds-color-fg-default);
-    font-family: var(--ds-font-family-sans);
     font-size: var(--ds-font-size-md);
     line-height: var(--ds-font-leading-normal);
-    transition-property: opacity, scale;
-    transition-duration: var(--ds-duration-normal);
-    transition-timing-function: var(--ds-easing-out);
 
     &:focus-visible {
       outline: 2px solid var(--ds-color-border-focus);
       outline-offset: 2px;
-    }
-
-    &[data-starting-style],
-    &[data-ending-style] {
-      opacity: 0;
-      scale: 0.96;
     }
   }
 
@@ -64,8 +50,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ds-dialog-backdrop,
-    .ds-dialog-popup {
+    .ds-dialog-backdrop {
       transition-duration: 0s;
     }
   }
