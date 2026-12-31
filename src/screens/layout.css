@@ -26,9 +26,16 @@
   margin: 0;
 }
 
-/* The navigation's links are the component's to color; every other link reads as its text. */
-:where(.screen a:not(.ds-nav-link)) {
+/*
+ * A plain link reads as its text. A component drawn as a link (a button, a row of the navigation)
+ * keeps the color the component gives it: this file is outside the layers, so `inherit` here
+ * would win over a solid button's white.
+ */
+:where(.screen a:not([class*="ds-"])) {
   color: inherit;
+}
+
+:where(.screen a) {
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 
