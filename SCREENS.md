@@ -1949,7 +1949,7 @@ export function WideSettings() {
 }
 
 .pc-history-search {
-  width: 15rem;
+  width: calc(var(--ds-space-16) * 4 - var(--ds-space-4));
 }
 
 .pc-history-count {
