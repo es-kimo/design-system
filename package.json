@@ -1,7 +1,20 @@
 {
   "name": "@es-kimo/design-system",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
+  "description": "Korean-first React design system: styled compound components on Base UI, design tokens and icons.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/es-kimo/design-system.git"
+  },
+  "homepage": "https://github.com/es-kimo/design-system#readme",
+  "keywords": [
+    "react",
+    "design-system",
+    "base-ui",
+    "components",
+    "korean"
+  ],
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -9,6 +22,9 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -40,9 +56,6 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
   },
   "packageManager": "pnpm@10.28.0",
-  "engines": {
-    "node": ">=22.18"
-  },
   "dependencies": {
     "@base-ui/react": "^1.10.0"
   },

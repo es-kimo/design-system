@@ -2,6 +2,12 @@
 
 Personal React design system: styled compound components on top of [Base UI](https://base-ui.com), design tokens, and icons.
 
+```bash
+pnpm add @es-kimo/design-system
+```
+
+React 19 is a peer dependency.
+
 ```tsx
 import '@es-kimo/design-system/styles.css';
 import { Button, Dialog } from '@es-kimo/design-system';
@@ -37,4 +43,8 @@ The file is generated from `src/screens/grammar.ts`; do not edit it by hand.
 - **Font** — the stack starts with Pretendard but the package does not ship it. Load it yourself (e.g. `@fontsource-variable/pretendard`) or the system font is used.
 - **Responsive** — components ship no breakpoints. Use the `size` prop or override `--ds-<component>-*` variables in your own media queries.
 
-Development: `pnpm install`, `pnpm dev` (Storybook), `pnpm check`. Conventions live in [CLAUDE.md](./CLAUDE.md).
+Development (Node 22.18 or later): `pnpm install`, `pnpm dev` (Storybook), `pnpm check`. Conventions live in [CLAUDE.md](./CLAUDE.md).
+
+Releasing: set `version` in `package.json`, merge, then publish a GitHub release tagged `v<version>`; the `Publish` workflow runs `pnpm check` and sends it to npm. The release notes are the changelog.
+
+[MIT](./LICENSE)

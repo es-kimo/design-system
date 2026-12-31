@@ -85,6 +85,13 @@
 
 - `pnpm generate` 토큰·아이콘·`SCREENS.md` 생성(테스트와 빌드는 `SCREENS.md`를 다시 쓰지 않고 비교만 한다) / `pnpm dev` Storybook / `pnpm test` 전체 테스트 / `pnpm test:update` 스크린샷 갱신 / `pnpm lint:fix` / `pnpm check` (lint + typecheck + test + build, CI와 동일)
 
+## 배포
+
+- 버전은 `package.json`의 `version` 하나다. `v<version>` 태그로 GitHub 릴리스를 발행하면 `publish.yml`이 `pnpm check`를 돌린 뒤 npm에 올린다(토큰 없이 trusted publishing). 태그와 `version`이 다르면 실패한다.
+- 바뀐 내용은 릴리스 노트에 쓴다. CHANGELOG 파일은 만들지 않는다.
+- 1.0 전에는 깨지는 변경(파트·prop·클래스·변수·토큰 이름, 화법 `id`)이 minor, 나머지가 patch다.
+- 패키지에는 `dist`만 들어간다. 예시 화면·스토리·테스트의 타입은 `tsconfig.build.json`에서 빼고, 선언 파일의 CSS import는 `scripts/types.ts`가 지운다(CSS는 `styles.css` 하나로 나간다).
+
 ## 완료 기준
 
 컴포넌트 구현 + 동작 테스트 + 스토리 + 스크린샷이 한 커밋/PR에 함께 있고, `pnpm check`가 통과한다. `src/index.ts`에 export를 추가했는지 확인한다.
