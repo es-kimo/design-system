@@ -1,8 +1,9 @@
 /*
- * An icon button that sits inside another box: the eye of a password, the X and the chevron of a
- * combobox, the X of a popover. Each component gives it a size (`--_size`) and a color.
+ * An icon button that sits inside another box: the eye of a password, the X of an input, the X
+ * and the chevron of a combobox, the X of a popover. Each component gives it a size (`--_size`) and a color.
  */
 @layer ds.components {
+  .ds-input-action,
   .ds-password-field-toggle,
   .ds-combobox-clear,
   .ds-combobox-trigger,

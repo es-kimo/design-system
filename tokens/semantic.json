@@ -18,6 +18,7 @@
       "subtle": { "$value": "{color.gray.100}", "$extensions": { "mode": { "dark": "{color.gray.800}" } } },
       "default": { "$value": "{color.gray.200}", "$extensions": { "mode": { "dark": "{color.gray.700}" } } },
       "strong": { "$value": { "colorSpace": "oklch", "components": [0.6387, 0.0179, 262.7] }, "$extensions": { "mode": { "dark": "{color.gray.500}" } } },
+      "strong-hover": { "$value": "{color.gray.600}", "$extensions": { "mode": { "dark": "{color.gray.300}" } } },
       "focus": { "$value": "{color.blue.600}", "$extensions": { "mode": { "dark": "{color.blue.400}" } } }
     },
     "overlay": { "$value": { "colorSpace": "oklch", "components": [0.2126, 0.0067, 258.4], "alpha": 0.56 } },

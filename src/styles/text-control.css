@@ -6,6 +6,7 @@
   .ds-input,
   .ds-textarea,
   .ds-select-trigger,
+  .ds-input-group,
   .ds-password-field-group,
   .ds-number-field-group,
   .ds-combobox-input-group {
@@ -26,6 +27,36 @@
     &::placeholder {
       color: var(--ds-color-fg-subtle);
       opacity: 1;
+    }
+
+    /*
+     * Pointing at it darkens the edge one step and moves nothing else. Focus, an error and a
+     * disabled control keep the edge they have.
+     */
+    @media (hover: hover) {
+      &:hover:not(
+        :focus-visible,
+        :has(> input:focus-visible, > .ds-combobox-chips > input:focus-visible),
+        [data-invalid],
+        [data-disabled],
+        :has(> .ds-input:is([data-invalid], [data-disabled]))
+      ) {
+        border-color: var(--ds-color-border-strong-hover);
+      }
+    }
+
+    /* An input group has no state of its own: it answers for the `Input.Root` it holds. */
+    &:where(:has(> .ds-input[data-invalid])) {
+      --_ring: var(--ds-color-danger-fg);
+      --_halo: var(--ds-color-danger-subtle-hover);
+
+      border-color: var(--ds-color-danger-fg);
+    }
+
+    &:where(:has(> .ds-input[data-disabled])) {
+      border-color: var(--ds-color-border-default);
+      background-color: var(--ds-color-bg-muted);
+      color: var(--ds-color-fg-disabled);
     }
 
     /*

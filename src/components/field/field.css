@@ -33,4 +33,35 @@
     color: var(--ds-color-danger-fg);
     font-size: var(--ds-font-size-xs);
   }
+
+  /*
+   * The label takes a column of its own and stands at the middle of the control's first line;
+   * the help and the error go under the control, not under the label.
+   */
+  .ds-field[data-orientation="horizontal"] {
+    --ds-field-label-width: 10rem;
+    --ds-field-label-gap: var(--ds-space-6);
+    /* Height of the control beside the label: set it to match a `sm` or `lg` control. */
+    --ds-field-control-height: var(--ds-size-control-md);
+
+    display: grid;
+    grid-template-columns: var(--ds-field-label-width) minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: var(--ds-field-gap) var(--ds-field-label-gap);
+
+    & > * {
+      grid-column: 2;
+    }
+
+    & > .ds-field-label {
+      display: flex;
+      grid-row: 1;
+      grid-column: 1;
+      align-items: center;
+      align-self: start;
+      box-sizing: border-box;
+      min-height: var(--ds-field-control-height);
+    }
+  }
 }
