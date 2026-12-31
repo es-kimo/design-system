@@ -44,6 +44,20 @@
     }
   }
 
+  /* The keys for the row, at its end: read after the name, and quieter than it. */
+  .ds-menu-shortcut {
+    flex: none;
+    margin-inline-start: auto;
+    padding-inline-start: var(--ds-space-4);
+    color: var(--ds-color-fg-subtle);
+    font-size: var(--ds-font-size-xs);
+    font-variant-numeric: tabular-nums;
+
+    [data-disabled] > & {
+      color: inherit;
+    }
+  }
+
   .ds-menu-submenu-trigger > .ds-icon:last-child {
     margin-inline-start: auto;
     color: var(--ds-color-fg-subtle);

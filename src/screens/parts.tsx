@@ -225,3 +225,16 @@ export function Month(props: Calendar.RootProps) {
 export function chosenDay(calendar: React.RefObject<HTMLElement | null>) {
   return () => calendar.current?.querySelector<HTMLElement>('[data-day][tabindex="0"]') ?? true;
 }
+
+/** Shows which letters of a suggestion matched what was typed: only those are bold. */
+export function matched(text: string, query: string) {
+  const at = query ? text.toLowerCase().indexOf(query.toLowerCase()) : -1;
+  if (at < 0) return text;
+  return (
+    <span>
+      {text.slice(0, at)}
+      <strong>{text.slice(at, at + query.length)}</strong>
+      {text.slice(at + query.length)}
+    </span>
+  );
+}

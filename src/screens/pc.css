@@ -302,3 +302,57 @@
     }
   }
 }
+
+/* A long list fills the screen and scrolls under its own head; the page itself stays put. */
+.pc-history {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+
+  & > .ds-toolbar {
+    flex: none;
+    margin-bottom: var(--ds-space-3);
+  }
+}
+
+.pc-history-search {
+  width: 15rem;
+}
+
+.pc-history-count {
+  color: var(--ds-color-fg-muted);
+  font-size: var(--ds-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-history-list {
+  flex: 0 1 auto;
+
+  /* The band of the head stays while the rows go under it. */
+  & .ds-table-column-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  /* The bar belongs to the rows, so it starts below the head. */
+  & .ds-scroll-area-scrollbar[data-orientation="vertical"] {
+    margin-top: calc(var(--ds-space-10) + var(--ds-scroll-area-inset));
+  }
+
+  /* The name takes what the other columns leave. */
+  & .ds-table-row-header {
+    width: 100%;
+  }
+}
+
+/* Read aloud, not shown: the name of a column that holds only a button. */
+.pc-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

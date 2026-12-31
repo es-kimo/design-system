@@ -1,16 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { type ReactNode, useId, useRef, useState } from 'react';
+import { screen } from 'storybook/test';
+import { AlertDialog } from '../components/alert-dialog';
 import { Avatar } from '../components/avatar';
 import { Badge } from '../components/badge';
 import { Breadcrumb } from '../components/breadcrumb';
 import { Button } from '../components/button';
 import { Calendar } from '../components/calendar';
 import { Collapsible } from '../components/collapsible';
+import { ContextMenu } from '../components/context-menu';
 import { Field } from '../components/field';
 import { Input } from '../components/input';
 import { Menu } from '../components/menu';
 import { Meter } from '../components/meter';
 import { Popover } from '../components/popover';
+import { ScrollArea } from '../components/scroll-area';
 import { Select } from '../components/select';
 import { Separator } from '../components/separator';
 import { Sheet } from '../components/sheet';
@@ -18,16 +22,24 @@ import { Switch } from '../components/switch';
 import { Table } from '../components/table';
 import { Textarea } from '../components/textarea';
 import { Toast } from '../components/toast';
+import { Toggle, ToggleGroup } from '../components/toggle';
+import { Toolbar } from '../components/toolbar';
 import { Tooltip } from '../components/tooltip';
 import {
+  BellIcon,
   CalendarIcon,
   CheckIcon,
   ChevronDownIcon,
   ChevronRightIcon,
   ChevronsUpDownIcon,
+  CopyIcon,
+  DownloadIcon,
   EllipsisIcon,
   LinkIcon,
   PlusIcon,
+  ReceiptTextIcon,
+  SearchIcon,
+  Trash2Icon,
   XIcon,
 } from '../icons';
 import {
@@ -851,4 +863,255 @@ export const PcSettlement: Story = {
       <SettlementScreen />
     </Toasts>
   ),
+};
+
+const history = [
+  { id: 1, date: '12월 30일', group: '팀 점심', who: '이도윤', kind: '보냄', amount: 9500 },
+  { id: 2, date: '12월 28일', group: '주말 등산 모임', who: '박서연', kind: '받음', amount: 24000 },
+  { id: 3, date: '12월 28일', group: '주말 등산 모임', who: '최민준', kind: '받음', amount: 24000 },
+  { id: 4, date: '12월 21일', group: '12월 독서 모임', who: '정하린', kind: '받음', amount: 18000 },
+  { id: 5, date: '12월 21일', group: '연말 선물', who: '서유진', kind: '보냄', amount: 24000 },
+  { id: 6, date: '12월 14일', group: '집들이 선물', who: '한지우', kind: '받음', amount: 12000 },
+  { id: 7, date: '12월 9일', group: '팀 점심', who: '이도윤', kind: '보냄', amount: 8000 },
+  { id: 8, date: '12월 5일', group: '주말 풋살', who: '김태윤', kind: '받음', amount: 15000 },
+  { id: 9, date: '12월 2일', group: '11월 독서 모임', who: '정하린', kind: '받음', amount: 18000 },
+] as const;
+type Entry = (typeof history)[number];
+
+const historyKinds = ['전체', '받음', '보냄'] as const;
+const historyOrders = ['최근 순', '금액 큰 순', '금액 작은 순'] as const;
+
+interface EntryActionsProps {
+  onCopy(): void;
+  onRemove(): void;
+}
+
+/** One list of things to do with a row, in one order: the right click and the ⋯ button share it. */
+function EntryActions({ onCopy, onRemove }: EntryActionsProps) {
+  return (
+    <>
+      <Menu.Item>
+        <ReceiptTextIcon />
+        자세히 보기
+      </Menu.Item>
+      <Menu.Item onClick={onCopy}>
+        <CopyIcon />
+        링크 복사
+        <Menu.Shortcut>⌘C</Menu.Shortcut>
+      </Menu.Item>
+      <Menu.Item>
+        <BellIcon />
+        알려주기
+      </Menu.Item>
+      <Menu.Separator />
+      <Menu.Item tone="danger" onClick={onRemove}>
+        <Trash2Icon />
+        지우기
+        <Menu.Shortcut>⌫</Menu.Shortcut>
+      </Menu.Item>
+    </>
+  );
+}
+
+/**
+ * A long list on a wide screen: one line of tools above the table, and the table scrolling under
+ * its own head. Finding, filtering and sorting change the list at once. A row answers a right
+ * click with the same menu its ⋯ button opens.
+ */
+function HistoryScreen() {
+  const { add } = Toast.useToastManager();
+  const [entries, setEntries] = useState<readonly Entry[]>(history);
+  const [query, setQuery] = useState('');
+  const [kind, setKind] = useState<(typeof historyKinds)[number]>('전체');
+  const [order, setOrder] = useState<(typeof historyOrders)[number]>('최근 순');
+  const [removing, setRemoving] = useState<Entry | null>(null);
+  const cancel = useRef<HTMLButtonElement>(null);
+
+  const word = query.trim();
+  const shown = entries
+    .filter((entry) => kind === '전체' || entry.kind === kind)
+    .filter((entry) => entry.group.includes(word) || entry.who.includes(word))
+    .toSorted((a, b) =>
+      order === '최근 순' ? a.id - b.id : (a.amount - b.amount) * (order === '금액 큰 순' ? -1 : 1),
+    );
+  const copy = () => add({ title: '링크를 복사했어요.' });
+
+  return (
+    <div className="screen pc">
+      <SideNav current="내역" />
+      <main className="pc-main">
+        <div className="pc-content pc-history">
+          <header className="pc-head">
+            <h1>내역</h1>
+            <Button.Root variant="soft" tone="neutral" size="sm">
+              <DownloadIcon />
+              내려받기
+            </Button.Root>
+          </header>
+          <Toolbar.Root aria-label="내역 도구">
+            <Input.Group size="sm" className="pc-history-search">
+              <Input.Prefix>
+                <SearchIcon />
+              </Input.Prefix>
+              <Toolbar.Input
+                type="search"
+                aria-label="내역 찾기"
+                placeholder="모임이나 이름으로 찾기"
+                value={query}
+                onChange={(event) => setQuery(event.currentTarget.value)}
+              />
+            </Input.Group>
+            <Toolbar.Separator />
+            <ToggleGroup.Root
+              size="sm"
+              aria-label="구분"
+              value={[kind]}
+              onValueChange={([next]) => next && setKind(next)}
+            >
+              {historyKinds.map((name) => (
+                <Toolbar.Button key={name} render={<Toggle.Root value={name} />}>
+                  {name}
+                </Toolbar.Button>
+              ))}
+            </ToggleGroup.Root>
+            <span className="pc-history-count" data-align="end" aria-live="polite">
+              {shown.length}건
+            </span>
+            <Select.Root value={order} onValueChange={(next) => next && setOrder(next)}>
+              <Toolbar.Button render={<Select.Trigger size="sm" />} aria-label="정렬">
+                <Select.Value />
+                <Select.Icon>
+                  <ChevronDownIcon />
+                </Select.Icon>
+              </Toolbar.Button>
+              <Select.Portal>
+                <Select.Positioner sideOffset={4} align="end" alignItemWithTrigger={false}>
+                  <Select.Popup>
+                    {historyOrders.map((name) => (
+                      <Select.Item key={name} value={name}>
+                        <Select.ItemText>{name}</Select.ItemText>
+                        <Select.ItemIndicator>
+                          <CheckIcon />
+                        </Select.ItemIndicator>
+                      </Select.Item>
+                    ))}
+                  </Select.Popup>
+                </Select.Positioner>
+              </Select.Portal>
+            </Select.Root>
+          </Toolbar.Root>
+          <ScrollArea.Root className="pc-history-list">
+            <ScrollArea.Viewport aria-label="내역 목록">
+              <Table.Root aria-label="내역">
+                <Table.Header>
+                  <Table.Row>
+                    <Table.ColumnHeader>날짜</Table.ColumnHeader>
+                    <Table.ColumnHeader>모임</Table.ColumnHeader>
+                    <Table.ColumnHeader>누구</Table.ColumnHeader>
+                    <Table.ColumnHeader>구분</Table.ColumnHeader>
+                    <Table.ColumnHeader align="end">금액</Table.ColumnHeader>
+                    <Table.ColumnHeader>
+                      <span className="pc-hidden">할 일</span>
+                    </Table.ColumnHeader>
+                  </Table.Row>
+                </Table.Header>
+                <Table.Body>
+                  {shown.map((entry) => {
+                    const received = entry.kind === '받음';
+                    const actions = (
+                      <EntryActions onCopy={copy} onRemove={() => setRemoving(entry)} />
+                    );
+                    return (
+                      <ContextMenu.Root key={entry.id}>
+                        <ContextMenu.Trigger render={<Table.Row />}>
+                          <Table.Cell>{entry.date}</Table.Cell>
+                          <Table.RowHeader>{entry.group}</Table.RowHeader>
+                          <Table.Cell>{received ? entry.who : `${entry.who}에게`}</Table.Cell>
+                          <Table.Cell>{entry.kind}</Table.Cell>
+                          <Table.Cell numeric tone={received ? 'accent' : 'neutral'}>
+                            {received ? '+' : '-'}
+                            {entry.amount.toLocaleString('ko-KR')}원
+                          </Table.Cell>
+                          <Table.Cell>
+                            <Menu.Root>
+                              <Menu.Trigger
+                                render={<Button.Root variant="ghost" tone="neutral" size="sm" />}
+                                aria-label={`${entry.date} ${entry.group} ${entry.who} 메뉴`}
+                              >
+                                <EllipsisIcon />
+                              </Menu.Trigger>
+                              <Menu.Portal>
+                                <Menu.Positioner align="end" sideOffset={4}>
+                                  <Menu.Popup>{actions}</Menu.Popup>
+                                </Menu.Positioner>
+                              </Menu.Portal>
+                            </Menu.Root>
+                          </Table.Cell>
+                        </ContextMenu.Trigger>
+                        <ContextMenu.Portal>
+                          <ContextMenu.Positioner>
+                            <ContextMenu.Popup>{actions}</ContextMenu.Popup>
+                          </ContextMenu.Positioner>
+                        </ContextMenu.Portal>
+                      </ContextMenu.Root>
+                    );
+                  })}
+                </Table.Body>
+              </Table.Root>
+            </ScrollArea.Viewport>
+            <ScrollArea.Scrollbar>
+              <ScrollArea.Thumb />
+            </ScrollArea.Scrollbar>
+          </ScrollArea.Root>
+        </div>
+      </main>
+      <AlertDialog.Root
+        open={removing !== null}
+        onOpenChange={(open) => !open && setRemoving(null)}
+      >
+        <AlertDialog.Portal>
+          <AlertDialog.Backdrop />
+          <AlertDialog.Popup className="screen-confirm" initialFocus={cancel}>
+            <AlertDialog.Title>이 내역을 지울까요?</AlertDialog.Title>
+            <AlertDialog.Description>지운 뒤에는 되돌릴 수 없어요.</AlertDialog.Description>
+            <div className="screen-dialog-actions">
+              <AlertDialog.Close
+                ref={cancel}
+                render={<Button.Root variant="soft" tone="neutral" />}
+              >
+                취소
+              </AlertDialog.Close>
+              <AlertDialog.Close
+                render={<Button.Root tone="danger" />}
+                onClick={() => setEntries((now) => now.filter((entry) => entry !== removing))}
+              >
+                지우기
+              </AlertDialog.Close>
+            </div>
+          </AlertDialog.Popup>
+        </AlertDialog.Portal>
+      </AlertDialog.Root>
+    </div>
+  );
+}
+
+/** The third row has been right-clicked: it keeps a face while its menu is open. */
+export const PcHistory: Story = {
+  render: () => (
+    <Toasts className="pc-toasts">
+      <HistoryScreen />
+    </Toasts>
+  ),
+  play: async ({ canvas }) => {
+    const row = canvas.getByRole('row', { name: /최민준/ });
+    row.dispatchEvent(
+      new MouseEvent('contextmenu', {
+        bubbles: true,
+        cancelable: true,
+        clientX: 640,
+        clientY: 320,
+      }),
+    );
+    await screen.findByRole('menu');
+  },
 };

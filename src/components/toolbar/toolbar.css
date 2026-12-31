@@ -1,0 +1,80 @@
+@layer ds.components {
+  /* One line, one height: every tool in it is `sm`. */
+  .ds-toolbar {
+    --ds-toolbar-gap: var(--ds-space-2);
+    /* Between the tools of one group (icon buttons side by side). */
+    --ds-toolbar-group-gap: var(--ds-space-1);
+    --ds-toolbar-separator-length: var(--ds-space-5);
+
+    display: flex;
+    align-items: center;
+    gap: var(--ds-toolbar-gap);
+    min-width: 0;
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--ds-font-size-sm);
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    /* Where the right-hand side begins. */
+    & > [data-align="end"] {
+      margin-inline-start: auto;
+    }
+
+    /* A band of toggles or a select is as wide as what it holds here, not as wide as the line. */
+    & .ds-toggle-group,
+    & .ds-select-trigger {
+      flex: none;
+      width: auto;
+    }
+  }
+
+  .ds-toolbar-group {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--ds-toolbar-group-gap);
+  }
+
+  .ds-toolbar-button {
+    flex: none;
+  }
+
+  .ds-toolbar-separator {
+    flex: none;
+    align-self: center;
+    width: 1px;
+    height: var(--ds-toolbar-separator-length);
+    margin-inline: var(--ds-space-1);
+    background-color: var(--ds-color-border-default);
+
+    [data-orientation="vertical"] > & {
+      width: var(--ds-toolbar-separator-length);
+      height: 1px;
+      margin: var(--ds-space-1) 0;
+    }
+  }
+
+  .ds-toolbar-link {
+    flex: none;
+    border-radius: var(--ds-radius-sm);
+    color: var(--ds-color-fg-muted);
+    font-weight: var(--ds-font-weight-semibold);
+    text-decoration: none;
+    transition: color var(--ds-duration-fast) var(--ds-easing-out);
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--ds-color-fg-default);
+      }
+    }
+  }
+}

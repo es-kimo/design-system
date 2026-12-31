@@ -1,0 +1,83 @@
+@layer ds.components {
+  /* The usage gives the height (or lets a flex parent give it); the viewport fills it. */
+  .ds-scroll-area {
+    --ds-scroll-area-thickness: var(--ds-space-1-5);
+    /* Between the bar and the edge of the area. */
+    --ds-scroll-area-inset: var(--ds-space-0-5);
+
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .ds-scroll-area-viewport {
+    flex: 1;
+    min-height: 0;
+    /* Scrolling stops here instead of carrying on into the page behind. */
+    overscroll-behavior: contain;
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  /*
+   * The bar floats over the content and takes no room. At rest it is not there; it shows while
+   * the area is pointed at or being scrolled. A touch screen keeps the system's own bar.
+   */
+  .ds-scroll-area-scrollbar {
+    display: flex;
+    box-sizing: border-box;
+    margin: var(--ds-scroll-area-inset);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ds-duration-fast) var(--ds-easing-out);
+
+    &[data-orientation="vertical"] {
+      justify-content: center;
+      width: var(--ds-scroll-area-thickness);
+    }
+
+    &[data-orientation="horizontal"] {
+      align-items: center;
+      height: var(--ds-scroll-area-thickness);
+    }
+
+    &[data-hovering],
+    &[data-scrolling] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-duration: 0s;
+    }
+  }
+
+  .ds-scroll-area-thumb {
+    border-radius: var(--ds-radius-full);
+    background-color: var(--ds-color-border-strong);
+    transition: background-color var(--ds-duration-fast) var(--ds-easing-out);
+
+    [data-orientation="vertical"] > & {
+      width: 100%;
+    }
+
+    [data-orientation="horizontal"] > & {
+      height: 100%;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--ds-color-fg-muted);
+      }
+    }
+
+    /* Held: the same answer as pointing, kept for as long as the drag lasts. */
+    &:active {
+      background-color: var(--ds-color-fg-muted);
+    }
+  }
+}
