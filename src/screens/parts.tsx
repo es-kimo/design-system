@@ -1,9 +1,19 @@
+import type * as React from 'react';
 import { type ReactNode, useState } from 'react';
 import { Badge } from '../components/badge';
 import { Button } from '../components/button';
+import { Calendar } from '../components/calendar';
 import { Nav } from '../components/nav';
 import { Toast } from '../components/toast';
-import { CheckIcon, HouseIcon, ReceiptTextIcon, UserIcon, UsersIcon } from '../icons';
+import {
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  HouseIcon,
+  ReceiptTextIcon,
+  UserIcon,
+  UsersIcon,
+} from '../icons';
 
 /** A flat drawing stands in for a photograph: nothing is fetched and nobody real is shown. */
 export function photo(back: string, figure: string) {
@@ -170,4 +180,48 @@ export function useTelling(names: readonly string[], onAll: () => void) {
       }, 900);
     },
   };
+}
+
+const longDate = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long', timeZone: 'UTC' });
+const dayOfWeek = new Intl.DateTimeFormat('ko-KR', { weekday: 'short', timeZone: 'UTC' });
+const monthAndDay = new Intl.DateTimeFormat('ko-KR', {
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+
+/** A chosen day is written with its day of the week: "2026년 12월 24일 (목)". */
+export function wholeDate(day: string) {
+  return `${longDate.format(new Date(day))} (${dayOfWeek.format(new Date(day))})`;
+}
+
+/** In a sentence the year is left out: "12월 24일". */
+export function shortDate(day: string) {
+  return monthAndDay.format(new Date(day));
+}
+
+/** The examples are drawn on this day, so their screenshots do not change with the calendar. */
+export const today = '2026-12-17';
+
+/** One calendar for every screen: a deadline is today or later. Only what holds it differs. */
+export function Month(props: Calendar.RootProps) {
+  return (
+    <Calendar.Root today={today} min={today} {...props}>
+      <Calendar.Header>
+        <Calendar.Heading />
+        <Calendar.PrevButton>
+          <ChevronLeftIcon />
+        </Calendar.PrevButton>
+        <Calendar.NextButton>
+          <ChevronRightIcon />
+        </Calendar.NextButton>
+      </Calendar.Header>
+      <Calendar.Grid />
+    </Calendar.Root>
+  );
+}
+
+/** Focus goes to the chosen day when the calendar opens, not to the button that turns the page. */
+export function chosenDay(calendar: React.RefObject<HTMLElement | null>) {
+  return () => calendar.current?.querySelector<HTMLElement>('[data-day][tabindex="0"]') ?? true;
 }
