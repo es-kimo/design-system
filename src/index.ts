@@ -10,6 +10,7 @@ export * from './components/breadcrumb';
 export * from './components/button';
 export * from './components/calendar';
 export * from './components/checkbox';
+export * from './components/chip';
 export * from './components/collapsible';
 export * from './components/combobox';
 export * from './components/context-menu';
