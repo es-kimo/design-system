@@ -1,5 +1,6 @@
 @layer ds.components {
-  .ds-dialog-backdrop {
+  .ds-dialog-backdrop,
+  .ds-alert-dialog-backdrop {
     position: fixed;
     inset: 0;
     background-color: var(--ds-color-overlay);
@@ -11,7 +12,8 @@
     }
   }
 
-  .ds-dialog-popup {
+  .ds-dialog-popup,
+  .ds-alert-dialog-popup {
     --ds-dialog-width: 28rem;
     --ds-dialog-margin: var(--ds-space-4);
     --ds-dialog-padding: var(--ds-space-6);
@@ -39,7 +41,8 @@
     }
   }
 
-  .ds-dialog-title {
+  .ds-dialog-title,
+  .ds-alert-dialog-title {
     margin: 0;
     font-size: var(--ds-font-size-2xl);
     font-weight: var(--ds-font-weight-bold);
@@ -47,13 +50,15 @@
     letter-spacing: var(--ds-font-tracking-tight);
   }
 
-  .ds-dialog-description {
+  .ds-dialog-description,
+  .ds-alert-dialog-description {
     margin: var(--ds-space-2) 0 0;
     color: var(--ds-color-fg-muted);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ds-dialog-backdrop {
+    .ds-dialog-backdrop,
+    .ds-alert-dialog-backdrop {
       transition-duration: 0s;
     }
   }

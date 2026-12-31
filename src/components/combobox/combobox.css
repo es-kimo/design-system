@@ -1,0 +1,160 @@
+@layer ds.components {
+  /* The surface, the border and the focus are in `styles/text-control.css`. */
+  .ds-combobox-input-group {
+    --ds-combobox-height: var(--ds-size-control-md);
+    --ds-combobox-padding: calc(var(--ds-space-3) + var(--ds-space-0-5));
+    /* Space left around the buttons at the end, measured from the outer edge of the box. */
+    --ds-combobox-inset: var(--ds-space-1-5);
+    --ds-combobox-radius: var(--ds-radius-md);
+    /* 16px and up: iOS zooms the page when a smaller input takes focus. */
+    --ds-combobox-font-size: var(--ds-font-size-lg);
+    --ds-combobox-icon-size: var(--ds-size-icon-md);
+    --ds-combobox-chip-height: var(--ds-space-8);
+    --ds-combobox-chip-gap: var(--ds-space-1-5);
+
+    /* What the box leaves around a row of chips so that one row is exactly its own height. */
+    --_chip-inset: calc((var(--ds-combobox-height) - var(--ds-combobox-chip-height)) / 2 - 1px);
+
+    display: flex;
+    align-items: center;
+    /* One line is as tall as an input; chips make it grow. */
+    min-height: var(--ds-combobox-height);
+    padding-inline-end: calc(var(--ds-combobox-inset) - 1px);
+    border-radius: var(--ds-combobox-radius);
+    font-size: var(--ds-combobox-font-size);
+
+    &[data-size="sm"] {
+      --ds-combobox-height: var(--ds-size-control-sm);
+      --ds-combobox-font-size: var(--ds-font-size-sm);
+      --ds-combobox-icon-size: var(--ds-size-icon-sm);
+      --ds-combobox-chip-height: var(--ds-space-6);
+    }
+
+    &[data-size="lg"] {
+      --ds-combobox-height: var(--ds-size-control-lg);
+      --ds-combobox-padding: var(--ds-space-4);
+    }
+  }
+
+  /* The group is the box; the input is only the text in it. */
+  .ds-combobox-input {
+    flex: 1;
+    box-sizing: border-box;
+    /* A percentage keeps the input's own default width from holding the group open. */
+    width: 100%;
+    min-width: 0;
+    height: calc(var(--ds-combobox-height) - 2px);
+    padding: 0;
+    padding-inline-start: var(--ds-combobox-padding);
+    border: 0;
+    border-radius: inherit;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+
+    &::placeholder {
+      color: var(--ds-color-fg-subtle);
+      opacity: 1;
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+
+      &::placeholder {
+        color: var(--ds-color-fg-disabled);
+      }
+    }
+  }
+
+  /* The buttons themselves are in `styles/inset-button.css`. */
+  .ds-combobox-clear,
+  .ds-combobox-trigger {
+    --_size: calc(var(--ds-combobox-height) - 2 * var(--ds-combobox-inset));
+
+    color: var(--ds-color-fg-muted);
+    font-size: var(--ds-combobox-icon-size);
+  }
+
+  .ds-combobox-icon {
+    display: flex;
+  }
+
+  /* What has been picked piles up inside the box, and the input follows the last chip. */
+  .ds-combobox-chips {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ds-combobox-chip-gap);
+    min-width: 0;
+    padding-block: var(--_chip-inset);
+    padding-inline-start: var(--_chip-inset);
+
+    & > .ds-combobox-input {
+      /* Room to type a few letters before the line wraps. */
+      width: var(--ds-space-16);
+      height: var(--ds-combobox-chip-height);
+      padding-inline-start: var(--ds-space-1);
+
+      /* Nothing picked yet: the text starts where it does in any input. */
+      &:first-child {
+        padding-inline-start: calc(var(--ds-combobox-padding) - var(--_chip-inset) - 1px);
+      }
+    }
+  }
+
+  .ds-combobox-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-space-0-5);
+    box-sizing: border-box;
+    height: var(--ds-combobox-chip-height);
+    padding-inline: var(--ds-space-3) var(--ds-space-1);
+    border-radius: var(--ds-radius-full);
+    outline: 0;
+    background-color: var(--ds-color-bg-subtle);
+    color: var(--ds-color-fg-default);
+    font-size: var(--ds-font-size-sm);
+    font-weight: var(--ds-font-weight-medium);
+    line-height: var(--ds-font-leading-tight);
+    white-space: nowrap;
+    cursor: default;
+
+    &:focus-visible,
+    &[data-highlighted] {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 1px;
+    }
+
+    &[data-disabled] {
+      background-color: transparent;
+      color: var(--ds-color-fg-disabled);
+    }
+  }
+
+  .ds-combobox-chip-remove {
+    --_size: calc(var(--ds-combobox-chip-height) - var(--ds-space-2));
+    /* It already sits on a grey face, so it answers one step darker. */
+    --_hover: var(--ds-color-bg-muted);
+
+    border-radius: var(--ds-radius-full);
+    color: var(--ds-color-fg-muted);
+    font-size: var(--ds-size-icon-sm);
+  }
+
+  .ds-combobox-backdrop {
+    position: fixed;
+    inset: 0;
+  }
+
+  .ds-combobox-positioner {
+    outline: 0;
+  }
+
+  /* The box and its rows are in `styles/list.css`, shared with Select and Menu. */
+  .ds-combobox-popup {
+    min-width: var(--anchor-width);
+  }
+}

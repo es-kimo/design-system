@@ -1,6 +1,7 @@
 import { Select as BaseSelect } from '@base-ui/react/select';
 import { cx } from '../../utils/class-name';
 import { styled } from '../../utils/styled';
+import '../../styles/list.css';
 import '../../styles/surface.css';
 import '../../styles/text-control.css';
 import './select.css';

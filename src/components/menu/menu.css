@@ -1,0 +1,51 @@
+@layer ds.components {
+  .ds-menu-backdrop {
+    position: fixed;
+    inset: 0;
+  }
+
+  .ds-menu-positioner {
+    outline: 0;
+  }
+
+  /* The box and its rows are in `styles/list.css`, shared with Select and Combobox. */
+  .ds-menu-popup {
+    --ds-menu-min-width: 11.25rem;
+    --ds-menu-max-width: 17.5rem;
+    --ds-list-font-size: var(--ds-font-size-md);
+
+    min-width: var(--ds-menu-min-width);
+    max-width: min(var(--ds-menu-max-width), var(--available-width));
+  }
+
+  .ds-menu-item {
+    /* An icon names the row; the check at its end is the state, and keeps its own color. */
+    & > .ds-icon {
+      flex: none;
+      color: var(--ds-color-fg-muted);
+      font-size: var(--ds-size-icon-md);
+    }
+
+    &[data-tone="danger"] {
+      color: var(--ds-color-danger-fg);
+
+      &[data-highlighted] {
+        background-color: var(--ds-color-danger-subtle);
+      }
+
+      &:active:not([data-disabled]) {
+        background-color: var(--ds-color-danger-subtle-hover);
+      }
+    }
+
+    &[data-tone="danger"] > .ds-icon,
+    &[data-disabled] > .ds-icon {
+      color: inherit;
+    }
+  }
+
+  .ds-menu-submenu-trigger > .ds-icon:last-child {
+    margin-inline-start: auto;
+    color: var(--ds-color-fg-subtle);
+  }
+}

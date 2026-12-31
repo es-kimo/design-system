@@ -622,13 +622,20 @@
   border-top: 1px solid var(--ds-color-fg-default);
 }
 
+/* A question in the middle of the screen keeps well clear of its edges. */
+.screen-confirm {
+  --ds-dialog-margin: var(--ds-space-8);
+
+  padding: var(--ds-space-6) var(--ds-space-5) var(--ds-space-5);
+}
+
 /* Keeping and destroying weigh the same, so a destructive question splits its buttons evenly. */
 .screen-dialog-actions {
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
   gap: var(--ds-space-2);
-  margin-top: var(--ds-space-6);
+  margin-top: var(--ds-space-5);
 }
 
 /* A unit that belongs to the number sits inside the field, at its end. */
@@ -805,4 +812,39 @@
   justify-content: space-between;
   color: var(--ds-color-fg-subtle);
   font-size: var(--ds-font-size-xs);
+}
+
+/* Digits that are read one by one (an account number) keep the same width each. */
+.screen-digits {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A fact with something to explain: its name and an ⓘ on the left, the value at the far end. */
+.screen-fee {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+  padding-block: calc(var(--ds-space-2) + var(--ds-space-0-5));
+  border-bottom: 1px solid var(--ds-color-border-subtle);
+
+  & strong {
+    font-weight: var(--ds-font-weight-medium);
+  }
+}
+
+.screen-fee-name {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-0-5);
+  color: var(--ds-color-fg-muted);
+}
+
+/* Smaller than a finger, so it borrows the height of the row it sits in. */
+.screen-info-button {
+  --ds-button-height: var(--ds-space-8);
+  --ds-button-padding: 0;
+
+  width: var(--ds-button-height);
+  margin-block: calc(-1 * var(--ds-space-1));
 }

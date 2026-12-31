@@ -1,0 +1,56 @@
+/*
+ * An icon button that sits inside another box: the eye of a password, the X and the chevron of a
+ * combobox, the X of a popover. Each component gives it a size (`--_size`) and a color.
+ */
+@layer ds.components {
+  .ds-password-field-toggle,
+  .ds-combobox-clear,
+  .ds-combobox-trigger,
+  .ds-combobox-chip-remove,
+  .ds-popover-close:not(.ds-button) {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--_size);
+    height: var(--_size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--ds-radius-md);
+    background-color: transparent;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: background-color, scale;
+    transition-duration: var(--ds-duration-fast);
+    transition-timing-function: var(--ds-easing-out);
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--_hover, var(--ds-color-bg-subtle));
+      }
+    }
+
+    /* A press answers where there is no hover too: one step darker than the hover face. */
+    &:active:not([data-disabled]) {
+      background-color: var(--ds-color-bg-muted);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:active:not([data-disabled]) {
+        scale: 0.97;
+      }
+    }
+
+    &[data-disabled] {
+      color: var(--ds-color-fg-disabled);
+      cursor: not-allowed;
+    }
+  }
+}

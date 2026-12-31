@@ -1,0 +1,60 @@
+@layer ds.components {
+  .ds-popover-backdrop {
+    position: fixed;
+    inset: 0;
+  }
+
+  .ds-popover-positioner {
+    outline: 0;
+  }
+
+  .ds-popover-popup {
+    --ds-popover-max-width: 17.5rem;
+    --ds-popover-padding: var(--ds-space-4);
+    --ds-popover-radius: var(--ds-radius-lg);
+
+    position: relative;
+    max-width: min(var(--ds-popover-max-width), var(--available-width));
+    padding: var(--ds-popover-padding);
+    border-radius: var(--ds-popover-radius);
+    box-shadow: var(--ds-shadow-md);
+    font-size: var(--ds-font-size-sm);
+    line-height: var(--ds-font-leading-normal);
+    word-break: keep-all;
+    transform-origin: var(--transform-origin);
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  .ds-popover-title {
+    margin: 0;
+    font-size: var(--ds-font-size-xl);
+    font-weight: var(--ds-font-weight-bold);
+    line-height: var(--ds-font-leading-snug);
+    letter-spacing: var(--ds-font-tracking-tight);
+
+    /* Leaves the corner to the X. */
+    .ds-popover-popup:has(> .ds-popover-close:not(.ds-button)) > & {
+      padding-inline-end: var(--ds-space-8);
+    }
+  }
+
+  .ds-popover-description {
+    margin: var(--ds-space-1) 0 0;
+    color: var(--ds-color-fg-muted);
+  }
+
+  /* The button itself is in `styles/inset-button.css`. */
+  .ds-popover-close:not(.ds-button) {
+    --_size: var(--ds-space-8);
+
+    position: absolute;
+    inset-block-start: var(--ds-space-2);
+    inset-inline-end: var(--ds-space-2);
+    color: var(--ds-color-fg-muted);
+    font-size: var(--ds-size-icon-md);
+  }
+}
