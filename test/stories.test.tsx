@@ -16,6 +16,16 @@ type ComposedStory = {
 /** A story may ask for its own frame (`parameters.screenshot`), e.g. a whole screen at phone size. */
 const frame = { width: 800, height: 480 };
 
+/**
+ * Layers fade and scale in. Measured halfway through, their text is half transparent and fails
+ * the contrast check at random. Looping animations (a spinner) never finish, so only transitions.
+ */
+async function settled() {
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  const transitions = document.getAnimations().filter((a) => a instanceof CSSTransition);
+  await Promise.all(transitions.map((a) => a.finished.catch(() => undefined)));
+}
+
 const modules = import.meta.glob<StoryModule>('../src/**/*.stories.tsx', { eager: true });
 
 for (const module of Object.values(modules)) {
@@ -28,6 +38,7 @@ for (const module of Object.values(modules)) {
           await page.viewport(width, height);
           await Story.run({ globals: { scheme } });
           await document.fonts.ready;
+          await settled();
 
           // Base UI's focus guards are focusable and `aria-hidden` on purpose: they hand focus on
           // the moment they receive it, which axe cannot know (`aria-hidden-focus`).
