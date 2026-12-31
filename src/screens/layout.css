@@ -1173,11 +1173,17 @@
 }
 
 /*
- * The same list in the body of a sheet: the text of a row starts where the title does, and the
- * focus ring is drawn inside the list, where the scrolling body cannot cut it.
+ * The same list in the body of a sheet. The ring is drawn inside the list, where the scrolling
+ * body cannot cut it, and the rows keep the list's own padding inside it, as in a Select. The
+ * text of a row still starts where the title does. A sheet without a foot leaves under its last
+ * row the room a foot leaves under its button, and the room scrolls with the list.
  */
 .screen-sheet-listbox {
+  --ds-list-item-padding: var(--ds-space-2);
   margin-inline: calc(-1 * var(--ds-space-3));
+  margin-bottom: var(--ds-space-4);
+  padding: var(--ds-list-padding);
+  border-radius: var(--ds-list-radius);
   outline-offset: -2px;
 }
 
