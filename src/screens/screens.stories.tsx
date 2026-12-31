@@ -9,11 +9,15 @@ import { Drawer } from '../components/drawer';
 import { EmptyState } from '../components/empty-state';
 import { Field } from '../components/field';
 import { Input } from '../components/input';
+import { NumberField } from '../components/number-field';
+import { PasswordField } from '../components/password-field';
 import { Progress } from '../components/progress';
 import { Radio, RadioGroup } from '../components/radio';
 import { Select } from '../components/select';
+import { Slider } from '../components/slider';
 import { Switch } from '../components/switch';
 import { Tabs } from '../components/tabs';
+import { Textarea } from '../components/textarea';
 import { Toast } from '../components/toast';
 import {
   BellIcon,
@@ -24,6 +28,7 @@ import {
   EllipsisIcon,
   LinkIcon,
   ListFilterIcon,
+  MinusIcon,
   PlusIcon,
   ReceiptTextIcon,
   SearchIcon,
@@ -423,6 +428,109 @@ function FormScreen() {
 }
 
 export const Form: Story = { render: () => <FormScreen /> };
+
+/**
+ * The entry controls together: each keeps the left edge and the height of a plain input, and
+ * what a field cannot say in its box (a count, a unit, the ends of a scale) sits beside it as text.
+ */
+function GroupFormScreen() {
+  const [intro, setIntro] = useState('매주 토요일 아침에 가까운 산을 올라요.');
+  const limit = 100;
+  return (
+    <div className="screen">
+      <header className="screen-head">
+        <IconButton label="닫기">
+          <XIcon />
+        </IconButton>
+        <h1>모임 만들기</h1>
+      </header>
+      <main className="screen-body">
+        <form className="screen-form">
+          <Field.Root>
+            <Field.Label>모임 이름{required}</Field.Label>
+            <Input.Root required defaultValue="주말 등산 모임" />
+          </Field.Root>
+          <Field.Root invalid={intro.length > limit}>
+            <Field.Label>소개</Field.Label>
+            <Textarea.Root
+              value={intro}
+              onValueChange={setIntro}
+              placeholder="어떤 모임인지 알려 주세요"
+            />
+            <div className="screen-help">
+              <Field.Description>모임 화면 맨 위에 보여요.</Field.Description>
+              <span className="screen-count" data-over={intro.length > limit ? '' : undefined}>
+                <span className="screen-hidden">글자 수 </span>
+                {intro.length}/{limit}
+              </span>
+            </div>
+          </Field.Root>
+          <Field.Root>
+            <div className="screen-setting">
+              <div className="screen-row-main">
+                <Field.Label className="screen-row-label">인원</Field.Label>
+                <span className="screen-row-meta">나 포함</span>
+              </div>
+              <NumberField.Root className="screen-people-count" defaultValue={4} min={2} max={30}>
+                <NumberField.Group>
+                  <NumberField.Decrement aria-label="한 명 빼기">
+                    <MinusIcon />
+                  </NumberField.Decrement>
+                  <NumberField.Input />
+                  <span className="screen-unit" aria-hidden>
+                    명
+                  </span>
+                  <NumberField.Increment aria-label="한 명 더하기">
+                    <PlusIcon />
+                  </NumberField.Increment>
+                </NumberField.Group>
+              </NumberField.Root>
+            </div>
+            <Field.Description>2명부터 30명까지 만들 수 있어요.</Field.Description>
+          </Field.Root>
+          <Field.Root>
+            <Field.Label>입장 암호</Field.Label>
+            <PasswordField.Root>
+              <PasswordField.Group>
+                <PasswordField.Input autoComplete="new-password" defaultValue="moim2026" />
+                <PasswordField.Toggle
+                  render={(props, state) => (
+                    <button {...props} aria-label={state.revealed ? '암호 가리기' : '암호 보기'} />
+                  )}
+                >
+                  <PasswordField.ToggleIndicator match="on" />
+                  <PasswordField.ToggleIndicator match="off" />
+                </PasswordField.Toggle>
+              </PasswordField.Group>
+            </PasswordField.Root>
+            <Field.Description>초대받은 사람만 들어올 수 있어요.</Field.Description>
+          </Field.Root>
+          <Field.Root>
+            <Slider.Root defaultValue={3} min={1} max={7}>
+              <Field.Label>마감 알림</Field.Label>
+              <Slider.Value>{(_, [days]) => `${days}일 전`}</Slider.Value>
+              <Slider.Control>
+                <Slider.Track>
+                  <Slider.Indicator />
+                  <Slider.Thumb />
+                </Slider.Track>
+              </Slider.Control>
+              <div className="screen-scale">
+                <span>1일 전</span>
+                <span>7일 전</span>
+              </div>
+            </Slider.Root>
+          </Field.Root>
+        </form>
+      </main>
+      <footer className="screen-foot screen-actions">
+        <Button.Root size="lg">모임 만들기</Button.Root>
+      </footer>
+    </div>
+  );
+}
+
+export const GroupForm: Story = { render: () => <GroupFormScreen /> };
 
 /**
  * Before anything is sent, a sheet comes up from the bottom with what will be sent. The main

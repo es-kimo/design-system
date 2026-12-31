@@ -1,0 +1,121 @@
+@layer ds.components {
+  .ds-number-field {
+    --ds-number-field-height: var(--ds-size-control-md);
+    /* `100%` fills a form column; by default the box is as wide as its parts. */
+    --ds-number-field-width: fit-content;
+    /* Room for the value between the two buttons. */
+    --ds-number-field-input-width: var(--ds-space-16);
+    /* Space left around the buttons, measured from the outer edge of the box. */
+    --ds-number-field-inset: var(--ds-space-1-5);
+    --ds-number-field-radius: var(--ds-radius-md);
+    --ds-number-field-button-radius: var(--ds-radius-sm);
+    /* 16px and up: iOS zooms the page when a smaller input takes focus. */
+    --ds-number-field-font-size: var(--ds-font-size-lg);
+    --ds-number-field-icon-size: var(--ds-size-icon-md);
+
+    &[data-size="sm"] {
+      --ds-number-field-height: var(--ds-size-control-sm);
+      --ds-number-field-input-width: var(--ds-space-12);
+      --ds-number-field-font-size: var(--ds-font-size-sm);
+      --ds-number-field-icon-size: var(--ds-size-icon-sm);
+    }
+
+    &[data-size="lg"] {
+      --ds-number-field-height: var(--ds-size-control-lg);
+    }
+  }
+
+  .ds-number-field-scrub-area {
+    cursor: ew-resize;
+  }
+
+  .ds-number-field-group {
+    display: flex;
+    align-items: center;
+    width: var(--ds-number-field-width);
+    height: var(--ds-number-field-height);
+    padding-inline: calc(var(--ds-number-field-inset) - 1px);
+    border-radius: var(--ds-number-field-radius);
+    font-size: var(--ds-number-field-font-size);
+  }
+
+  /* The group is the box; the input is only the number in it. */
+  .ds-number-field-input {
+    flex: 1;
+    box-sizing: border-box;
+    width: var(--ds-number-field-input-width);
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--ds-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: inherit;
+    text-align: center;
+
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+  }
+
+  /* The frame is a line and the buttons are faces: the same face as a soft neutral button. */
+  .ds-number-field-button {
+    --_size: calc(var(--ds-number-field-height) - 2 * var(--ds-number-field-inset));
+
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--_size);
+    height: var(--_size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--ds-number-field-button-radius);
+    background-color: var(--ds-color-neutral-subtle);
+    color: var(--ds-color-neutral-fg);
+    font-size: var(--ds-number-field-icon-size);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: background-color, color, scale;
+    transition-duration: var(--ds-duration-fast);
+    transition-timing-function: var(--ds-easing-out);
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        background-color: var(--ds-color-neutral-subtle-hover);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      background-color: var(--ds-color-neutral-subtle-hover);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:active:not([data-disabled]) {
+        scale: 0.97;
+      }
+    }
+
+    /* At the minimum or the maximum only that side fades: the face stays, the icon dims. */
+    &[data-disabled] {
+      color: var(--ds-color-fg-disabled);
+      cursor: not-allowed;
+    }
+
+    /* The whole field disabled is one muted box. */
+    .ds-number-field-group[data-disabled] > & {
+      background-color: transparent;
+    }
+  }
+}

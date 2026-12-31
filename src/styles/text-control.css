@@ -5,7 +5,9 @@
 @layer ds.components {
   .ds-input,
   .ds-textarea,
-  .ds-select-trigger {
+  .ds-select-trigger,
+  .ds-password-field-group,
+  .ds-number-field-group {
     --_ring: var(--ds-color-border-focus);
     --_halo: var(--ds-color-accent-subtle-hover);
 
@@ -25,8 +27,12 @@
       opacity: 1;
     }
 
-    /* The outline replaces the border; the halo around it is decoration on top of that. */
-    &:focus-visible {
+    /*
+     * The outline replaces the border; the halo around it is decoration on top of that.
+     * A group takes them for the input inside it, and leaves its buttons their own ring.
+     */
+    &:focus-visible,
+    &:has(> input:focus-visible) {
       outline: 2px solid var(--_ring);
       outline-offset: -1px;
       box-shadow: 0 0 0 var(--ds-space-1) var(--_halo);
