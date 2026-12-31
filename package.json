@@ -28,7 +28,7 @@
     "generate": "node scripts/generate.ts",
     "prepare": "pnpm generate",
     "dev": "pnpm generate && storybook dev -p 6006",
-    "build": "pnpm generate && vite build && tsc -p tsconfig.build.json",
+    "build": "pnpm generate && vite build && tsc -p tsconfig.build.json && node scripts/types.ts",
     "build:storybook": "pnpm generate && storybook build",
     "test": "pnpm generate && vitest run",
     "test:update": "pnpm generate && vitest run --update",
@@ -43,6 +43,10 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
