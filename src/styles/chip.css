@@ -13,7 +13,7 @@
     --ds-chip-max-width: calc(var(--ds-space-16) * 3 + var(--ds-space-6) + var(--ds-space-1));
     /* The X is a circle of this size. A narrow screen may widen it up to the chip's height. */
     --ds-chip-remove-size: var(--ds-space-6);
-    --ds-chip-icon-size: var(--ds-size-icon-sm);
+    --ds-chip-icon-size: var(--ds-font-size-sm);
     --ds-chip-avatar-size: var(--ds-space-6);
 
     display: inline-flex;
