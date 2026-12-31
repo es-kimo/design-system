@@ -1,0 +1,160 @@
+/*
+ * One set of links, two shapes. Which one is shown is the usage's call (`orientation`), so there
+ * is no breakpoint in here.
+ */
+@layer ds.components {
+  .ds-nav {
+    --ds-nav-width: 15rem;
+    --ds-nav-padding-block: var(--ds-space-2);
+    --ds-nav-padding-inline: var(--ds-space-2);
+    --ds-nav-item-height: var(--ds-size-control-lg);
+    --ds-nav-item-padding: var(--ds-space-3);
+    --ds-nav-item-radius: var(--ds-radius-md);
+    --ds-nav-item-gap: var(--ds-space-1);
+    --ds-nav-icon-size: var(--ds-size-icon-lg);
+    --ds-nav-font-size: var(--ds-font-size-2xs);
+
+    box-sizing: border-box;
+    padding: var(--ds-nav-padding-block) var(--ds-nav-padding-inline);
+    color: var(--ds-color-fg-muted);
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--ds-nav-font-size);
+    line-height: var(--ds-font-leading-normal);
+
+    /* The tab bar: a line above, every tab the same width. */
+    &[data-orientation="horizontal"] {
+      border-top: 1px solid var(--ds-color-border-subtle);
+    }
+
+    /* The left navigation: as tall as its parent, a line at its inner edge. */
+    &[data-orientation="vertical"] {
+      --ds-nav-padding-block: var(--ds-space-8);
+      --ds-nav-padding-inline: var(--ds-space-3);
+      --ds-nav-item-height: calc(var(--ds-size-control-sm) + var(--ds-space-2));
+      --ds-nav-item-gap: var(--ds-space-3);
+      --ds-nav-font-size: var(--ds-font-size-md);
+
+      flex: none;
+      width: var(--ds-nav-width);
+      height: 100%;
+      overflow-y: auto;
+      border-inline-end: 1px solid var(--ds-color-border-subtle);
+    }
+  }
+
+  .ds-nav-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    [data-orientation="horizontal"] > & {
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+    }
+
+    [data-orientation="vertical"] > & {
+      gap: var(--ds-space-0-5);
+    }
+  }
+
+  .ds-nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-nav-item-gap);
+    box-sizing: border-box;
+    height: var(--ds-nav-item-height);
+    border-radius: var(--ds-nav-item-radius);
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--ds-duration-fast) var(--ds-easing-out),
+      color var(--ds-duration-fast) var(--ds-easing-out);
+
+    & > .ds-icon {
+      flex: none;
+      font-size: var(--ds-nav-icon-size);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+
+    /* A tab: the icon over its name. The current one is told by its color alone, without a face. */
+    [data-orientation="horizontal"] & {
+      flex-direction: column;
+      justify-content: center;
+      color: var(--ds-color-fg-subtle);
+      font-weight: var(--ds-font-weight-medium);
+      text-align: center;
+
+      &[aria-current="page"] {
+        color: var(--ds-color-accent-fg);
+        font-weight: var(--ds-font-weight-semibold);
+      }
+    }
+
+    /* A row: the icon, the name, and a count pushed to the far end. */
+    [data-orientation="vertical"] & {
+      padding-inline: var(--ds-nav-item-padding);
+
+      & > .ds-icon {
+        color: var(--ds-color-fg-subtle);
+      }
+
+      & > .ds-badge {
+        margin-inline-start: auto;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--ds-color-bg-subtle);
+        }
+      }
+
+      &:active {
+        background-color: var(--ds-color-bg-muted);
+      }
+
+      &[aria-current="page"] {
+        background-color: var(--ds-color-accent-subtle);
+        color: var(--ds-color-accent-fg);
+        font-weight: var(--ds-font-weight-semibold);
+
+        & > .ds-icon {
+          color: inherit;
+        }
+      }
+    }
+  }
+
+  .ds-nav-title {
+    display: flex;
+    align-items: center;
+    height: var(--ds-size-control-sm);
+    margin-bottom: var(--ds-space-4);
+    padding-inline: var(--ds-nav-item-padding);
+    color: var(--ds-color-fg-default);
+    font-size: var(--ds-font-size-2xl);
+    font-weight: var(--ds-font-weight-bold);
+    line-height: var(--ds-font-leading-snug);
+    letter-spacing: var(--ds-font-tracking-tight);
+  }
+
+  /* `fg.subtle` holds its contrast on the canvas only, which is where a nav sits. */
+  .ds-nav-label {
+    padding: var(--ds-space-4) var(--ds-nav-item-padding) var(--ds-space-1);
+    color: var(--ds-color-fg-subtle);
+    font-size: var(--ds-font-size-2xs);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-nav-link {
+      transition-duration: 0s;
+    }
+  }
+}

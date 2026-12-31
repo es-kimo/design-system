@@ -1,0 +1,253 @@
+/*
+ * A sheet arrives from the edge it belongs to, and the way it arrives says where it will go back
+ * to. The edge is Base UI's `swipeDirection`: from the bottom (`down`, the default), from a side
+ * at full height (`right`, `left`), or from the top (`up`).
+ */
+@layer ds.components {
+  .ds-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: var(--ds-color-overlay);
+    /* Fades with the drag, so letting go half way never snaps the dimming. */
+    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+    transition: opacity var(--ds-duration-slow) var(--ds-easing-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+    }
+
+    &[data-swiping] {
+      transition-duration: 0s;
+    }
+  }
+
+  .ds-sheet-viewport {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ds-sheet-popup {
+    /* The width of the sheet: as wide as this and never wider than the screen. */
+    --ds-sheet-size: 32rem;
+    --ds-sheet-padding: var(--ds-space-4);
+    --ds-sheet-radius: var(--ds-radius-xl);
+    --ds-sheet-handle-width: calc(var(--ds-space-8) + var(--ds-space-1));
+
+    /* Extends past the edge so dragging the sheet away from it never shows what is behind. */
+    --_bleed: var(--ds-space-12);
+    --_handle: var(--ds-space-1);
+    /* The popup pads its content itself, until a body takes over (see below). */
+    --_inset: var(--ds-sheet-padding);
+    /* The room above the title when there is a head; the grabber already leaves it at the bottom. */
+    --_head-top: 0px;
+
+    box-sizing: border-box;
+    width: min(var(--ds-sheet-size), 100%);
+    max-height: calc(100dvh - var(--ds-size-control-lg) + var(--_bleed));
+    margin-bottom: calc(-1 * var(--_bleed));
+    padding: 0 var(--_inset) calc(var(--_inset) + env(safe-area-inset-bottom, 0px) + var(--_bleed));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0 solid var(--ds-color-border-default);
+    border-width: 1px 1px 0;
+    border-radius: var(--ds-sheet-radius) var(--ds-sheet-radius) 0 0;
+    outline: 0;
+    background-color: var(--ds-color-bg-surface);
+    box-shadow: var(--ds-shadow-lg);
+    color: var(--ds-color-fg-default);
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--ds-font-size-md);
+    line-height: var(--ds-font-leading-normal);
+    word-break: keep-all;
+    translate: 0 var(--drawer-swipe-movement-y, 0);
+    transition: translate var(--ds-duration-slow) var(--ds-easing-out);
+
+    /* The grabber: it shows the sheet can be pulled away. Side sheets have a close button instead. */
+    &::before,
+    &[data-swipe-direction="up"]::after {
+      content: "";
+      display: block;
+      flex: none;
+      width: var(--ds-sheet-handle-width);
+      height: var(--_handle);
+      margin: var(--ds-space-3) auto var(--ds-space-4);
+      border-radius: var(--ds-radius-full);
+      background-color: var(--ds-color-neutral-border);
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      translate: 0 calc(100% - var(--_bleed));
+    }
+
+    &[data-swipe-direction="up"] {
+      --_head-top: var(--ds-sheet-padding);
+
+      align-self: flex-start;
+      margin-block: calc(-1 * var(--_bleed)) 0;
+      padding: calc(var(--_inset) + env(safe-area-inset-top, 0px) + var(--_bleed)) var(--_inset) 0;
+      border-width: 0 1px 1px;
+      border-radius: 0 0 var(--ds-sheet-radius) var(--ds-sheet-radius);
+
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        margin-block: var(--ds-space-4) var(--ds-space-3);
+      }
+
+      &[data-starting-style],
+      &[data-ending-style] {
+        translate: 0 calc(-100% + var(--_bleed));
+      }
+    }
+
+    /* From a side: the whole height of the screen, rounded only where it faces the screen. */
+    &:is([data-swipe-direction="right"], [data-swipe-direction="left"]) {
+      --ds-sheet-size: 27.5rem;
+      --ds-sheet-padding: var(--ds-space-6);
+      --_head-top: var(--ds-space-5);
+
+      align-self: stretch;
+      width: calc(min(var(--ds-sheet-size), 100%) + var(--_bleed));
+      max-height: none;
+      margin-bottom: 0;
+      translate: var(--drawer-swipe-movement-x, 0) 0;
+
+      &::before {
+        content: none;
+      }
+    }
+
+    &[data-swipe-direction="right"] {
+      margin-left: auto;
+      margin-right: calc(-1 * var(--_bleed));
+      padding: var(--_inset) calc(var(--_inset) + var(--_bleed))
+        calc(var(--_inset) + env(safe-area-inset-bottom, 0px)) var(--_inset);
+      border-width: 0 0 0 1px;
+      border-radius: var(--ds-sheet-radius) 0 0 var(--ds-sheet-radius);
+
+      &[data-starting-style],
+      &[data-ending-style] {
+        translate: calc(100% - var(--_bleed)) 0;
+      }
+    }
+
+    &[data-swipe-direction="left"] {
+      margin-right: auto;
+      margin-left: calc(-1 * var(--_bleed));
+      padding: var(--_inset) var(--_inset) calc(var(--_inset) + env(safe-area-inset-bottom, 0px))
+        calc(var(--_inset) + var(--_bleed));
+      border-width: 0 1px 0 0;
+      border-radius: 0 var(--ds-sheet-radius) var(--ds-sheet-radius) 0;
+
+      &[data-starting-style],
+      &[data-ending-style] {
+        translate: calc(-100% + var(--_bleed)) 0;
+      }
+    }
+
+    /*
+     * Head, body, foot: with a body inside, the popup stops scrolling and padding. The head and
+     * the foot stay where they are and only the body moves.
+     */
+    &:has(> .ds-sheet-body, > .ds-sheet-content > .ds-sheet-body) {
+      --_inset: 0px;
+
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    &[data-swiping] {
+      transition-duration: 0s;
+      user-select: none;
+    }
+
+    /* Focus lands on the sheet itself when it opens from the keyboard. */
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: -2px;
+    }
+  }
+
+  .ds-sheet-content:has(> .ds-sheet-body) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .ds-sheet-header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--ds-space-2);
+    /* The close button is a face of its own, so it stands closer to the edge than the text. */
+    padding: var(--_head-top) calc(var(--ds-sheet-padding) - var(--ds-space-2)) var(--ds-space-4)
+      var(--ds-sheet-padding);
+
+    & > .ds-sheet-title {
+      min-width: 0;
+    }
+
+    /* The close button: at the far end, whatever stands between it and the title. */
+    & > :last-child:not(:only-child) {
+      --ds-button-icon-size: var(--ds-size-icon-md);
+
+      flex: none;
+      margin-inline-start: auto;
+    }
+  }
+
+  .ds-sheet-body {
+    flex: 1;
+    min-height: 0;
+    padding: 0 var(--ds-sheet-padding) var(--ds-sheet-padding);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .ds-sheet-footer {
+    display: flex;
+    flex: none;
+    gap: var(--ds-space-2);
+    padding: var(--ds-space-4) var(--ds-sheet-padding) var(--ds-sheet-padding);
+    border-top: 1px solid var(--ds-color-border-subtle);
+
+    & > * {
+      flex: 1;
+    }
+
+    & > [data-variant="solid"]:not(:only-child) {
+      flex: 2;
+    }
+  }
+
+  .ds-sheet-title {
+    margin: 0;
+    font-size: var(--ds-font-size-2xl);
+    font-weight: var(--ds-font-weight-bold);
+    line-height: var(--ds-font-leading-snug);
+    letter-spacing: var(--ds-font-tracking-tight);
+  }
+
+  .ds-sheet-description {
+    margin: var(--ds-space-1) 0 0;
+    color: var(--ds-color-fg-muted);
+    font-size: var(--ds-font-size-sm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-sheet-backdrop,
+    .ds-sheet-popup {
+      transition-duration: 0s;
+    }
+  }
+}

@@ -9,7 +9,6 @@ import { Badge } from '../components/badge';
 import { Button } from '../components/button';
 import { Checkbox, CheckboxGroup } from '../components/checkbox';
 import { Combobox } from '../components/combobox';
-import { Drawer } from '../components/drawer';
 import { EmptyState } from '../components/empty-state';
 import { Field } from '../components/field';
 import { Fieldset as FieldGroup } from '../components/fieldset';
@@ -24,6 +23,7 @@ import { Progress } from '../components/progress';
 import { Radio, RadioGroup } from '../components/radio';
 import { Select } from '../components/select';
 import { Separator } from '../components/separator';
+import { Sheet } from '../components/sheet';
 import { Skeleton } from '../components/skeleton';
 import { Slider } from '../components/slider';
 import { Switch } from '../components/switch';
@@ -50,7 +50,7 @@ import {
   UsersIcon,
   XIcon,
 } from '../icons';
-import { BottomNav, IconButton, Nudge, photo, Toasts } from './parts';
+import { BottomNav, IconButton, Nudge, photo, Tell, Toasts, useTelling } from './parts';
 import './screens.css';
 
 /**
@@ -773,14 +773,14 @@ function ConfirmSheet() {
   // Agreeing is the first thing to do here, so that is where the sheet opens.
   const agree = useRef<HTMLElement>(null);
   return (
-    <Drawer.Root defaultOpen>
-      <Drawer.Portal>
-        <Drawer.Backdrop />
-        <Drawer.Viewport>
-          <Drawer.Popup initialFocus={agree}>
-            <Drawer.Content>
-              <Drawer.Title>이대로 보낼까요?</Drawer.Title>
-              <Drawer.Description>보낸 뒤에도 마감 전까지는 고칠 수 있어요.</Drawer.Description>
+    <Sheet.Root defaultOpen>
+      <Sheet.Portal>
+        <Sheet.Backdrop />
+        <Sheet.Viewport>
+          <Sheet.Popup initialFocus={agree}>
+            <Sheet.Content>
+              <Sheet.Title>이대로 보낼까요?</Sheet.Title>
+              <Sheet.Description>보낸 뒤에도 마감 전까지는 고칠 수 있어요.</Sheet.Description>
               <dl className="screen-receipt screen-sheet-receipt">
                 <dt>모임</dt>
                 <dd>주말 등산 모임</dd>
@@ -807,18 +807,18 @@ function ConfirmSheet() {
                 </span>
               </label>
               <div className="screen-actions">
-                <Drawer.Close render={<Button.Root variant="soft" tone="neutral" size="lg" />}>
+                <Sheet.Close render={<Button.Root variant="soft" tone="neutral" size="lg" />}>
                   고치기
-                </Drawer.Close>
-                <Drawer.Close render={<Button.Root size="lg" disabled={!agreed} />}>
+                </Sheet.Close>
+                <Sheet.Close render={<Button.Root size="lg" disabled={!agreed} />}>
                   {agreed ? '보내기' : '동의하면 보낼 수 있어요'}
-                </Drawer.Close>
+                </Sheet.Close>
               </div>
-            </Drawer.Content>
-          </Drawer.Popup>
-        </Drawer.Viewport>
-      </Drawer.Portal>
-    </Drawer.Root>
+            </Sheet.Content>
+          </Sheet.Popup>
+        </Sheet.Viewport>
+      </Sheet.Portal>
+    </Sheet.Root>
   );
 }
 
@@ -1431,7 +1431,6 @@ const paid = [
   { name: '정유나', short: '유나', note: '12월 29일', widths: ['44%', '22%'] },
 ];
 type Member = (typeof unsent)[number];
-type Step = 'idle' | 'busy' | 'done';
 const skeletonWidth = (value: string) => ({ '--ds-skeleton-width': value }) as React.CSSProperties;
 
 /**
@@ -1478,21 +1477,10 @@ function MemberRow({
  */
 function MembersScreen({ loading = false }: { loading?: boolean }) {
   const { add } = Toast.useToastManager();
-  const [told, setTold] = useState<Record<string, Step>>({});
-  const [all, setAll] = useState<Step>('idle');
-  const step = (name: string) => (all === 'idle' ? (told[name] ?? 'idle') : all);
-  const everyone = unsent.every(({ name }) => step(name) === 'done');
-  const tell = (name: string) => {
-    setTold((now) => ({ ...now, [name]: 'busy' }));
-    setTimeout(() => setTold((now) => ({ ...now, [name]: 'done' })), 900);
-  };
-  const tellAll = () => {
-    setAll('busy');
-    setTimeout(() => {
-      setAll('done');
-      add({ title: '두 명에게 알렸어요.' });
-    }, 900);
-  };
+  const { all, step, everyone, tell, tellAll } = useTelling(
+    unsent.map(({ name }) => name),
+    () => add({ title: '두 명에게 알렸어요.' }),
+  );
   return (
     <div className="screen">
       <header className="screen-head">
@@ -1531,21 +1519,7 @@ function MembersScreen({ loading = false }: { loading?: boolean }) {
         <div className="screen-list">
           {unsent.map((member) => (
             <MemberRow key={member.name} member={member} loading={loading}>
-              {loading ? null : step(member.name) === 'done' ? (
-                <span className="screen-done" role="status">
-                  <CheckIcon />
-                  알렸어요
-                </span>
-              ) : (
-                <Button.Root
-                  variant="soft"
-                  size="sm"
-                  loading={step(member.name) === 'busy'}
-                  onClick={() => tell(member.name)}
-                >
-                  알려주기
-                </Button.Root>
-              )}
+              {loading ? null : <Tell step={step(member.name)} onTell={() => tell(member.name)} />}
             </MemberRow>
           ))}
         </div>
