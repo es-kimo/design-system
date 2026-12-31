@@ -1016,3 +1016,19 @@
 
   margin-block: var(--ds-space-4);
 }
+
+/* The keyboard covers half of a narrow screen: four suggestions, not six. */
+.screen-suggestions {
+  --ds-autocomplete-list-max-height: calc(
+    4 *
+    var(--ds-list-item-height) +
+    2 *
+    var(--ds-list-padding) +
+    2px
+  );
+}
+
+/* What was picked follows its button closely: they are one thing. */
+.screen-files {
+  margin-top: calc(-1 * var(--ds-space-3));
+}

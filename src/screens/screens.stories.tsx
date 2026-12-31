@@ -4,6 +4,7 @@ import type * as React from 'react';
 import { type ReactNode, useId, useRef, useState } from 'react';
 import { Accordion } from '../components/accordion';
 import { AlertDialog } from '../components/alert-dialog';
+import { Autocomplete } from '../components/autocomplete';
 import { Avatar } from '../components/avatar';
 import { Badge } from '../components/badge';
 import { Button } from '../components/button';
@@ -13,6 +14,7 @@ import { Combobox } from '../components/combobox';
 import { EmptyState } from '../components/empty-state';
 import { Field } from '../components/field';
 import { Fieldset as FieldGroup } from '../components/fieldset';
+import { FileUpload } from '../components/file-upload';
 import { Input } from '../components/input';
 import { Menu } from '../components/menu';
 import { NumberField } from '../components/number-field';
@@ -50,6 +52,7 @@ import {
   SearchIcon,
   SendIcon,
   Trash2Icon,
+  UploadIcon,
   UsersIcon,
   XIcon,
 } from '../icons';
@@ -58,6 +61,7 @@ import {
   chosenDay,
   IconButton,
   Month,
+  matched,
   Nudge,
   photo,
   shortDate,
@@ -1812,3 +1816,223 @@ function DeadlineScreen() {
 }
 
 export const Deadline: Story = { render: () => <DeadlineScreen /> };
+
+const groupNames = [
+  '주말 등산 모임',
+  '주말 풋살',
+  '주말 독서 모임',
+  '12월 독서 모임',
+  '팀 점심',
+  '집들이 선물',
+];
+
+/**
+ * A name is written, not picked: the list only offers what was used before, and closes without
+ * a word when nothing matches. On a narrow screen it shows four rows, above the keyboard.
+ */
+function GroupNameScreen() {
+  const [name, setName] = useState('');
+  const label = useId();
+  const trigger = useId();
+  return (
+    <div className="screen">
+      <header className="screen-head">
+        <IconButton label="닫기">
+          <XIcon />
+        </IconButton>
+        <h1>새 정산</h1>
+      </header>
+      <main className="screen-body">
+        <form className="screen-form">
+          <Field.Root>
+            <Field.Label>모임 이름{required}</Field.Label>
+            <Autocomplete.Root items={groupNames} value={name} onValueChange={setName}>
+              <Autocomplete.InputGroup>
+                <Autocomplete.Input aria-required placeholder="예: 주말 등산 모임" />
+                <Autocomplete.Clear aria-label="지우기">
+                  <XIcon />
+                </Autocomplete.Clear>
+              </Autocomplete.InputGroup>
+              <Autocomplete.Portal>
+                <Autocomplete.Positioner sideOffset={4}>
+                  <Autocomplete.Popup className="screen-suggestions">
+                    <Autocomplete.List>
+                      {(item: string) => (
+                        <Autocomplete.Item key={item} value={item}>
+                          {matched(item, name.trim())}
+                        </Autocomplete.Item>
+                      )}
+                    </Autocomplete.List>
+                  </Autocomplete.Popup>
+                </Autocomplete.Positioner>
+              </Autocomplete.Portal>
+            </Autocomplete.Root>
+            <Field.Description>정산을 받는 사람에게 보여요.</Field.Description>
+          </Field.Root>
+          <Field.Root>
+            <Field.Label>전체 금액{required}</Field.Label>
+            <Input.Group>
+              <Input.Root
+                className="screen-digits"
+                aria-required
+                inputMode="numeric"
+                placeholder="0"
+              />
+              <Input.Suffix>원</Input.Suffix>
+            </Input.Group>
+          </Field.Root>
+          <Field.Root>
+            <Field.Label id={label} nativeLabel={false} render={<div />}>
+              마감일
+            </Field.Label>
+            <Calendar.Trigger id={trigger} aria-labelledby={`${label} ${trigger}`} placeholder>
+              날짜 고르기
+              <CalendarIcon />
+            </Calendar.Trigger>
+          </Field.Root>
+        </form>
+      </main>
+      <footer className="screen-foot screen-actions">
+        <Button.Root size="lg">다음</Button.Root>
+      </footer>
+    </div>
+  );
+}
+
+export const GroupName: Story = {
+  render: () => <GroupNameScreen />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(canvas.getByRole('combobox', { name: /모임 이름/ }), '주말');
+  },
+};
+
+interface Receipt {
+  name: string;
+  status: 'uploading' | 'done' | 'error';
+  size: string;
+  percent: number;
+}
+
+const receipts: Receipt[] = [
+  { name: '등산 입장권.jpg', status: 'done', size: '1.2MB', percent: 100 },
+  { name: '점심 영수증.jpg', status: 'uploading', size: '2.4MB', percent: 60 },
+  { name: '주차 영수증.png', status: 'error', size: '0.8MB', percent: 0 },
+];
+const receiptLimit = 3;
+
+/**
+ * A narrow screen has one button in place of the box. Every row says where its own file is; a
+ * failed one is sent again from its row, and the screen moves on once nothing is on its way.
+ */
+function ReceiptsScreen() {
+  const [files, setFiles] = useState(receipts);
+  const change = (name: string, next: Partial<Receipt>) =>
+    setFiles((now) => now.map((file) => (file.name === name ? { ...file, ...next } : file)));
+  // Sending is the usage's job; here a timer stands in for the network.
+  const send = (name: string) => {
+    change(name, { status: 'uploading', percent: 0 });
+    for (const percent of [30, 60, 90]) setTimeout(() => change(name, { percent }), percent * 10);
+    setTimeout(() => change(name, { status: 'done', percent: 100 }), 1200);
+  };
+  const full = files.length >= receiptLimit;
+  const sending = files.some(({ status }) => status === 'uploading');
+  return (
+    <div className="screen">
+      <header className="screen-head">
+        <IconButton label="뒤로">
+          <ChevronLeftIcon />
+        </IconButton>
+        <h1>영수증</h1>
+      </header>
+      <main className="screen-body">
+        <div className="screen-form">
+          <Field.Root>
+            <Field.Label>영수증 사진 (선택)</Field.Label>
+            <FileUpload.Root
+              accept="image/jpeg,image/png"
+              multiple
+              maxFiles={receiptLimit}
+              count={files.length}
+              maxSize={5e6}
+              disabled={full}
+              onFilesAccepted={(accepted) => {
+                const added = accepted.map((file) => ({
+                  name: file.name,
+                  status: 'uploading' as const,
+                  size: `${(file.size / 1e6).toFixed(1)}MB`,
+                  percent: 0,
+                }));
+                setFiles((now) => [...now, ...added]);
+                for (const { name } of added) send(name);
+              }}
+            >
+              <FileUpload.Trigger render={<Button.Root variant="soft" tone="neutral" />}>
+                {full ? (
+                  `${receiptLimit}장까지 올릴 수 있어요`
+                ) : (
+                  <>
+                    <UploadIcon />
+                    영수증 사진 고르기
+                  </>
+                )}
+              </FileUpload.Trigger>
+            </FileUpload.Root>
+            <Field.Description>JPG, PNG · 한 장에 5MB까지 · {receiptLimit}장까지</Field.Description>
+          </Field.Root>
+          <FileUpload.List aria-label="올린 사진" className="screen-files">
+            {files.map((file) => (
+              <FileUpload.Item key={file.name} status={file.status}>
+                <FileUpload.ItemMedia>
+                  <ReceiptTextIcon />
+                </FileUpload.ItemMedia>
+                <FileUpload.ItemName>{file.name}</FileUpload.ItemName>
+                <FileUpload.ItemMeta>
+                  {file.status === 'done' && file.size}
+                  {file.status === 'uploading' && (
+                    <>
+                      <Progress.Root
+                        size="sm"
+                        value={file.percent}
+                        aria-label={`${file.name} 올리는 중`}
+                      >
+                        <Progress.Track>
+                          <Progress.Indicator />
+                        </Progress.Track>
+                      </Progress.Root>
+                      {file.percent}%
+                    </>
+                  )}
+                  {file.status === 'error' && '올리지 못했어요.'}
+                </FileUpload.ItemMeta>
+                {file.status === 'error' && (
+                  <Button.Root
+                    variant="soft"
+                    tone="neutral"
+                    size="sm"
+                    onClick={() => send(file.name)}
+                  >
+                    다시 올리기
+                  </Button.Root>
+                )}
+                <FileUpload.ItemRemove
+                  aria-label={`${file.name} 지우기`}
+                  onClick={() => setFiles((now) => now.filter((other) => other !== file))}
+                >
+                  <XIcon />
+                </FileUpload.ItemRemove>
+              </FileUpload.Item>
+            ))}
+          </FileUpload.List>
+        </div>
+      </main>
+      <footer className="screen-foot screen-actions">
+        {/* A button that cannot be pressed says why. */}
+        <Button.Root size="lg" disabled={sending}>
+          {sending ? '사진을 다 올리면 넘어갈 수 있어요' : '다음'}
+        </Button.Root>
+      </footer>
+    </div>
+  );
+}
+
+export const Receipts: Story = { render: () => <ReceiptsScreen /> };
