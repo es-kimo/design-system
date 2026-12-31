@@ -1,4 +1,7 @@
-/* The rows and what goes in them are in `styles/list.css`, shared with Select, Menu and Combobox. */
+/*
+ * The rows and what goes in them are in `styles/list.css`, shared with Select, Menu and Combobox.
+ * The trigger's surface, border, hover, focus, invalid and disabled are in `styles/text-control.css`.
+ */
 @layer ds.components {
   .ds-listbox-list {
     /* A row with a face in it (an `Avatar`), and one with a line of description under its name. */
@@ -44,13 +47,9 @@
     }
   }
 
-  .ds-listbox-item-text {
-    display: flex;
-    flex-direction: column;
-  }
-
   /* One quiet line under the name: who this is, or why the row cannot be chosen. */
   .ds-listbox-item-description {
+    display: block;
     color: var(--ds-color-fg-subtle);
     font-size: var(--ds-font-size-xs);
     font-weight: var(--ds-font-weight-regular);
@@ -70,6 +69,57 @@
     font-weight: var(--ds-font-weight-semibold);
     line-height: var(--ds-font-leading-tight);
     word-break: keep-all;
+  }
+
+  /* The control that opens a list in a sheet: the box of a `Select.Trigger`, the chevron at its end. */
+  .ds-listbox-trigger {
+    --ds-listbox-trigger-height: var(--ds-size-control-md);
+    --ds-listbox-trigger-padding: calc(var(--ds-space-3) + var(--ds-space-0-5));
+    --ds-listbox-trigger-gap: var(--ds-space-2);
+    --ds-listbox-trigger-radius: var(--ds-radius-md);
+    --ds-listbox-trigger-font-size: var(--ds-font-size-lg);
+    --ds-listbox-trigger-icon-size: var(--ds-size-icon-md);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ds-listbox-trigger-gap);
+    height: var(--ds-listbox-trigger-height);
+    margin: 0;
+    padding: 0 var(--ds-listbox-trigger-padding);
+    border-radius: var(--ds-listbox-trigger-radius);
+    font-size: var(--ds-listbox-trigger-font-size);
+    line-height: var(--ds-font-leading-tight);
+    text-align: start;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    &[data-size="sm"] {
+      --ds-listbox-trigger-height: var(--ds-size-control-sm);
+      --ds-listbox-trigger-font-size: var(--ds-font-size-sm);
+      --ds-listbox-trigger-icon-size: var(--ds-size-icon-sm);
+    }
+
+    &[data-size="lg"] {
+      --ds-listbox-trigger-height: var(--ds-size-control-lg);
+      --ds-listbox-trigger-padding: var(--ds-space-4);
+    }
+
+    &[data-placeholder]:not([data-disabled]) {
+      color: var(--ds-color-fg-subtle);
+    }
+
+    & > .ds-icon {
+      flex: none;
+      color: var(--ds-color-fg-muted);
+      font-size: var(--ds-listbox-trigger-icon-size);
+    }
+
+    &[data-disabled] > .ds-icon {
+      color: inherit;
+    }
   }
 
   .ds-listbox-empty {

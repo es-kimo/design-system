@@ -3,6 +3,7 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { styled } from '../../utils/styled';
 import '../../styles/list.css';
+import '../../styles/text-control.css';
 import './listbox.css';
 
 /**
@@ -54,5 +55,49 @@ export function Empty({ render, ref, ...props }: EmptyProps) {
     render,
     ref,
     props: mergeProps<'div'>({ className: 'ds-listbox-empty' }, props),
+  });
+}
+
+export interface TriggerProps extends useRender.ComponentProps<'button'> {
+  /** @default 'md' */
+  size?: 'sm' | 'md' | 'lg';
+  /** Nothing is chosen yet: the text inside is a hint ("은행 고르기"), not a value. */
+  placeholder?: boolean;
+  /** What was chosen is wrong; say why in the text under the control. */
+  invalid?: boolean;
+}
+
+/**
+ * The control that opens a list held somewhere else, drawn like a `Select.Trigger`: what was
+ * chosen as text, then the chevron. On a narrow screen a `Select` with many rows becomes this
+ * and a `Listbox` in a sheet. It opens nothing itself: hand it to the thing that does
+ * (`<Sheet.Trigger render={<Listbox.Trigger />}>`).
+ */
+export function Trigger({
+  render,
+  ref,
+  size = 'md',
+  placeholder = false,
+  invalid = false,
+  disabled,
+  ...props
+}: TriggerProps) {
+  return useRender({
+    render,
+    ref,
+    defaultTagName: 'button',
+    props: mergeProps<'button'>(
+      {
+        type: 'button',
+        className: 'ds-listbox-trigger',
+        disabled,
+        'aria-invalid': invalid || undefined,
+        'data-size': size,
+        'data-placeholder': placeholder ? '' : undefined,
+        'data-invalid': invalid ? '' : undefined,
+        'data-disabled': disabled ? '' : undefined,
+      } as object,
+      props,
+    ),
   });
 }
