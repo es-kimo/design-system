@@ -4,7 +4,8 @@
  */
 @layer ds.components {
   .ds-input,
-  .ds-textarea {
+  .ds-textarea,
+  .ds-select-trigger {
     --_ring: var(--ds-color-border-focus);
     --_halo: var(--ds-color-accent-subtle-hover);
 

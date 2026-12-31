@@ -22,7 +22,10 @@ for (const module of Object.values(modules)) {
           await Story.run({ globals: { scheme } });
           await document.fonts.ready;
 
-          const { violations } = await axe.run(document.body, {
+          // Base UI's focus guards are focusable and `aria-hidden` on purpose: they hand focus on
+          // the moment they receive it, which axe cannot know (`aria-hidden-focus`).
+          const context = { include: document.body, exclude: '[data-base-ui-focus-guard]' };
+          const { violations } = await axe.run(context, {
             runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'],
           });
           expect(
