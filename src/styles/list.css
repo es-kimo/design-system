@@ -1,11 +1,13 @@
 /*
- * A list that opens from a trigger, and its rows: Select, Menu and Combobox are the same list.
+ * A list that opens from a trigger, and its rows: Select, Menu and Combobox are the same list,
+ * and a Listbox is that list left open on the page.
  * Each component adds only its width and its font size (`--ds-list-font-size`).
  */
 @layer ds.components {
   .ds-select-popup,
   .ds-menu-popup,
-  .ds-combobox-popup {
+  .ds-combobox-popup,
+  .ds-listbox-list {
     --ds-list-padding: var(--ds-space-1);
     --ds-list-radius: var(--ds-radius-lg);
     --ds-list-font-size: var(--ds-font-size-lg);
@@ -16,7 +18,11 @@
     --ds-list-item-radius: var(--ds-radius-md);
     /* Six rows and a half: the row cut in two says there is more below. */
     --ds-list-max-height: calc(6.5 * var(--ds-list-item-height) + 2 * var(--ds-list-padding) + 2px);
+  }
 
+  .ds-select-popup,
+  .ds-menu-popup,
+  .ds-combobox-popup {
     display: flex;
     flex-direction: column;
     max-width: var(--available-width);
@@ -129,6 +135,7 @@
   /* Nothing matched: said in words, in the place of the rows. */
   .ds-select-empty,
   .ds-menu-empty,
+  .ds-listbox-empty,
   .ds-combobox-empty,
   .ds-combobox-status {
     padding: var(--ds-space-3);
@@ -142,7 +149,8 @@
 
   .ds-select-item,
   .ds-menu-item,
-  .ds-combobox-item {
+  .ds-combobox-item,
+  .ds-listbox-item {
     display: flex;
     align-items: center;
     gap: var(--ds-list-item-gap);
@@ -174,17 +182,20 @@
 
   /* The chosen row is told by its weight and the check at its end, never by a face. */
   .ds-select-item[data-selected],
+  .ds-listbox-item[data-selected],
   .ds-combobox-item[data-selected],
   .ds-menu-radio-item[data-checked] {
     font-weight: var(--ds-font-weight-semibold);
   }
 
-  .ds-select-item-text {
+  .ds-select-item-text,
+  .ds-listbox-item-text {
     flex: 1;
     min-width: 0;
   }
 
   .ds-select-item-indicator,
+  .ds-listbox-item-indicator,
   .ds-menu-item-indicator,
   .ds-combobox-item-indicator {
     --ds-icon-stroke: var(--ds-stroke-mark);
@@ -202,6 +213,7 @@
   }
 
   .ds-select-group-label,
+  .ds-listbox-group-label,
   .ds-menu-group-label,
   .ds-combobox-group-label {
     padding: var(--ds-space-2) var(--ds-list-item-padding) var(--ds-space-1);

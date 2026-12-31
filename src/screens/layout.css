@@ -26,9 +26,16 @@
   margin: 0;
 }
 
-/* The navigation's links are the component's to color; every other link reads as its text. */
-:where(.screen a:not(.ds-nav-link)) {
+/*
+ * A plain link reads as its text. A component drawn as a link (a button, a row of the navigation)
+ * keeps the color the component gives it: this file is outside the layers, so `inherit` here
+ * would win over a solid button's white.
+ */
+:where(.screen a:not([class*="ds-"])) {
   color: inherit;
+}
+
+:where(.screen a) {
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 
@@ -1053,7 +1060,7 @@
 }
 
 .pc-history-search {
-  width: 15rem;
+  width: calc(var(--ds-space-16) * 4 - var(--ds-space-4));
 }
 
 .pc-history-count {
@@ -1107,4 +1114,127 @@
 /* What was picked follows its button closely: they are one thing. */
 .screen-files {
   margin-top: calc(-1 * var(--ds-space-3));
+}
+
+/*
+ * A task of several screens: "2/4" at the end of the head, the bar of steps right under it.
+ * The line that closes the head moves below the bar.
+ */
+.screen-head-count {
+  grid-column: 3;
+  justify-self: center;
+  color: var(--ds-color-fg-muted);
+  font-size: var(--ds-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.screen-head:has(+ .screen-steps) {
+  border-bottom: 0;
+}
+
+.screen-steps {
+  flex: none;
+  padding: 0 var(--ds-space-4) var(--ds-space-3);
+  border-bottom: 1px solid var(--ds-color-border-subtle);
+}
+
+/* A label with a note at the far end of its line: what the figure under it comes to for each. */
+.screen-label-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+
+  & > :last-child {
+    color: var(--ds-color-fg-muted);
+    font-size: var(--ds-font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/*
+ * What was picked, on a narrow screen: one line of chips that is pushed sideways and runs to
+ * both edges of the screen. The X is as tall as the chip, for a thumb.
+ */
+.screen-chips {
+  --ds-chip-remove-size: var(--ds-space-8);
+
+  display: flex;
+  gap: var(--ds-space-2);
+  margin-inline: calc(-1 * var(--ds-space-4));
+  padding: var(--ds-space-2) var(--ds-space-4) var(--ds-space-0-5);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* A list to choose from, laid on the screen: the face of a row reaches past its text. */
+.screen-listbox {
+  padding: 0 var(--ds-space-1) var(--ds-space-3);
+}
+
+/*
+ * The same list in the body of a sheet. The ring is drawn inside the list, where the scrolling
+ * body cannot cut it, and the rows keep the list's own padding inside it, as in a Select. The
+ * text of a row still starts where the title does. A sheet without a foot leaves under its last
+ * row the room a foot leaves under its button, and the room scrolls with the list.
+ */
+.screen-sheet-listbox {
+  --ds-list-item-padding: var(--ds-space-2);
+  margin-inline: calc(-1 * var(--ds-space-3));
+  margin-bottom: var(--ds-space-4);
+  padding: var(--ds-list-padding);
+  border-radius: var(--ds-list-radius);
+  outline-offset: -2px;
+}
+
+/* Beside the name in a row: which of these is the user ("나"). */
+.screen-row-note {
+  color: var(--ds-color-fg-subtle);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-regular);
+}
+
+/* The periods used most, above the calendar of a sheet. */
+.screen-sheet-presets {
+  margin-top: var(--ds-space-4);
+}
+
+/* In a line of tools a trigger for a period is as wide as what it says. */
+.pc-history .ds-calendar-trigger {
+  width: auto;
+}
+
+/* The conditions in force, under the tools: chips that wrap, and a text link to drop them all. */
+.pc-chips {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-bottom: var(--ds-space-3);
+
+  & .screen-link {
+    min-height: var(--ds-space-8);
+    margin-inline-start: var(--ds-space-1);
+  }
+}
+
+/* A popover for a period: the periods used most at the left, a line, then two months. */
+.pc-period {
+  display: flex;
+  gap: var(--ds-space-3);
+}
+
+.pc-period-presets {
+  flex: none;
+  box-sizing: content-box;
+  width: calc(var(--ds-space-16) * 2 + var(--ds-space-10));
+  padding-inline-end: var(--ds-space-3);
+  border-inline-end: 1px solid var(--ds-color-border-subtle);
+  border-radius: 0;
+}
+
+/* The steps of a task on a wide screen: under the name of the screen, above the form. */
+.pc-steps {
+  margin-bottom: var(--ds-space-6);
 }

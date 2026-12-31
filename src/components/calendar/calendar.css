@@ -10,6 +10,8 @@
     --ds-calendar-font-size: var(--ds-font-size-md);
     --ds-calendar-heading-font-size: var(--ds-font-size-lg);
     --ds-calendar-icon-size: var(--ds-size-icon-md);
+    /* Between two months that stand side by side. */
+    --ds-calendar-months-gap: var(--ds-space-5);
 
     --_columns: repeat(7, var(--ds-calendar-cell-size));
 
@@ -27,6 +29,12 @@
 
       width: auto;
     }
+
+    /* Two months: their headers in one line, their grids in the next. */
+    &[data-months] {
+      grid-template-columns: repeat(2, auto);
+      column-gap: var(--ds-calendar-months-gap);
+    }
   }
 
   .ds-calendar-header {
@@ -43,6 +51,26 @@
     font-size: var(--ds-calendar-heading-font-size);
     font-weight: var(--ds-font-weight-semibold);
     font-variant-numeric: tabular-nums;
+  }
+
+  /*
+   * Side by side, each name is centered over its month and the buttons go to the outer ends.
+   * A header without a button at one end keeps that room, so the name stays in the middle.
+   */
+  .ds-calendar[data-months] > .ds-calendar-header {
+    padding-inline-start: 0;
+
+    & > .ds-calendar-heading {
+      text-align: center;
+    }
+
+    &:not(:has(> .ds-calendar-nav-button:first-child)) {
+      padding-inline-start: var(--ds-calendar-header-height);
+    }
+
+    &:not(:has(> .ds-calendar-nav-button:last-child)) {
+      padding-inline-end: var(--ds-calendar-header-height);
+    }
   }
 
   /* An icon button of the header: the same face as a ghost neutral `Button`, sm. */
@@ -194,6 +222,92 @@
       @media (forced-colors: active) {
         outline: 2px solid Highlight;
         outline-offset: -2px;
+      }
+    }
+
+    /*
+     * A range. Color is only at its two ends: between them runs a tinted band as tall as the
+     * cells, unbroken from week to week, and under each end only on the side that faces the other.
+     */
+    &[data-in-range] {
+      --_band: var(--ds-color-accent-subtle);
+    }
+
+    /* Only the start is chosen: a grey band up to the day pointed at shows what a press would take. */
+    &[data-range-preview] {
+      --_band: var(--ds-color-bg-subtle);
+    }
+
+    &:is([data-in-range], [data-range-preview]):not([data-selected]) {
+      border-radius: 0;
+
+      &,
+      &:hover {
+        background-color: var(--_band);
+      }
+    }
+
+    /* The day pointed at closes the grey band with its own round face. */
+    &[data-range-preview="end"]:not([data-selected]) {
+      border-start-end-radius: var(--ds-calendar-radius);
+      border-end-end-radius: var(--ds-calendar-radius);
+    }
+
+    /* An end: the cell carries its half of the band, and the filled face is drawn over it. */
+    &[data-selected]:is([data-range-start], [data-range-end]) {
+      isolation: isolate;
+      border-radius: 0;
+
+      &,
+      &:active {
+        background-color: transparent;
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: var(--ds-calendar-radius);
+        background-color: var(--ds-color-accent-solid);
+        transition: background-color var(--ds-duration-fast) var(--ds-easing-out);
+      }
+
+      &:active::before {
+        background-color: var(--ds-color-accent-solid-active);
+      }
+
+      /* The ring follows the round face, not the square cell under it. */
+      &:focus-visible {
+        outline: 0;
+
+        &::before {
+          outline: 2px solid var(--ds-color-border-focus);
+          outline-offset: 2px;
+        }
+      }
+
+      @media (forced-colors: active) {
+        &::before {
+          outline: 2px solid Highlight;
+          outline-offset: -2px;
+        }
+      }
+    }
+
+    &[data-range-start]:is([data-in-range], [data-range-preview]) {
+      background-image: linear-gradient(to right, transparent 50%, var(--_band) 50%);
+
+      &:dir(rtl) {
+        background-image: linear-gradient(to left, transparent 50%, var(--_band) 50%);
+      }
+    }
+
+    &[data-range-end][data-in-range] {
+      background-image: linear-gradient(to left, transparent 50%, var(--_band) 50%);
+
+      &:dir(rtl) {
+        background-image: linear-gradient(to right, transparent 50%, var(--_band) 50%);
       }
     }
 

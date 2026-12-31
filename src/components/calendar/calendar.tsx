@@ -6,6 +6,7 @@ import {
   addDays,
   addMonths,
   clamp,
+  type DateRange,
   localToday,
   monthOf,
   sameDayIn,
@@ -15,10 +16,29 @@ import {
 } from './dates';
 import './calendar.css';
 
+export { Input, type InputProps, type InputValueDetails } from './calendar-input';
+export {
+  countDays,
+  type DateRange,
+  type FormatRangeOptions,
+  formatRange,
+  parseTyped,
+  type TypedDate,
+} from './dates';
+
 interface CalendarContext {
   value: string | null;
+  /** Set in range mode: the two ends, either of which may still be missing. */
+  range: DateRange | null;
+  /** While only the start is chosen: the day pointed at, up to which the range is previewed. */
+  preview: string | null;
+  setPreview(day: string | null): void;
   select(day: string): void;
+  /** The first month on screen. */
   month: string;
+  /** How many months are on screen, side by side. */
+  months: number;
+  disabled(day: string): boolean;
   /** Shows another month. With `focus`, that day also takes the keyboard. */
   show(month: string, focus?: string): void;
   /** The one day that Tab reaches; the arrow keys move from it. */
@@ -51,12 +71,7 @@ function useControlled<T>(controlled: T | undefined, initial: T, onChange?: (val
   return [value, set] as const;
 }
 
-export interface RootProps extends Omit<useRender.ComponentProps<'div'>, 'defaultValue'> {
-  /** The chosen day as `YYYY-MM-DD`, or `null` for none. */
-  value?: string | null;
-  defaultValue?: string | null;
-  /** Called on every press of a day, the chosen one included: a picker closes on it. */
-  onValueChange?: (value: string) => void;
+interface SharedRootProps extends Omit<useRender.ComponentProps<'div'>, 'defaultValue'> {
   /** The first and the last day that can be chosen, as `YYYY-MM-DD`. */
   min?: string;
   max?: string;
@@ -64,6 +79,12 @@ export interface RootProps extends Omit<useRender.ComponentProps<'div'>, 'defaul
   month?: string;
   defaultMonth?: string;
   onMonthChange?: (month: string) => void;
+  /**
+   * How many months are on screen: `month` is the first, and each `Header`, `Heading` and `Grid`
+   * says which one it draws with `offset`. Two stand side by side.
+   * @default 1
+   */
+  months?: number;
   /** The day marked as today, as `YYYY-MM-DD`. Set it where the clock must not decide (tests). */
   today?: string;
   /**
@@ -76,46 +97,123 @@ export interface RootProps extends Omit<useRender.ComponentProps<'div'>, 'defaul
   locale?: string;
 }
 
+export interface SingleRootProps extends SharedRootProps {
+  /** One day. @default 'single' */
+  mode?: 'single';
+  /** The chosen day as `YYYY-MM-DD`, or `null` for none. */
+  value?: string | null;
+  defaultValue?: string | null;
+  /** Called on every press of a day, the chosen one included: a picker closes on it. */
+  onValueChange?: (value: string) => void;
+}
+
+export interface RangeRootProps extends SharedRootProps {
+  /**
+   * Two days: the first press is the start and the second the end. A press before the start is
+   * a new start, and so is a press once both are chosen.
+   */
+  mode: 'range';
+  value?: DateRange;
+  defaultValue?: DateRange;
+  /** Called on every press. `end` is `null` until the second one: a picker closes when it is not. */
+  onValueChange?: (value: DateRange) => void;
+  /**
+   * The most days a range may cover. Once the start is chosen, the days past it cannot be
+   * chosen; say why beside the calendar ("한 번에 1년까지 볼 수 있어요.").
+   */
+  maxDays?: number;
+}
+
+export type Mode = 'single' | 'range';
+
+/** `RootProps` is one day's; `RootProps<'range'>` is a range's. */
+export type RootProps<M extends Mode = 'single'> = M extends 'range'
+  ? RangeRootProps
+  : SingleRootProps;
+
+/** Both shapes at once, for the inside of `Root` only. */
+interface AnyRootProps extends SharedRootProps {
+  mode?: Mode;
+  value?: string | DateRange | null;
+  defaultValue?: string | DateRange | null;
+  onValueChange?: (value: never) => void;
+  maxDays?: number;
+}
+
+const noRange: DateRange = { start: null, end: null };
+
 /**
- * One month to choose a day from. The calendar is the same wherever it is put: in a `Popover`
- * a press chooses, in a `Sheet` the place that uses it keeps the press until a button confirms.
+ * One month to choose a day from, or two days for a range. The calendar is the same wherever it
+ * is put: in a `Popover` a press chooses, in a `Sheet` the place that uses it keeps the press
+ * until a button confirms.
  */
-export function Root({
-  render,
-  ref,
-  value: valueProp,
-  defaultValue = null,
-  onValueChange,
-  min,
-  max,
-  month: monthProp,
-  defaultMonth,
-  onMonthChange,
-  today: todayProp,
-  fill = false,
-  locale = 'ko-KR',
-  ...props
-}: RootProps) {
+export function Root(allProps: SingleRootProps | RangeRootProps) {
+  const {
+    render,
+    ref,
+    mode = 'single',
+    value: valueProp,
+    defaultValue,
+    onValueChange,
+    min,
+    max,
+    month: monthProp,
+    defaultMonth,
+    onMonthChange,
+    months = 1,
+    today: todayProp,
+    fill = false,
+    locale = 'ko-KR',
+    maxDays,
+    ...props
+  } = allProps as AnyRootProps;
+  const ranged = mode === 'range';
   const [today] = React.useState(localToday);
-  const [value, setValue] = useControlled<string | null>(valueProp, defaultValue, (next) => {
-    if (next !== null) onValueChange?.(next);
-  });
-  const start = clamp(value ?? todayProp ?? today, min, max);
+  const [single, setSingle] = useControlled<string | null>(
+    ranged ? undefined : (valueProp as string | null | undefined),
+    ranged ? null : ((defaultValue as string | null | undefined) ?? null),
+    (next) => {
+      if (next !== null) (onValueChange as SingleRootProps['onValueChange'])?.(next);
+    },
+  );
+  const [rangeValue, setRange] = useControlled<DateRange>(
+    ranged ? (valueProp as DateRange | undefined) : undefined,
+    ranged ? ((defaultValue as DateRange | undefined) ?? noRange) : noRange,
+    onValueChange as RangeRootProps['onValueChange'],
+  );
+  const value = ranged ? null : single;
+  const range = ranged ? rangeValue : null;
+  const [preview, setPreview] = React.useState<string | null>(null);
+
+  const start = clamp(value ?? range?.start ?? todayProp ?? today, min, max);
   const [month, setMonth] = useControlled(monthProp, defaultMonth ?? monthOf(start), onMonthChange);
+  const last = addMonths(month, months - 1);
   const [activeDay, setActive] = React.useState(start);
-  // Tab always finds a day of the month on screen, whoever turned the page.
+  // Tab always finds a day of a month on screen, whoever turned the page.
   const active =
-    monthOf(activeDay) === month ? activeDay : clamp(sameDayIn(month, activeDay), min, max);
+    monthOf(activeDay) >= month && monthOf(activeDay) <= last
+      ? activeDay
+      : clamp(sameDayIn(month, activeDay), min, max);
   const pendingFocus = React.useRef<string | null>(null);
   const headingId = React.useId();
+  // While the end is being chosen, the days past the longest range allowed are out of reach.
+  const limit =
+    range?.start && !range.end && maxDays ? addDays(range.start, maxDays - 1) : undefined;
 
   const context: CalendarContext = {
     value,
+    range,
+    preview: range?.start && !range.end ? preview : null,
+    setPreview,
     select(day) {
       setActive(day);
-      setValue(day);
+      if (!range) setSingle(day);
+      else if (!range.start || range.end || day < range.start) setRange({ start: day, end: null });
+      else setRange({ start: range.start, end: day });
     },
     month,
+    months,
+    disabled: (day) => Boolean((min && day < min) || (max && day > max) || (limit && day > limit)),
     show(next, focus) {
       if (focus) {
         pendingFocus.current = focus;
@@ -137,7 +235,12 @@ export function Root({
     render,
     ref,
     props: mergeProps<'div'>(
-      { className: 'ds-calendar', 'data-fill': fill ? '' : undefined } as object,
+      {
+        className: 'ds-calendar',
+        'data-fill': fill ? '' : undefined,
+        'data-mode': mode,
+        'data-months': months > 1 ? months : undefined,
+      } as object,
       props,
     ),
   });
@@ -146,7 +249,10 @@ export function Root({
 
 export type HeaderProps = useRender.ComponentProps<'div'>;
 
-/** The name of the month at the start, the two buttons that turn the page at the end. */
+/**
+ * The name of the month at the start, the two buttons that turn the page at the end. With two
+ * months each has a header of its own: "이전 달" before the first name, "다음 달" after the last.
+ */
 export function Header({ render, ref, ...props }: HeaderProps) {
   return useRender({
     render,
@@ -155,11 +261,15 @@ export function Header({ render, ref, ...props }: HeaderProps) {
   });
 }
 
-export type HeadingProps = useRender.ComponentProps<'div'>;
+export interface HeadingProps extends useRender.ComponentProps<'div'> {
+  /** Which of the months on screen this names: 0 is the first. @default 0 */
+  offset?: number;
+}
 
 /** "2026년 12월". It names the grid, and says the new month aloud when the page turns. */
-export function Heading({ render, ref, children, ...props }: HeadingProps) {
-  const { month, locale, headingId } = useCalendar('Heading');
+export function Heading({ render, ref, offset = 0, children, ...props }: HeadingProps) {
+  const { month: first, locale, headingId } = useCalendar('Heading');
+  const month = addMonths(first, offset);
   const text = React.useMemo(
     () =>
       new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', timeZone: 'UTC' }).format(
@@ -172,7 +282,7 @@ export function Heading({ render, ref, children, ...props }: HeadingProps) {
     ref,
     props: mergeProps<'div'>(
       {
-        id: headingId,
+        id: `${headingId}-${offset}`,
         className: 'ds-calendar-heading',
         'aria-live': 'polite',
         'aria-atomic': true,
@@ -191,11 +301,13 @@ function useNavButton(
   label: string,
   { render, ref, ...props }: NavButtonProps,
 ) {
-  const { month, show, min, max } = useCalendar(part);
+  const { month, months, show, min, max } = useCalendar(part);
   const target = addMonths(month, step);
   // Nothing to choose on the other side of the limit, so there is nowhere to turn to.
   const disabled =
-    step < 0 ? Boolean(min && target < monthOf(min)) : Boolean(max && target > monthOf(max));
+    step < 0
+      ? Boolean(min && target < monthOf(min))
+      : Boolean(max && addMonths(target, months - 1) > monthOf(max));
   return useRender({
     render,
     ref,
@@ -229,6 +341,8 @@ const sunday = '2023-01-01';
 const weekdays = Array.from({ length: 7 }, (_, index) => index);
 
 export interface GridProps extends Omit<useRender.ComponentProps<'div'>, 'children'> {
+  /** Which of the months on screen this draws: 0 is the first. @default 0 */
+  offset?: number;
   /**
    * The weeks of the month on screen, each a list of days as `YYYY-MM-DD`. Without it the grid
    * draws itself: a `Row` of `Weekday`s, then a `Row` of `Day`s for every week.
@@ -240,13 +354,28 @@ export interface GridProps extends Omit<useRender.ComponentProps<'div'>, 'childr
  * The days, moved through with the keys of a date grid: arrows by day and by week, Home and End
  * to the ends of the week, PageUp and PageDown by month (with Shift, by year).
  */
-export function Grid({ render, ref, children, ...props }: GridProps) {
-  const { month, show, setActive, min, max, headingId, pendingFocus } = useCalendar('Grid');
+export function Grid({ render, ref, offset = 0, children, ...props }: GridProps) {
+  const {
+    month: first,
+    months,
+    show,
+    setActive,
+    setPreview,
+    min,
+    max,
+    headingId,
+    pendingFocus,
+  } = useCalendar('Grid');
+  const month = addMonths(first, offset);
+  const last = addMonths(first, months - 1);
   const weeks = React.useMemo(() => weeksOf(month), [month]);
   const gridRef = React.useRef<HTMLDivElement>(null);
 
+  // The day may be in the month beside this one.
   const focusDay = (day: string) =>
-    gridRef.current?.querySelector<HTMLElement>(`[data-day="${day}"]`)?.focus();
+    (gridRef.current?.closest('.ds-calendar') ?? gridRef.current)
+      ?.querySelector<HTMLElement>(`[data-day="${day}"]`)
+      ?.focus();
 
   // A key that turned the page: the day it was going to is on screen only now.
   React.useEffect(() => {
@@ -275,11 +404,12 @@ export function Grid({ render, ref, children, ...props }: GridProps) {
     event.preventDefault();
     // Focus never leaves the days that can be chosen.
     const to = clamp(move(), min, max);
-    if (monthOf(to) === month) {
+    if (monthOf(to) >= first && monthOf(to) <= last) {
       setActive(to);
       focusDay(to);
     } else {
-      show(monthOf(to), to);
+      // Past the last month the page turns just far enough to bring the day in at the end.
+      show(monthOf(to) > last ? addMonths(monthOf(to), 1 - months) : monthOf(to), to);
     }
   }
 
@@ -290,8 +420,13 @@ export function Grid({ render, ref, children, ...props }: GridProps) {
       {
         role: 'grid',
         className: 'ds-calendar-grid',
-        'aria-labelledby': headingId,
+        'aria-labelledby': `${headingId}-${offset}`,
         onKeyDown,
+        // The preview of a range ends where the pointer or the keyboard left the days.
+        onPointerLeave: () => setPreview(null),
+        onBlur: (event: React.FocusEvent<HTMLDivElement>) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setPreview(null);
+        },
         children: children ? (
           children(weeks)
         ) : (
@@ -376,13 +511,40 @@ export interface DayProps extends useRender.ComponentProps<'button'> {
   date: string;
 }
 
-/** A day to press. Its name is the whole date with the day of the week, and ", 오늘" on today. */
+/**
+ * A day to press. Its name is the whole date with the day of the week, and ", 오늘" on today.
+ * In a range the two ends say so too (", 시작", ", 끝").
+ */
 export function Day({ render, ref, date, children, ...props }: DayProps) {
-  const { value, select, active, setActive, today, min, max, locale } = useCalendar('Day');
-  const selected = date === value;
+  const {
+    value,
+    range,
+    preview,
+    setPreview,
+    select,
+    active,
+    setActive,
+    today,
+    disabled: isDisabled,
+    locale,
+  } = useCalendar('Day');
+  const isStart = date === range?.start;
+  const isEnd = date === range?.end;
+  const between = Boolean(
+    range?.start &&
+      range.end &&
+      range.start !== range.end &&
+      date >= range.start &&
+      date <= range.end,
+  );
+  const previewed = Boolean(
+    range?.start && preview && preview > range.start && date >= range.start && date <= preview,
+  );
+  const selected = date === value || isStart || isEnd;
   const isToday = date === today;
-  const disabled = Boolean((min && date < min) || (max && date > max));
+  const disabled = isDisabled(date);
   const label = React.useMemo(() => dayName(locale, date), [locale, date]);
+  const name = [label, isToday && '오늘', isStart && '시작', isEnd && '끝'].filter(Boolean);
   return useRender({
     render,
     ref,
@@ -392,18 +554,29 @@ export function Day({ render, ref, date, children, ...props }: DayProps) {
         type: 'button',
         role: 'gridcell',
         className: 'ds-calendar-day',
-        'aria-label': isToday ? `${label}, 오늘` : label,
-        'aria-selected': selected,
+        'aria-label': name.join(', '),
+        'aria-selected': selected || between,
         'aria-current': isToday ? 'date' : undefined,
         tabIndex: date === active ? 0 : -1,
         disabled,
         'data-day': date,
         'data-weekday': weekdayOf(date),
         'data-selected': selected ? '' : undefined,
+        'data-range-start': isStart ? '' : undefined,
+        'data-range-end': isEnd ? '' : undefined,
+        'data-in-range': between ? '' : undefined,
+        'data-range-preview': previewed ? (date === preview ? 'end' : '') : undefined,
         'data-today': isToday ? '' : undefined,
         'data-disabled': disabled ? '' : undefined,
         onClick: () => select(date),
-        onFocus: () => setActive(date),
+        onFocus: () => {
+          setActive(date);
+          if (range) setPreview(date);
+        },
+        // A finger has nothing to point with before it presses, so only a mouse previews.
+        onPointerEnter: (event: React.PointerEvent) => {
+          if (range && event.pointerType === 'mouse') setPreview(date);
+        },
         children: children ?? Number(date.slice(8)),
       } as object,
       props,
@@ -414,7 +587,7 @@ export function Day({ render, ref, date, children, ...props }: DayProps) {
 export interface TriggerProps extends useRender.ComponentProps<'button'> {
   /** @default 'md' */
   size?: 'sm' | 'md' | 'lg';
-  /** Nothing is chosen yet: the text inside is a hint ("날짜 고르기"), not a value. */
+  /** Nothing is chosen yet: the text inside is a hint ("날짜 고르기", "기간 고르기"), not a value. */
   placeholder?: boolean;
   /** The chosen day is wrong; say why in the text under the control. */
   invalid?: boolean;
@@ -422,7 +595,8 @@ export interface TriggerProps extends useRender.ComponentProps<'button'> {
 
 /**
  * The control that opens a calendar, drawn like a `Select.Trigger`: the chosen day as text, then
- * the calendar icon. It opens nothing itself: hand it to the thing that does
+ * the calendar icon. A range is written with `formatRange` ("2026년 12월 1일 ~ 12월 24일"). It
+ * opens nothing itself: hand it to the thing that does
  * (`<Popover.Trigger render={<Calendar.Trigger />}>`, or a `Sheet.Trigger`).
  */
 export function Trigger({

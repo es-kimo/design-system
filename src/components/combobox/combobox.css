@@ -10,6 +10,7 @@
     --ds-combobox-font-size: var(--ds-font-size-lg);
     --ds-combobox-icon-size: var(--ds-size-icon-md);
     --ds-combobox-chip-height: var(--ds-space-8);
+    --ds-combobox-chip-font-size: var(--ds-font-size-sm);
     --ds-combobox-chip-gap: var(--ds-space-1-5);
 
     /* What the box leaves around a row of chips so that one row is exactly its own height. */
@@ -27,7 +28,8 @@
       --ds-combobox-height: var(--ds-size-control-sm);
       --ds-combobox-font-size: var(--ds-font-size-sm);
       --ds-combobox-icon-size: var(--ds-size-icon-sm);
-      --ds-combobox-chip-height: var(--ds-space-6);
+      --ds-combobox-chip-height: calc(var(--ds-space-6) + var(--ds-space-1));
+      --ds-combobox-chip-font-size: var(--ds-font-size-xs);
     }
 
     &[data-size="lg"] {
@@ -105,43 +107,18 @@
     }
   }
 
+  /* The pill and its X are in `styles/chip.css`, the same as a `Chip`. The box only sizes them. */
   .ds-combobox-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--ds-space-0-5);
-    box-sizing: border-box;
-    height: var(--ds-combobox-chip-height);
-    padding-inline: var(--ds-space-3) var(--ds-space-1);
-    border-radius: var(--ds-radius-full);
+    --ds-chip-height: var(--ds-combobox-chip-height);
+    --ds-chip-font-size: var(--ds-combobox-chip-font-size);
+
     outline: 0;
-    background-color: var(--ds-color-bg-subtle);
-    color: var(--ds-color-fg-default);
-    font-size: var(--ds-font-size-sm);
-    font-weight: var(--ds-font-weight-medium);
-    line-height: var(--ds-font-leading-tight);
-    white-space: nowrap;
-    cursor: default;
 
     &:focus-visible,
     &[data-highlighted] {
       outline: 2px solid var(--ds-color-border-focus);
       outline-offset: 1px;
     }
-
-    &[data-disabled] {
-      background-color: transparent;
-      color: var(--ds-color-fg-disabled);
-    }
-  }
-
-  .ds-combobox-chip-remove {
-    --_size: calc(var(--ds-combobox-chip-height) - var(--ds-space-2));
-    /* It already sits on a grey face, so it answers one step darker. */
-    --_hover: var(--ds-color-bg-muted);
-
-    border-radius: var(--ds-radius-full);
-    color: var(--ds-color-fg-muted);
-    font-size: var(--ds-size-icon-sm);
   }
 
   .ds-combobox-backdrop {

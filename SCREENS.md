@@ -91,11 +91,17 @@
 | `date.narrow` | narrow | form | must | 좁은 화면의 달력은 아래 시트(칸 높이 44)에 담고, 발의 버튼("12월 24일로 정하기")을 눌러야 정해져요. |  | `.screen-sheet-calendar` `Calendar.Root fill` `Sheet.Popup` `--ds-calendar-cell-size` |
 | `date.look` | both | form | must | 일요일부터, 주말에 색 없이, 이번 달 날짜만 보여요. 오늘은 굵은 숫자와 점, 고른 날은 강조색 면이에요. |  | `Calendar.Grid` |
 | `date.words` | both | form | must | 고른 날은 요일까지 써요("2026년 12월 24일 (목)"). 트리거는 Select와 같은 상자에 달력 아이콘이에요. |  | `Calendar.Trigger` |
+| `date.range` | both | list · form | must | 기간은 두 번 눌러 골라요. 첫 번째가 시작, 두 번째가 끝이고 시작보다 앞을 누르면 그날이 새 시작이에요. 강조색 면은 시작과 끝 두 칸뿐이고 사이는 옅은 띠예요. | 사이가 띠라서 날짜가 그대로 읽혀요. | `Calendar.Root mode="range"` `Calendar.Day` `accent.solid` `accent.subtle` |
+| `date.range.words` | both | list · form | must | 트리거는 "2026년 12월 1일 ~ 12월 24일"처럼 쓰고(같은 해면 뒤의 해를 생략), 고른 기간 옆에 며칠인지 말해요("12월 8일 ~ 12월 14일 (7일)"). 한도가 있으면 넘기 전에 이유를 말해요. |  | `Calendar.Trigger` `Calendar.formatRange` `Calendar.countDays` `Calendar.Root maxDays` |
+| `date.presets` | both | list | must | 자주 쓰는 기간(이번 달, 지난 달, 최근 3개월, 올해)이 먼저이고, 달력은 "직접 고르기"를 위한 것이에요. | 대부분은 달력을 넘기지 않고 한 번에 골라요. | `Listbox.Root` `ToggleGroup.Root` |
+| `date.range.wide` | wide | list | must | 넓은 화면의 기간은 트리거 아래 팝오버예요. 왼쪽에 자주 쓰는 기간 목록(168), 선, 오른쪽에 두 달(사이 20). 끝 날을 누르거나 목록에서 고르는 즉시 정해지고 닫혀요. 시작만 고른 동안은 가리키는 날까지 회색 띠로 미리 보여요. |  | `.pc-calendar` `.pc-period` `.pc-period-presets` `Popover.Popup` `Listbox.List` `Calendar.Root months={2}` `Calendar.Grid offset={1}` `--ds-calendar-months-gap` `border.subtle` `bg.subtle` |
+| `date.range.narrow` | narrow | list | must | 좁은 화면의 기간은 아래 시트예요. 제목 → 토글 묶음("이번 달 · 지난 달 · 3개월 · 직접") → 한 달(칸 높이 44) → 발의 버튼("12월 1일 ~ 24일 보기") 순서이고, 버튼을 눌러야 정해져요. |  | `.screen-sheet-presets` `.screen-sheet-calendar` `Sheet.Popup` `ToggleGroup.Root` `Calendar.Root fill` `Button.Root size="lg"` |
+| `date.typed` | both | form | must | 가까운 날은 고르고 먼 날(생년월일)은 숫자 여덟 자리로 적어요. 적는 동안 점이 찍히고("2026. 12. 24.") 칸을 떠나면 요일이 붙어요. 칸 끝의 달력 버튼으로 같은 값을 고를 수도 있고, 틀린 날짜는 칸을 떠날 때 우리 말로 말해요("없는 날짜예요."). | 먼 날짜를 찾아 달력을 넘기게 하지 않아요. | `Calendar.Input` `Calendar.parseTyped` `Input.Group` `Input.Action` `Field.Root validate` |
 | `upload.box` | wide | form | must | 끌어다 놓기는 덤이고 상자 전체가 버튼이에요. 점선은 이 상자에만 쓰고, 강조색은 놓을 수 있을 때만 써요. |  | `FileUpload.Root` `FileUpload.Dropzone` |
 | `upload.button` | narrow | form | must | 좁은 화면은 상자 대신 버튼 하나예요. | 손가락으로는 끌어다 놓을 것이 없어요. | `FileUpload.Root` `FileUpload.Trigger` |
 | `upload.hint` | both | form | must | 조건(형식·크기·장수)을 고르기 전에 말해요. 다 찬 버튼은 이유를 말해요("3장까지 올릴 수 있어요"). |  | `FileUpload.Hint` `FileUpload.Trigger` |
 | `upload.rows` | both | form | must | 올린 것은 그 아래 한 줄씩이고, 줄마다 상태를 따로 보여 주며 실패는 그 줄에서 다시 올려요. |  | `.screen-files` `FileUpload.List` `FileUpload.Item` `FileUpload.ItemRemove` |
-| `options.row` | both | form · settings | must | Select·Menu·ContextMenu·Combobox·Autocomplete의 목록은 같은 줄(44)을 써요. 고른 줄은 굵은 글자와 끝의 체크로 알리고, 회색 면은 지금 가리키는 줄에만 깔아요. |  | `Select.Item` `Select.ItemIndicator` `Menu.Item` `ContextMenu.Item` `Combobox.Item` `Autocomplete.Item` |
+| `options.row` | both | form · settings | must | Select·Menu·ContextMenu·Combobox·Autocomplete·Listbox의 목록은 같은 줄(44)을 써요. 고른 줄은 굵은 글자와 끝의 체크로 알리고, 회색 면은 지금 가리키는 줄에만 깔아요. |  | `Select.Item` `Select.ItemIndicator` `Menu.Item` `ContextMenu.Item` `Combobox.Item` `Autocomplete.Item` `Listbox.Item` |
 | `options.disabled` | both | form · settings · detail | must | 못 누르는 줄은 숨기지 않고 이유를 한 줄로 말해요("내일 다시 보낼 수 있어요."). |  | `Menu.Item disabled` |
 | `options.long` | both | form · settings | should | 여섯 줄이 넘으면 마지막 줄을 반쯤 잘라 더 있음을 보여 주고, 일곱 개가 넘는 목록은 Select 대신 Combobox를 써요. |  | `Select.Root` `Combobox.Root` |
 | `menu.flat` | both | list · detail · settings | must | 메뉴는 한 겹만 쓰고, 줄의 이름은 할 일이에요("링크 복사"). |  | `Menu.Root` `Menu.Item` |
@@ -136,6 +142,21 @@
 | `empty` | both | empty | must | 빈 상태는 오류가 아니에요. 이 자리가 무엇을 위한 곳인지 말하고 첫 행동을 옅은 면(soft) 버튼으로 권해요. |  | `.screen-center` `EmptyState.Root` `EmptyState.Actions` `Button.Root variant="soft"` |
 | `settings.instant` | both | settings | must | 설정은 만지는 즉시 바뀌어요. 저장 버튼도 발도 없어요. | 켜고 끄는 일에 한 번 더 누를 것을 두지 않아요. | `.screen-row` `.screen-overline` `Switch.Root` |
 | `settings.rest` | both | settings | must | 드물게 쓰는 것(탈퇴)은 맨 아래 회색 자리에 글자로만 둬요. 누를 수 있는 글자 사이는 세로 선으로 나눠요. |  | `.screen-rest` `.screen-link` `.screen-links` `.pc-rest` `Separator.Root orientation="vertical"` |
+| `chip.use` | both | list · form | must | 칩은 사용자가 고른 것(거르는 조건, 고른 사람)에만 써요. 상태는 Badge, 행동은 Button이에요. 면은 회색 하나이고 ×는 이름이 있는 버튼이에요("받음 지우기"). | 빼거나 켜고 끌 수 있다는 것이 칩의 뜻이에요. | `Chip.Root` `Chip.Label` `Chip.Remove` `Badge.Root` `bg.subtle` |
+| `chip.clear` | both | list · form | must | 칩이 둘 이상이면 끝에 글자 링크 "모두 지우기"를 둬요. 채운 버튼으로 만들지 않아요. |  | `.pc-chips` `.screen-link` `.screen-link-action` |
+| `chip.focus` | both | list · form | must | 칩을 뺀 뒤 포커스는 다음 칩의 ×로, 마지막이면 앞 칩으로 가요. | 키보드로 여럿을 이어서 뺄 수 있어요. | `Chip.Remove` |
+| `chip.layout` | both | list · form | must | 좁은 화면은 한 줄로 두고 옆으로 밀며 ×의 누르는 자리를 칩 높이(32)까지 넓혀요. 넓은 화면은 줄을 바꿔 가며 놓아요. 칩 사이는 8이에요. |  | `.screen-chips` `.pc-chips` `--ds-chip-remove-size` |
+| `chip.toggle` | both | list · form | should | 넷까지는 토글 묶음, 그보다 많거나 줄이 바뀌어도 되는 자리에는 고르는 칩을 써요. 켜진 칩만 옅은 강조색 면이에요. |  | `Chip.Toggle` `ToggleGroup.Root` `accent.subtle` |
+| `listbox.kind` | both | form · list | must | 넷까지는 Radio, 그보다 많거나 줄에 그림·설명이 붙으면 Listbox예요. 사람 줄은 52(아바타 40), 설명이 있는 줄은 60이에요. |  | `Listbox.Root` `Listbox.Item` `Listbox.ItemDescription` `RadioGroup.Root` |
+| `listbox.sheet` | narrow | form | must | 좁은 화면에서 줄이 많은 Select는 트리거와 아래 시트의 몸에 놓은 Listbox가 돼요. 하나 고르기는 누르면 정해지고 시트가 닫혀요. | 작은 목록을 띄우는 것보다 엄지가 닿는 자리에서 넓게 골라요. | `.screen-sheet-listbox` `Listbox.Trigger` `Sheet.Body` `Listbox.List` |
+| `listbox.wide` | wide | form · list | must | 넓은 화면에서는 화면의 한 칸이나 팝오버 안에 그대로 놓고, 누르는 즉시 바뀌어요. |  | `Listbox.List` `Popover.Popup` |
+| `listbox.multiple` | both | form | must | 여럿 고르면 고른 것을 따로 보여 줘요. 목록 위의 칩으로, 또는 발의 버튼에 수로("3명 고르기"). 좁은 화면의 시트에서는 발의 버튼으로 정해요. |  | `.screen-listbox` `.screen-row-note` `Listbox.Root multiple` `Chip.Root` `Sheet.Footer` |
+| `listbox.focus` | both | form · list | must | 목록은 Tab 한 자리예요. 포커스 링은 목록 전체에 두르고 회색 면이 지금 줄을 말해요. 화살표로 옮기고, 글자를 치면 그 글자로 시작하는 줄로 가요. |  | `Listbox.List` `border.focus` |
+| `stepper.count` | both | form · confirm | must | 여러 화면에 걸친 일은 2~5단계로 보여 줘요. 하나면 쓰지 않고 다섯이 넘으면 일을 나눠요. 이름은 짧은 명사예요("금액", "사람", "확인", "보내기"). |  | `Stepper.Root` `Stepper.Step` |
+| `stepper.one` | both | form · confirm | must | 채운 색은 지금 단계 하나예요. 끝난 단계는 옅은 면과 체크, 남은 단계는 회색이에요. Progress는 기다리는 일의 양이고 Stepper는 사용자가 넘기는 단계라서, 결과 화면에는 두지 않아요. |  | `Stepper.Step state="current"` `Progress.Root` `accent.solid` `accent.subtle` |
+| `stepper.back` | both | form · confirm | must | 끝난 단계만 눌러서 돌아가요. 남은 단계는 누를 수 없고, 앞으로는 발의 버튼으로만 가요. | 건너뛴 단계가 생기지 않아요. | `Stepper.Trigger` `Button.Root` |
+| `stepper.narrow` | narrow | form · confirm | must | 좁은 화면은 머리 바로 아래에 막대(높이 4, 칸 사이 4)를 두고 머리 오른쪽에 "2/4"를 써요. 화면 이름이 곧 단계 이름이고, 막대는 "4단계 중 2단계"로 읽혀요. 머리의 선은 막대 아래로 내려가요. |  | `.screen-steps` `.screen-head-count` `.screen-label-line` `Stepper.Root variant="bar"` `--ds-stepper-bar-height` `bg.muted` `border.subtle` |
+| `stepper.wide` | wide | form · confirm | must | 넓은 화면은 화면 이름 아래 · 폼 위(사이 24)에 번호 동그라미(24)와 이름을 가로로 둬요. 단계마다 설명이 필요하면 세로로 놓아요. |  | `.pc-steps` `Stepper.Root orientation="vertical"` `Stepper.Description` `border.default` |
 
 ## 좁은 화면에서 넓은 화면으로
 
@@ -154,6 +175,10 @@
 | 결과: 화면 통째로 | 내용 자리 가운데. 내비게이션은 남아요. |
 | 설정: 구역 제목 아래에 줄 | 왼쪽에 구역 제목, 오른쪽에 줄 |
 | 날짜 고르기: 아래 시트와 발의 버튼 | 트리거 아래 팝오버. 누르면 바로 정해져요. |
+| 기간 고르기: 아래 시트(토글 묶음, 한 달, 발의 버튼) | 트리거 아래 팝오버(기간 목록과 두 달). 누르면 바로 정해져요. |
+| 줄이 많은 Select: 트리거와 아래 시트의 Listbox | Select 그대로, 또는 화면의 한 칸이나 팝오버에 놓은 Listbox |
+| 단계: 머리 아래 막대와 "2/4" | 화면 이름 아래 번호 동그라미와 이름 |
+| 칩: 한 줄, 옆으로 밀어요 | 줄을 바꿔 가며 놓아요 |
 | 접는 자리: 접어 둬요 | 펼쳐 둬요 |
 | 토스트: 아래 가운데, 발 위 | 내용 자리의 아래 가운데 |
 
@@ -176,6 +201,8 @@
 | 폼과 영수증 | 사이 40 · 영수증 320 |
 | 오른쪽 시트 | 440(넓게 쓸 때 560) |
 | 설정 | 구역 제목 200 + 줄 최대 560 |
+| 기간 팝오버 | 기간 목록 168 + 두 달(사이 20) |
+| 단계 | 동그라미 24 · 폼과 사이 24 |
 
 ## 뼈대
 
@@ -888,9 +915,16 @@ export function WideSettings() {
   margin: 0;
 }
 
-/* The navigation's links are the component's to color; every other link reads as its text. */
-:where(.screen a:not(.ds-nav-link)) {
+/*
+ * A plain link reads as its text. A component drawn as a link (a button, a row of the navigation)
+ * keeps the color the component gives it: this file is outside the layers, so `inherit` here
+ * would win over a solid button's white.
+ */
+:where(.screen a:not([class*="ds-"])) {
   color: inherit;
+}
+
+:where(.screen a) {
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 
@@ -1915,7 +1949,7 @@ export function WideSettings() {
 }
 
 .pc-history-search {
-  width: 15rem;
+  width: calc(var(--ds-space-16) * 4 - var(--ds-space-4));
 }
 
 .pc-history-count {
@@ -1969,6 +2003,129 @@ export function WideSettings() {
 /* What was picked follows its button closely: they are one thing. */
 .screen-files {
   margin-top: calc(-1 * var(--ds-space-3));
+}
+
+/*
+ * A task of several screens: "2/4" at the end of the head, the bar of steps right under it.
+ * The line that closes the head moves below the bar.
+ */
+.screen-head-count {
+  grid-column: 3;
+  justify-self: center;
+  color: var(--ds-color-fg-muted);
+  font-size: var(--ds-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.screen-head:has(+ .screen-steps) {
+  border-bottom: 0;
+}
+
+.screen-steps {
+  flex: none;
+  padding: 0 var(--ds-space-4) var(--ds-space-3);
+  border-bottom: 1px solid var(--ds-color-border-subtle);
+}
+
+/* A label with a note at the far end of its line: what the figure under it comes to for each. */
+.screen-label-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+
+  & > :last-child {
+    color: var(--ds-color-fg-muted);
+    font-size: var(--ds-font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/*
+ * What was picked, on a narrow screen: one line of chips that is pushed sideways and runs to
+ * both edges of the screen. The X is as tall as the chip, for a thumb.
+ */
+.screen-chips {
+  --ds-chip-remove-size: var(--ds-space-8);
+
+  display: flex;
+  gap: var(--ds-space-2);
+  margin-inline: calc(-1 * var(--ds-space-4));
+  padding: var(--ds-space-2) var(--ds-space-4) var(--ds-space-0-5);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* A list to choose from, laid on the screen: the face of a row reaches past its text. */
+.screen-listbox {
+  padding: 0 var(--ds-space-1) var(--ds-space-3);
+}
+
+/*
+ * The same list in the body of a sheet. The ring is drawn inside the list, where the scrolling
+ * body cannot cut it, and the rows keep the list's own padding inside it, as in a Select. The
+ * text of a row still starts where the title does. A sheet without a foot leaves under its last
+ * row the room a foot leaves under its button, and the room scrolls with the list.
+ */
+.screen-sheet-listbox {
+  --ds-list-item-padding: var(--ds-space-2);
+  margin-inline: calc(-1 * var(--ds-space-3));
+  margin-bottom: var(--ds-space-4);
+  padding: var(--ds-list-padding);
+  border-radius: var(--ds-list-radius);
+  outline-offset: -2px;
+}
+
+/* Beside the name in a row: which of these is the user ("나"). */
+.screen-row-note {
+  color: var(--ds-color-fg-subtle);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-regular);
+}
+
+/* The periods used most, above the calendar of a sheet. */
+.screen-sheet-presets {
+  margin-top: var(--ds-space-4);
+}
+
+/* In a line of tools a trigger for a period is as wide as what it says. */
+.pc-history .ds-calendar-trigger {
+  width: auto;
+}
+
+/* The conditions in force, under the tools: chips that wrap, and a text link to drop them all. */
+.pc-chips {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-bottom: var(--ds-space-3);
+
+  & .screen-link {
+    min-height: var(--ds-space-8);
+    margin-inline-start: var(--ds-space-1);
+  }
+}
+
+/* A popover for a period: the periods used most at the left, a line, then two months. */
+.pc-period {
+  display: flex;
+  gap: var(--ds-space-3);
+}
+
+.pc-period-presets {
+  flex: none;
+  box-sizing: content-box;
+  width: calc(var(--ds-space-16) * 2 + var(--ds-space-10));
+  padding-inline-end: var(--ds-space-3);
+  border-inline-end: 1px solid var(--ds-color-border-subtle);
+  border-radius: 0;
+}
+
+/* The steps of a task on a wide screen: under the name of the screen, above the form. */
+.pc-steps {
+  margin-bottom: var(--ds-space-6);
 }
 ```
 

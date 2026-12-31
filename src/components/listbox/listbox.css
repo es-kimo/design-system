@@ -1,0 +1,131 @@
+/*
+ * The rows and what goes in them are in `styles/list.css`, shared with Select, Menu and Combobox.
+ * The trigger's surface, border, hover, focus, invalid and disabled are in `styles/text-control.css`.
+ */
+@layer ds.components {
+  .ds-listbox-list {
+    /* A row with a face in it (an `Avatar`), and one with a line of description under its name. */
+    --ds-listbox-avatar-item-height: var(--ds-size-control-lg);
+    --ds-listbox-description-item-height: calc(var(--ds-list-item-height) + var(--ds-space-4));
+
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--ds-list-item-radius);
+    color: var(--ds-color-fg-default);
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--ds-list-font-size);
+    line-height: var(--ds-font-leading-normal);
+    word-break: keep-all;
+
+    &[data-orientation="horizontal"] {
+      flex-direction: row;
+    }
+
+    /* The list is one stop for Tab, so the ring goes around all of it; the grey face says which row. */
+    &:has(:focus-visible) {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  .ds-listbox-item {
+    &:has(> .ds-avatar) {
+      min-height: var(--ds-listbox-avatar-item-height);
+      padding-block: var(--ds-space-1-5);
+    }
+
+    &:has(.ds-listbox-item-description) {
+      min-height: var(--ds-listbox-description-item-height);
+    }
+
+    /* A pointer resting on a row gives it the same face the arrow keys do. */
+    @media (hover: hover) {
+      &:hover:not([data-disabled], :active) {
+        background-color: var(--ds-color-bg-subtle);
+      }
+    }
+  }
+
+  /* One quiet line under the name: who this is, or why the row cannot be chosen. */
+  .ds-listbox-item-description {
+    display: block;
+    color: var(--ds-color-fg-subtle);
+    font-size: var(--ds-font-size-xs);
+    font-weight: var(--ds-font-weight-regular);
+
+    [data-disabled] & {
+      color: inherit;
+    }
+  }
+
+  .ds-listbox-label {
+    display: block;
+    margin-block-end: var(--ds-space-2);
+    color: var(--ds-color-fg-default);
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--ds-font-size-sm);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: var(--ds-font-leading-tight);
+    word-break: keep-all;
+  }
+
+  /* The control that opens a list in a sheet: the box of a `Select.Trigger`, the chevron at its end. */
+  .ds-listbox-trigger {
+    --ds-listbox-trigger-height: var(--ds-size-control-md);
+    --ds-listbox-trigger-padding: calc(var(--ds-space-3) + var(--ds-space-0-5));
+    --ds-listbox-trigger-gap: var(--ds-space-2);
+    --ds-listbox-trigger-radius: var(--ds-radius-md);
+    --ds-listbox-trigger-font-size: var(--ds-font-size-lg);
+    --ds-listbox-trigger-icon-size: var(--ds-size-icon-md);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ds-listbox-trigger-gap);
+    height: var(--ds-listbox-trigger-height);
+    margin: 0;
+    padding: 0 var(--ds-listbox-trigger-padding);
+    border-radius: var(--ds-listbox-trigger-radius);
+    font-size: var(--ds-listbox-trigger-font-size);
+    line-height: var(--ds-font-leading-tight);
+    text-align: start;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    &[data-size="sm"] {
+      --ds-listbox-trigger-height: var(--ds-size-control-sm);
+      --ds-listbox-trigger-font-size: var(--ds-font-size-sm);
+      --ds-listbox-trigger-icon-size: var(--ds-size-icon-sm);
+    }
+
+    &[data-size="lg"] {
+      --ds-listbox-trigger-height: var(--ds-size-control-lg);
+      --ds-listbox-trigger-padding: var(--ds-space-4);
+    }
+
+    &[data-placeholder]:not([data-disabled]) {
+      color: var(--ds-color-fg-subtle);
+    }
+
+    & > .ds-icon {
+      flex: none;
+      color: var(--ds-color-fg-muted);
+      font-size: var(--ds-listbox-trigger-icon-size);
+    }
+
+    &[data-disabled] > .ds-icon {
+      color: inherit;
+    }
+  }
+
+  .ds-listbox-empty {
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    line-height: var(--ds-font-leading-normal);
+    word-break: keep-all;
+  }
+}

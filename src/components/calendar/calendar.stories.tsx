@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { type CSSProperties, useId, useRef, useState } from 'react';
+import { fireEvent } from 'storybook/test';
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '../../icons';
 import { Button } from '../button';
 import { Field } from '../field';
+import { Input } from '../input';
 import { Popover } from '../popover';
 import { Sheet } from '../sheet';
 import { Calendar } from '.';
@@ -213,4 +215,154 @@ function SheetPicker() {
 export const InSheet: Story = {
   parameters: { screenshot: { width: 390, height: 844 } },
   render: () => <SheetPicker />,
+};
+
+function Period({
+  months = 1,
+  ...props
+}: Partial<Calendar.RootProps<'range'>> & { months?: 1 | 2 }) {
+  return (
+    <Calendar.Root mode="range" today={today} months={months} {...props}>
+      {months === 1 ? (
+        <Calendar.Header>
+          <Calendar.Heading />
+          <Calendar.PrevButton>
+            <ChevronLeftIcon />
+          </Calendar.PrevButton>
+          <Calendar.NextButton>
+            <ChevronRightIcon />
+          </Calendar.NextButton>
+        </Calendar.Header>
+      ) : (
+        <>
+          <Calendar.Header>
+            <Calendar.PrevButton>
+              <ChevronLeftIcon />
+            </Calendar.PrevButton>
+            <Calendar.Heading />
+          </Calendar.Header>
+          <Calendar.Header>
+            <Calendar.Heading offset={1} />
+            <Calendar.NextButton>
+              <ChevronRightIcon />
+            </Calendar.NextButton>
+          </Calendar.Header>
+        </>
+      )}
+      <Calendar.Grid />
+      {months === 2 && <Calendar.Grid offset={1} />}
+    </Calendar.Root>
+  );
+}
+
+const picked = { start: '2026-11-24', end: '2026-12-24' };
+
+/**
+ * Color is only at the two ends. With the start alone, the day pointed at (here the 14th, by a
+ * mouse that the story moves) previews the band in grey.
+ */
+export const Range: Story = {
+  parameters: { screenshot: { width: 960, height: 680 } },
+  render: () => (
+    <div style={{ display: 'grid', gap: 24, padding: 16 }}>
+      <div style={{ display: 'flex', alignItems: 'start', gap: 32 }}>
+        <div>
+          <p style={caption}>Start, preview</p>
+          <Period
+            aria-label="기간, 시작만"
+            defaultMonth="2026-12"
+            defaultValue={{ start: '2026-12-08', end: null }}
+          />
+        </div>
+        <div>
+          <p style={caption}>Start and end</p>
+          <Period aria-label="기간" defaultValue={{ start: '2026-12-08', end: '2026-12-24' }} />
+        </div>
+        <div style={{ display: 'grid', gap: 12, width: 288 }}>
+          <p style={{ ...caption, margin: 0 }}>Trigger</p>
+          <Calendar.Trigger>
+            {Calendar.formatRange({ start: '2026-12-01', end: '2026-12-24' })}
+            <CalendarIcon />
+          </Calendar.Trigger>
+          <Calendar.Trigger>
+            {Calendar.formatRange({ start: '2026-12-24', end: '2027-01-05' })}
+            <CalendarIcon />
+          </Calendar.Trigger>
+          <Calendar.Trigger placeholder>
+            기간 고르기
+            <CalendarIcon />
+          </Calendar.Trigger>
+        </div>
+      </div>
+      <div>
+        <p style={caption}>Two months · {Calendar.countDays(picked)}일</p>
+        <Period months={2} aria-label="기간, 두 달" defaultValue={picked} />
+      </div>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    canvasElement
+      .querySelector('[aria-label="기간, 시작만"] [data-day="2026-12-14"]')
+      ?.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
+    // The band is drawn on the next render.
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+  },
+};
+
+const typedBox = { display: 'grid', gap: 20, width: 240, alignContent: 'start' };
+
+function Typed({
+  label,
+  help = '숫자 여덟 자리로 적어 주세요.',
+  error,
+  ...props
+}: Calendar.InputProps & { label: string; help?: string; error?: string }) {
+  return (
+    <Field.Root invalid={Boolean(error)}>
+      <Field.Label>{label}</Field.Label>
+      <Input.Group>
+        <Calendar.Input placeholder="2026. 12. 24." {...props} />
+        <Input.Action aria-label="달력에서 고르기">
+          <CalendarIcon />
+        </Input.Action>
+      </Input.Group>
+      {error ? (
+        <Field.Error match>{error}</Field.Error>
+      ) : (
+        <Field.Description>{help}</Field.Description>
+      )}
+    </Field.Root>
+  );
+}
+
+/**
+ * A day too far to page to is typed. The errors are written by the place that uses the input;
+ * here they are fixed so the screenshot shows them.
+ */
+export const TypedInput: Story = {
+  render: () => (
+    <div style={{ display: 'flex', alignItems: 'start', gap: 32, padding: 16 }}>
+      <div style={typedBox}>
+        <p style={{ ...caption, margin: 0 }}>Empty, typing, complete</p>
+        <Typed label="생년월일" />
+        {/* Six digits so far: the story types them, a value cannot hold half a date. */}
+        <Typed label="생년월일" data-typing="199403" />
+        <Typed label="마감일" defaultValue="2026-12-24" />
+      </div>
+      <div style={typedBox}>
+        <p style={{ ...caption, margin: 0 }}>Invalid</p>
+        <Typed label="마감일" data-typing="20261301" error="없는 날짜예요." />
+        <Typed
+          label="마감일"
+          defaultValue="2026-12-01"
+          error="오늘(12월 17일)부터 고를 수 있어요."
+        />
+      </div>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    for (const input of canvasElement.querySelectorAll<HTMLInputElement>('[data-typing]')) {
+      fireEvent.change(input, { target: { value: input.dataset.typing } });
+    }
+  },
 };

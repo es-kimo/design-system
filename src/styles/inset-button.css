@@ -8,6 +8,7 @@
   .ds-combobox-clear,
   .ds-combobox-trigger,
   .ds-combobox-chip-remove,
+  .ds-chip-remove,
   .ds-popover-close:not(.ds-button) {
     display: inline-flex;
     flex: none;
