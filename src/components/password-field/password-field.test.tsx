@@ -4,7 +4,7 @@ import { render } from 'vitest-browser-react';
 import { Field } from '../field';
 import { PasswordField } from '.';
 
-test('reveals the password without losing the value or the focus, and draws the state it is in', async () => {
+test('reveals the password without losing the value, the caret or the focus, and draws the state it is in', async () => {
   await render(
     <Field.Root>
       <Field.Label>Password</Field.Label>
@@ -29,6 +29,8 @@ test('reveals the password without losing the value or the focus, and draws the 
   const [hidden, ...none] = icons();
   expect(none).toEqual([]);
 
+  // `fill` leaves the caret wherever the browser puts it, so place it before asking that it stays.
+  (input.element() as HTMLInputElement).setSelectionRange(4, 4);
   await toggle.click();
   await expect.element(input).toHaveAttribute('type', 'text');
   await expect.element(input).toHaveValue('moim2026');
@@ -38,5 +40,5 @@ test('reveals the password without losing the value or the focus, and draws the 
   expect(icons()).not.toEqual([hidden]);
 
   await userEvent.keyboard('!');
-  await expect.element(input).toHaveValue('moim2026!');
+  await expect.element(input).toHaveValue('moim!2026');
 });
