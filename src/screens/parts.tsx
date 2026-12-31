@@ -117,9 +117,12 @@ export function BottomNav({ current }: { current: (typeof tabs)[number]['label']
 }
 
 /** On a wide screen the same tabs stand at the left, under the name of the product. */
-export function SideNav({ current }: { current: (typeof tabs)[number]['label'] }) {
+export function SideNav({
+  current,
+  ...props
+}: Omit<Nav.RootProps, 'aria-label'> & { current: (typeof tabs)[number]['label'] }) {
   return (
-    <Nav.Root aria-label="주 메뉴" orientation="vertical">
+    <Nav.Root aria-label="주 메뉴" orientation="vertical" {...props}>
       <Nav.Title>정산</Nav.Title>
       <Nav.List>
         {tabs.map(({ href, label, Icon }) => (
