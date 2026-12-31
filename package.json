@@ -22,17 +22,19 @@
       "types": "./dist/tokens.d.ts",
       "default": "./dist/tokens.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./SCREENS.md": "./dist/SCREENS.md"
   },
   "scripts": {
     "generate": "node scripts/generate.ts",
-    "prepare": "pnpm generate",
+    "generate:code": "node scripts/generate.ts --code",
+    "prepare": "pnpm generate:code",
     "dev": "pnpm generate && storybook dev -p 6006",
-    "build": "pnpm generate && vite build && tsc -p tsconfig.build.json && node scripts/types.ts",
-    "build:storybook": "pnpm generate && storybook build",
-    "test": "pnpm generate && vitest run",
-    "test:update": "pnpm generate && vitest run --update",
-    "typecheck": "pnpm generate && tsc",
+    "build": "pnpm generate:code && vite build && tsc -p tsconfig.build.json && node scripts/types.ts",
+    "build:storybook": "pnpm generate:code && storybook build",
+    "test": "pnpm generate:code && vitest run",
+    "test:update": "pnpm generate:code && vitest run --update",
+    "typecheck": "pnpm generate:code && tsc",
     "lint": "biome check",
     "lint:fix": "biome check --write",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"

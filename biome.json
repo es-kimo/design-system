@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!tokens/*.json", "!icons/*.svg"]
+    "includes": ["**", "!tokens/*.json", "!icons/*.svg", "!SCREENS.md"]
   },
   "formatter": {
     "indentStyle": "space",
