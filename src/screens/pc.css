@@ -1,0 +1,188 @@
+/*
+ * The same product on a wide screen. Still a consumer's CSS, outside the `ds` layers: the left
+ * navigation, then the content at the left with a large name and the main action beside it.
+ * No foot, no bands between sections: the only band is the head of a table.
+ */
+.pc {
+  --pc-content: 60rem;
+  /* Settings: the name of a section on the left, its rows on the right. */
+  --pc-aside: 12.5rem;
+  --pc-rows: 35rem;
+
+  flex-direction: row;
+  height: 100dvh;
+}
+
+.pc-main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--ds-space-8) var(--ds-space-10) var(--ds-space-10);
+  overflow-y: auto;
+}
+
+/* Starts at the left and stops growing: it is not centered on a very wide screen. */
+.pc-content {
+  max-width: var(--pc-content);
+}
+
+.pc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-4);
+  min-height: var(--ds-size-control-sm);
+  margin-bottom: var(--ds-space-6);
+
+  & h1 {
+    font-size: var(--ds-font-size-3xl);
+    font-weight: var(--ds-font-weight-bold);
+    line-height: var(--ds-font-leading-snug);
+    letter-spacing: var(--ds-font-tracking-tight);
+  }
+}
+
+.pc-section {
+  margin-top: var(--ds-space-10);
+}
+
+.pc-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+  margin-bottom: var(--ds-space-3);
+
+  & :is(h2, h3) {
+    margin: 0;
+    font-size: var(--ds-font-size-xl);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: var(--ds-font-leading-snug);
+    letter-spacing: var(--ds-font-tracking-tight);
+  }
+
+  & span {
+    color: var(--ds-color-fg-muted);
+    font-size: var(--ds-font-size-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & strong {
+    color: var(--ds-color-accent-fg);
+    font-weight: var(--ds-font-weight-bold);
+  }
+}
+
+/* Summaries side by side, an upright line between them. */
+.pc-summary {
+  display: flex;
+  gap: var(--ds-space-6);
+
+  & > :not(.ds-separator) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  & .screen-label,
+  & .screen-summary-foot {
+    font-size: var(--ds-font-size-xs);
+  }
+}
+
+/* A sheet is drawn outside the screen, so it brings the screen's resets with it. */
+:where(.pc-sheet) :where(h3, p) {
+  margin: 0;
+}
+
+/* Inside a side sheet: the figure first, then sections that keep their distance. */
+.pc-sheet-section {
+  margin-top: var(--ds-space-6);
+}
+
+.pc-sheet-form {
+  display: grid;
+  gap: var(--ds-space-6);
+  margin-top: var(--ds-space-6);
+}
+
+.pc-settings-section {
+  display: grid;
+  grid-template-columns: var(--pc-aside) minmax(0, var(--pc-rows));
+  padding-block: var(--ds-space-6);
+  border-top: 1px solid var(--ds-color-border-default);
+
+  &:first-of-type {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  & h2 {
+    font-size: var(--ds-font-size-xl);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: var(--ds-font-leading-snug);
+    letter-spacing: var(--ds-font-tracking-tight);
+  }
+}
+
+.pc-profile {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-4);
+
+  & .ds-avatar {
+    --ds-avatar-size: var(--ds-space-16);
+    --ds-avatar-font-size: var(--ds-font-size-xl);
+  }
+
+  & strong {
+    display: block;
+    font-size: var(--ds-font-size-2xl);
+    font-weight: var(--ds-font-weight-bold);
+    letter-spacing: var(--ds-font-tracking-tight);
+  }
+}
+
+/* A row that opens something here instead of leading away is a button underneath. */
+.pc-row-button {
+  width: calc(100% + 2 * var(--ds-space-2));
+  margin-inline: calc(-1 * var(--ds-space-2));
+  padding-inline: var(--ds-space-2);
+  border-width: 0 0 1px;
+  border-radius: var(--ds-radius-md);
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--ds-duration-fast) var(--ds-easing-out);
+
+  &:active {
+    background-color: var(--ds-color-neutral-subtle);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--ds-color-bg-subtle);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ds-color-border-focus);
+    outline-offset: -2px;
+  }
+}
+
+.pc-rest {
+  padding-top: var(--ds-space-4);
+  border-top: 1px solid var(--ds-color-border-default);
+
+  & .screen-link {
+    font-size: var(--ds-font-size-xs);
+  }
+}
+
+/* A control at the end of a row is as wide as its value, not as the row. */
+.screen-row > .ds-select-trigger {
+  flex: none;
+  width: auto;
+}

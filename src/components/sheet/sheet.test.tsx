@@ -1,31 +1,31 @@
 import { expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
-import { Drawer } from '.';
+import { Sheet } from '.';
 
 test('opens from the trigger, is named by its title, and returns focus on Escape', async () => {
   await render(
-    <Drawer.Root>
-      <Drawer.Trigger>Open</Drawer.Trigger>
-      <Drawer.Portal>
-        <Drawer.Backdrop />
-        <Drawer.Viewport>
-          <Drawer.Popup>
-            <Drawer.Content>
-              <Drawer.Title>Confirm</Drawer.Title>
-              <Drawer.Close>Close</Drawer.Close>
-            </Drawer.Content>
-          </Drawer.Popup>
-        </Drawer.Viewport>
-      </Drawer.Portal>
-    </Drawer.Root>,
+    <Sheet.Root>
+      <Sheet.Trigger>Open</Sheet.Trigger>
+      <Sheet.Portal>
+        <Sheet.Backdrop />
+        <Sheet.Viewport>
+          <Sheet.Popup>
+            <Sheet.Content>
+              <Sheet.Title>Confirm</Sheet.Title>
+              <Sheet.Close>Close</Sheet.Close>
+            </Sheet.Content>
+          </Sheet.Popup>
+        </Sheet.Viewport>
+      </Sheet.Portal>
+    </Sheet.Root>,
   );
   const trigger = page.getByRole('button', { name: 'Open' });
   const sheet = page.getByRole('dialog', { name: 'Confirm' });
 
   await trigger.click();
   await expect.element(sheet).toBeVisible();
-  await expect.element(sheet).toHaveClass('ds-drawer-popup');
+  await expect.element(sheet).toHaveClass('ds-sheet-popup');
 
   await userEvent.keyboard('{Escape}');
   await expect.element(sheet).not.toBeInTheDocument();
