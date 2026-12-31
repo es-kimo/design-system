@@ -1,14 +1,7 @@
 import { type ReactNode, useState } from 'react';
 import { Button } from '../components/button';
 import { Toast } from '../components/toast';
-import {
-  CheckIcon,
-  CircleCheckIcon,
-  HouseIcon,
-  ReceiptTextIcon,
-  UserIcon,
-  UsersIcon,
-} from '../icons';
+import { CheckIcon, HouseIcon, ReceiptTextIcon, UserIcon, UsersIcon } from '../icons';
 
 export function IconButton({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -23,7 +16,7 @@ function ToastList() {
   return toasts.map((toast) => (
     <Toast.Root key={toast.id} toast={toast}>
       <Toast.Content>
-        <CircleCheckIcon />
+        <CheckIcon />
         <Toast.Title />
       </Toast.Content>
     </Toast.Root>

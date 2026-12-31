@@ -28,10 +28,8 @@ export const Open: Story = {
               marginTop: 24,
             }}
           >
-            <Dialog.Close render={<Button.Root variant="soft" tone="neutral" size="lg" />}>
-              취소
-            </Dialog.Close>
-            <Dialog.Close render={<Button.Root tone="danger" size="lg" />}>지우기</Dialog.Close>
+            <Dialog.Close render={<Button.Root variant="soft" tone="neutral" />}>취소</Dialog.Close>
+            <Dialog.Close render={<Button.Root tone="danger" />}>지우기</Dialog.Close>
           </div>
         </Dialog.Popup>
       </Dialog.Portal>

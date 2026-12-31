@@ -4,7 +4,7 @@
     --ds-badge-padding: var(--ds-space-1-5);
     --ds-badge-gap: var(--ds-space-1);
     --ds-badge-radius: var(--ds-radius-sm);
-    --ds-badge-font-size: var(--ds-font-size-xs);
+    --ds-badge-font-size: var(--ds-font-size-2xs);
 
     display: inline-flex;
     flex: none;

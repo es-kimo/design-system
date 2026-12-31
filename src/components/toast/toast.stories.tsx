@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useRef } from 'react';
-import { CircleCheckIcon, XIcon } from '../../icons';
+import { CheckIcon, XIcon } from '../../icons';
 import { Toast } from '.';
 
 const meta = { title: 'Toast' } satisfies Meta;
@@ -12,7 +12,7 @@ function List() {
   return toasts.map((toast) => (
     <Toast.Root key={toast.id} toast={toast}>
       <Toast.Content>
-        <CircleCheckIcon />
+        <CheckIcon />
         <Toast.Title />
         {toast.actionProps && <Toast.Action />}
         <Toast.Close aria-label="닫기">

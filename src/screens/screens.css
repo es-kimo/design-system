@@ -9,6 +9,9 @@
   flex-direction: column;
   box-sizing: border-box;
   min-height: 100dvh;
+  /* The smallest thing a finger can hit: icon buttons in the head, text links, option rows. */
+  --screen-touch: calc(var(--ds-space-10) + var(--ds-space-1));
+
   background-color: var(--ds-color-bg-canvas);
   color: var(--ds-color-fg-default);
   font-family: var(--ds-font-family-sans);
@@ -38,7 +41,7 @@
 .screen-head {
   display: grid;
   flex: none;
-  grid-template-columns: var(--ds-size-control-md) minmax(0, 1fr) var(--ds-size-control-md);
+  grid-template-columns: var(--screen-touch) minmax(0, 1fr) var(--screen-touch);
   align-items: center;
   height: var(--ds-size-control-lg);
   padding-inline: var(--ds-space-1);
@@ -46,7 +49,7 @@
 
   & h1 {
     grid-column: 2;
-    font-size: var(--ds-font-size-md);
+    font-size: var(--ds-font-size-lg);
     font-weight: var(--ds-font-weight-semibold);
     text-align: center;
   }
@@ -59,7 +62,7 @@
 
     & h1 {
       grid-column: 1;
-      font-size: var(--ds-font-size-xl);
+      font-size: var(--ds-font-size-2xl);
       font-weight: var(--ds-font-weight-bold);
       letter-spacing: var(--ds-font-tracking-tight);
       text-align: start;
@@ -68,8 +71,9 @@
 }
 
 .screen-icon-button {
+  --ds-button-height: var(--screen-touch);
   --ds-button-padding: 0;
-  --ds-button-font-size: var(--ds-font-size-2xl);
+  --ds-button-icon-size: var(--ds-size-icon-lg);
 
   width: var(--ds-button-height);
 }
@@ -99,17 +103,38 @@
   padding: var(--ds-space-4) var(--ds-space-4) var(--ds-space-1);
 
   & h2 {
-    font-size: var(--ds-font-size-lg);
+    font-size: var(--ds-font-size-xl);
     font-weight: var(--ds-font-weight-semibold);
     line-height: var(--ds-font-leading-snug);
     letter-spacing: var(--ds-font-tracking-tight);
   }
 
-  & a,
-  & span {
+  /* A way to the whole list, and the count the section is about. */
+  & a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--ds-size-control-sm);
+    /* Tall enough to touch without making the heading row taller. */
+    margin-block: calc(-1 * var(--ds-space-2));
     color: var(--ds-color-fg-subtle);
-    font-size: var(--ds-font-size-sm);
+    font-size: var(--ds-font-size-xs);
   }
+
+  & span {
+    color: var(--ds-color-fg-muted);
+    font-size: var(--ds-font-size-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & strong {
+    color: var(--ds-color-accent-fg);
+    font-weight: var(--ds-font-weight-bold);
+  }
+}
+
+/* A mark that has to read at a glance (three dots, a check) is drawn heavier than a line icon. */
+.screen-heavy {
+  --ds-icon-stroke: var(--ds-stroke-mark);
 }
 
 /* Summary: label, big number, one line of explanation. */
@@ -119,7 +144,7 @@
 }
 
 .screen-figure {
-  font-size: var(--ds-font-size-3xl);
+  font-size: var(--ds-font-size-4xl);
   font-weight: var(--ds-font-weight-bold);
   font-variant-numeric: tabular-nums;
   line-height: var(--ds-font-leading-snug);
@@ -146,13 +171,24 @@
   color: var(--ds-color-accent-fg);
   font-size: var(--ds-font-size-sm);
   font-weight: var(--ds-font-weight-semibold);
+
+  --ds-icon-stroke: var(--ds-stroke-mark);
+}
+
+/* Already done by someone else: said quietly, with a check. */
+.screen-sent {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  color: var(--ds-color-fg-muted);
+  font-size: var(--ds-font-size-sm);
 }
 
 .screen-quick {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 0 var(--ds-space-2) var(--ds-space-4);
-  font-size: var(--ds-font-size-sm);
+  font-size: var(--ds-font-size-xs);
   text-align: center;
 
   & a {
@@ -171,7 +207,7 @@
     height: var(--ds-space-12);
     border-radius: var(--ds-radius-lg);
     background-color: var(--ds-color-neutral-subtle);
-    font-size: var(--ds-font-size-2xl);
+    font-size: var(--ds-size-icon-lg);
     transition: background-color var(--ds-duration-fast) var(--ds-easing-out);
   }
 
@@ -200,6 +236,11 @@
 
   &:last-child {
     border-bottom: 0;
+  }
+
+  /* A setting carries a control instead of a number, so it sits a little tighter. */
+  &[data-setting] {
+    padding-block: var(--ds-space-2);
   }
 
   /* A row that leads somewhere answers the press with a surface that reaches past its text. */
@@ -233,9 +274,14 @@
   font-weight: var(--ds-font-weight-semibold);
 }
 
+/* A setting or a menu row names a thing rather than an item of content, so it is not bold. */
+.screen-row-label {
+  display: block;
+}
+
 .screen-row-meta {
   color: var(--ds-color-fg-subtle);
-  font-size: var(--ds-font-size-sm);
+  font-size: var(--ds-font-size-xs);
   font-weight: var(--ds-font-weight-regular);
 }
 
@@ -245,6 +291,7 @@
 
 /* Numbers sit on the right in the weight of a title, with the sign and the unit at the same size. */
 .screen-amount {
+  font-size: var(--ds-font-size-lg);
   font-weight: var(--ds-font-weight-bold);
   font-variant-numeric: tabular-nums;
 
@@ -277,8 +324,18 @@
   & dd {
     margin: 0;
     padding-inline-start: var(--ds-space-4);
+    font-weight: var(--ds-font-weight-medium);
     font-variant-numeric: tabular-nums;
     text-align: end;
+  }
+
+  & strong {
+    font-weight: var(--ds-font-weight-bold);
+  }
+
+  /* The line the whole receipt leads to is a step larger. */
+  & [data-lead] {
+    font-size: var(--ds-font-size-xl);
   }
 
   & [data-total] {
@@ -328,7 +385,7 @@
   display: flex;
   align-items: center;
   gap: var(--ds-space-3);
-  min-height: var(--ds-size-control-md);
+  min-height: var(--screen-touch);
   border-bottom: 1px solid var(--ds-color-border-subtle);
   font-size: var(--ds-font-size-md);
   font-weight: var(--ds-font-weight-regular);
@@ -377,6 +434,7 @@
   justify-content: center;
   gap: var(--ds-space-1);
   padding-top: var(--ds-space-1);
+  font-size: var(--ds-font-size-lg);
   font-weight: var(--ds-font-weight-semibold);
   font-variant-numeric: tabular-nums;
 }
@@ -393,7 +451,7 @@
   }
 
   & .screen-amount {
-    font-size: var(--ds-font-size-xl);
+    font-size: var(--ds-font-size-2xl);
     letter-spacing: var(--ds-font-tracking-tight);
   }
 }
@@ -404,14 +462,14 @@
   padding: var(--ds-space-2) var(--ds-space-4);
   background-color: var(--ds-color-bg-subtle);
   color: var(--ds-color-fg-muted);
-  font-size: var(--ds-font-size-sm);
+  font-size: var(--ds-font-size-xs);
   font-weight: var(--ds-font-weight-medium);
 }
 
 .screen-overline {
   padding: var(--ds-space-4) var(--ds-space-4) 0;
   color: var(--ds-color-fg-subtle);
-  font-size: var(--ds-font-size-sm);
+  font-size: var(--ds-font-size-xs);
   font-weight: var(--ds-font-weight-semibold);
 }
 
@@ -423,7 +481,7 @@
   padding: var(--ds-space-4);
 
   & h2 {
-    font-size: var(--ds-font-size-xl);
+    font-size: var(--ds-font-size-2xl);
     font-weight: var(--ds-font-weight-bold);
     letter-spacing: var(--ds-font-tracking-tight);
   }
@@ -442,6 +500,12 @@
   gap: var(--ds-space-1);
   color: var(--ds-color-fg-subtle);
   font-size: var(--ds-font-size-sm);
+
+  /* The arrow only says "this leads somewhere", so it is quieter than the value beside it. */
+  & svg {
+    color: var(--ds-color-border-strong);
+    font-size: var(--ds-size-icon-md);
+  }
 }
 
 /* What the user agrees to sits on a tinted box: it is the one thing to read before the button. */
@@ -468,7 +532,7 @@
 
   & .screen-result-title {
     margin-top: var(--ds-space-5);
-    font-size: var(--ds-font-size-2xl);
+    font-size: var(--ds-font-size-3xl);
     font-weight: var(--ds-font-weight-bold);
     line-height: var(--ds-font-leading-snug);
     letter-spacing: var(--ds-font-tracking-tight);
@@ -483,7 +547,8 @@
     align-self: stretch;
     margin-top: var(--ds-space-8);
     padding-block: var(--ds-space-4);
-    border-block: 1px solid var(--ds-color-border-default);
+    border-top: 1px solid var(--ds-color-fg-default);
+    border-bottom: 1px solid var(--ds-color-border-default);
     text-align: start;
   }
 }
@@ -496,7 +561,7 @@
   border-radius: var(--ds-radius-full);
   background-color: var(--ds-color-accent-subtle);
   color: var(--ds-color-accent-fg);
-  font-size: var(--ds-font-size-3xl);
+  font-size: var(--ds-size-icon-xl);
 
   @media (prefers-reduced-motion: no-preference) {
     animation: screen-pop var(--ds-duration-slow) var(--ds-easing-out) both;
@@ -513,7 +578,7 @@
 .screen-link {
   display: inline-flex;
   align-items: center;
-  min-height: var(--ds-size-control-md);
+  min-height: var(--screen-touch);
   color: var(--ds-color-fg-muted);
   font-size: var(--ds-font-size-sm);
   text-decoration: underline;
@@ -526,7 +591,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-6);
   border-top: 1px solid var(--ds-color-border-subtle);
-  font-size: var(--ds-font-size-xs);
+  font-size: var(--ds-font-size-2xs);
   text-align: center;
 
   & a {
@@ -541,7 +606,7 @@
   }
 
   & svg {
-    font-size: var(--ds-font-size-2xl);
+    font-size: var(--ds-size-icon-lg);
   }
 
   & a[aria-current] {
@@ -552,9 +617,9 @@
 
 /* Inside a sheet or a dialog the receipt and the actions keep their distance from the text. */
 .screen-sheet-receipt {
-  margin-top: var(--ds-space-5);
+  margin-top: var(--ds-space-4);
   padding-top: var(--ds-space-4);
-  border-top: 1px solid var(--ds-color-border-default);
+  border-top: 1px solid var(--ds-color-fg-default);
 }
 
 /* Keeping and destroying weigh the same, so a destructive question splits its buttons evenly. */
@@ -564,4 +629,105 @@
   grid-auto-flow: column;
   gap: var(--ds-space-2);
   margin-top: var(--ds-space-6);
+}
+
+/* A unit that belongs to the number sits inside the field, at its end. */
+.screen-affix {
+  position: relative;
+
+  & input {
+    padding-inline-end: var(--ds-space-10);
+    font-weight: var(--ds-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .screen-affix-unit {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: var(--ds-space-4);
+    display: flex;
+    align-items: center;
+    color: var(--ds-color-fg-muted);
+    font-size: var(--ds-font-size-lg);
+    pointer-events: none;
+  }
+}
+
+/* What the form worked out for the user is theirs to receive, so it takes the accent. */
+.screen-hint {
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-color-accent-fg);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+/* People picked so far: each is a small face that can be taken away, and the last one adds. */
+.screen-people {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  & .screen-legend-note {
+    color: var(--ds-color-fg-subtle);
+    font-weight: var(--ds-font-weight-regular);
+  }
+
+  & ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-1-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.screen-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-0-5);
+  height: var(--ds-size-control-sm);
+  padding-inline: var(--ds-space-3) var(--ds-space-1);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-color-neutral-subtle);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+
+  & button {
+    display: grid;
+    place-items: center;
+    width: var(--ds-space-6);
+    height: var(--ds-space-6);
+    padding: 0;
+    border: 0;
+    border-radius: var(--ds-radius-sm);
+    background-color: transparent;
+    color: var(--ds-color-fg-subtle);
+    font-size: var(--ds-font-size-sm);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--ds-duration-fast) var(--ds-easing-out);
+
+    &:active {
+      background-color: var(--ds-color-neutral-subtle-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Sizes that depend on where a part sits. */
+.screen-row[href] .screen-row-title {
+  font-size: var(--ds-font-size-lg);
+}
+
+.screen-totals .screen-label,
+.screen-rest .screen-link {
+  font-size: var(--ds-font-size-xs);
 }

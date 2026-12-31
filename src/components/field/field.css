@@ -25,6 +25,7 @@
   .ds-field-description {
     margin: 0;
     color: var(--ds-color-fg-muted);
+    font-size: var(--ds-font-size-xs);
   }
 
   .ds-field-error {

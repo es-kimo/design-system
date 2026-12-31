@@ -15,10 +15,10 @@
 
   .ds-select-trigger {
     --ds-select-height: var(--ds-size-control-md);
-    --ds-select-padding: var(--ds-space-3);
+    --ds-select-padding: calc(var(--ds-space-3) + var(--ds-space-0-5));
     --ds-select-gap: var(--ds-space-2);
     --ds-select-radius: var(--ds-radius-md);
-    --ds-select-font-size: var(--ds-font-size-md);
+    --ds-select-font-size: var(--ds-font-size-lg);
 
     display: flex;
     align-items: center;
@@ -83,7 +83,7 @@
   .ds-select-popup {
     --ds-select-popup-padding: var(--ds-space-1);
     --ds-select-popup-radius: var(--ds-radius-lg);
-    --ds-select-popup-font-size: var(--ds-font-size-md);
+    --ds-select-popup-font-size: var(--ds-font-size-lg);
     --ds-select-item-height: var(--ds-size-control-sm);
     --ds-select-item-padding: var(--ds-space-2);
     --ds-select-item-gap: var(--ds-space-2);
@@ -272,6 +272,8 @@
   }
 
   .ds-select-item-indicator {
+    --ds-icon-stroke: var(--ds-stroke-mark);
+
     display: flex;
     flex: none;
     color: var(--ds-color-accent-fg);
@@ -284,7 +286,7 @@
   .ds-select-group-label {
     padding: var(--ds-space-2) var(--ds-select-item-padding) var(--ds-space-1);
     color: var(--ds-color-fg-muted);
-    font-size: var(--ds-font-size-xs);
+    font-size: var(--ds-font-size-2xs);
     font-weight: var(--ds-font-weight-semibold);
   }
 

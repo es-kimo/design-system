@@ -4,7 +4,7 @@
     --ds-empty-state-padding: var(--ds-space-8);
     --ds-empty-state-gap: var(--ds-space-2);
     --ds-empty-state-icon-size: var(--ds-space-8);
-    --ds-empty-state-icon-padding: var(--ds-space-4);
+    --ds-empty-state-icon-padding: var(--ds-space-5);
     --ds-empty-state-icon-radius: var(--ds-radius-full);
 
     display: flex;
@@ -25,26 +25,26 @@
     word-break: keep-all;
 
     --_icon: var(--ds-color-fg-muted);
-    --_well: var(--ds-color-bg-muted);
+    --_well: var(--ds-color-neutral-subtle);
 
     &[data-tone="accent"] {
       --_icon: var(--ds-color-accent-fg);
-      --_well: var(--ds-color-accent-subtle-hover);
+      --_well: var(--ds-color-accent-subtle);
     }
 
     &[data-tone="danger"] {
       --_icon: var(--ds-color-danger-fg);
-      --_well: var(--ds-color-danger-subtle-hover);
+      --_well: var(--ds-color-danger-subtle);
     }
 
     &[data-tone="success"] {
       --_icon: var(--ds-color-success-fg);
-      --_well: var(--ds-color-success-subtle-hover);
+      --_well: var(--ds-color-success-subtle);
     }
 
     &[data-tone="warning"] {
       --_icon: var(--ds-color-warning-fg);
-      --_well: var(--ds-color-warning-subtle-hover);
+      --_well: var(--ds-color-warning-subtle);
     }
   }
 
@@ -62,8 +62,8 @@
 
   .ds-empty-state-title {
     margin: 0;
-    font-size: var(--ds-font-size-lg);
-    font-weight: var(--ds-font-weight-bold);
+    font-size: var(--ds-font-size-xl);
+    font-weight: var(--ds-font-weight-semibold);
     line-height: var(--ds-font-leading-snug);
     letter-spacing: var(--ds-font-tracking-tight);
   }

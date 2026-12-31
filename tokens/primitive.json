@@ -103,13 +103,15 @@
     },
     "size": {
       "$type": "dimension",
-      "xs": { "$value": { "value": 0.75, "unit": "rem" } },
+      "2xs": { "$value": { "value": 0.75, "unit": "rem" } },
+      "xs": { "$value": { "value": 0.8125, "unit": "rem" } },
       "sm": { "$value": { "value": 0.875, "unit": "rem" } },
-      "md": { "$value": { "value": 1, "unit": "rem" } },
-      "lg": { "$value": { "value": 1.125, "unit": "rem" } },
-      "xl": { "$value": { "value": 1.25, "unit": "rem" } },
-      "2xl": { "$value": { "value": 1.5, "unit": "rem" } },
-      "3xl": { "$value": { "value": 2, "unit": "rem" } }
+      "md": { "$value": { "value": 0.9375, "unit": "rem" } },
+      "lg": { "$value": { "value": 1, "unit": "rem" } },
+      "xl": { "$value": { "value": 1.0625, "unit": "rem" } },
+      "2xl": { "$value": { "value": 1.1875, "unit": "rem" } },
+      "3xl": { "$value": { "value": 1.375, "unit": "rem" } },
+      "4xl": { "$value": { "value": 1.875, "unit": "rem" } }
     },
     "weight": {
       "$type": "fontWeight",

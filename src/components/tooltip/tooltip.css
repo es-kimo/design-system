@@ -3,7 +3,7 @@
     --ds-tooltip-padding-block: var(--ds-space-1);
     --ds-tooltip-padding-inline: var(--ds-space-2);
     --ds-tooltip-radius: var(--ds-radius-sm);
-    --ds-tooltip-font-size: var(--ds-font-size-xs);
+    --ds-tooltip-font-size: var(--ds-font-size-2xs);
     --ds-tooltip-max-width: 20rem;
 
     box-sizing: border-box;
