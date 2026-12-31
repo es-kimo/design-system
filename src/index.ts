@@ -10,3 +10,4 @@ export * from './components/input';
 export * from './components/radio';
 export * from './components/skeleton';
 export * from './components/spinner';
+export * from './components/switch';

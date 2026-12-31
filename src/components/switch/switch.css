@@ -1,0 +1,131 @@
+@layer ds.components {
+  .ds-switch {
+    --ds-switch-width: calc(var(--ds-space-8) + var(--ds-space-1));
+    --ds-switch-height: var(--ds-space-5);
+    /* Gap between the track's border and the thumb. */
+    --ds-switch-padding: var(--ds-space-0-5);
+    /* Smallest area that takes a click, whatever the size of the track (WCAG 2.2 target size). */
+    --ds-switch-target: var(--ds-space-6);
+
+    --_fill: var(--ds-color-accent-solid);
+    --_fill-hover: var(--ds-color-accent-solid-hover);
+    --_mark: var(--ds-color-accent-on-solid);
+    --_border: var(--ds-color-border-strong);
+
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    box-sizing: border-box;
+    width: var(--ds-switch-width);
+    height: var(--ds-switch-height);
+    padding-inline: var(--ds-switch-padding);
+    border: 1px solid var(--_border);
+    border-radius: var(--ds-radius-full);
+    background-color: var(--ds-color-bg-surface);
+    /* The thumb takes the border's color while off, so it clears 3:1 like the border does. */
+    color: var(--_border);
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition-property: background-color, border-color, color, scale;
+    transition-duration: var(--ds-duration-fast);
+    transition-timing-function: var(--ds-easing-out);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, var(--ds-switch-target));
+      height: max(100%, var(--ds-switch-target));
+      translate: -50% -50%;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+
+    &[data-size="sm"] {
+      --ds-switch-width: calc(var(--ds-space-6) + var(--ds-space-1));
+      --ds-switch-height: var(--ds-space-4);
+    }
+
+    &[data-size="lg"] {
+      --ds-switch-width: calc(var(--ds-space-10) + var(--ds-space-1));
+      --ds-switch-height: var(--ds-space-6);
+    }
+
+    &[data-invalid] {
+      --_fill: var(--ds-color-danger-solid);
+      --_fill-hover: var(--ds-color-danger-solid-hover);
+      --_mark: var(--ds-color-danger-on-solid);
+      --_border: var(--ds-color-danger-fg);
+    }
+
+    &[data-checked] {
+      border-color: var(--_fill);
+      background-color: var(--_fill);
+      color: var(--_mark);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-readonly]) {
+        background-color: var(--ds-color-bg-subtle);
+
+        &[data-checked] {
+          border-color: var(--_fill-hover);
+          background-color: var(--_fill-hover);
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:active:not([data-disabled], [data-readonly]) {
+        scale: 0.98;
+      }
+    }
+
+    &[data-readonly] {
+      cursor: default;
+    }
+
+    /* Disabled drops the tone, on or off. */
+    &[data-disabled] {
+      border-color: var(--ds-color-border-default);
+      background-color: var(--ds-color-bg-muted);
+      color: var(--ds-color-fg-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  .ds-switch-thumb {
+    --_size: calc(var(--ds-switch-height) - 2 * var(--ds-switch-padding) - 2px);
+    --_travel: calc(var(--ds-switch-width) - var(--ds-switch-height));
+
+    flex: none;
+    width: var(--_size);
+    height: var(--_size);
+    border-radius: var(--ds-radius-full);
+    background-color: currentColor;
+
+    &[data-checked] {
+      translate: var(--_travel);
+
+      &:dir(rtl) {
+        translate: calc(-1 * var(--_travel));
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: translate var(--ds-duration-fast) var(--ds-easing-in-out);
+    }
+
+    /* Backgrounds are repainted in forced colors; keep the thumb apart from the track. */
+    @media (forced-colors: active) {
+      background-color: ButtonText;
+    }
+  }
+}
