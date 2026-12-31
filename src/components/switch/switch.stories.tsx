@@ -36,25 +36,25 @@ export const SizesAndStates: Story = {
           <Switch.Root id="wrapped" defaultChecked>
             <Switch.Thumb />
           </Switch.Root>
-          Wrapped in a label
+          정산 알림
         </label>
         <Field.Root>
           <Field.Label style={option}>
             <Switch.Root>
               <Switch.Thumb />
             </Switch.Root>
-            Field label
+            밤에는 조용히
           </Field.Label>
-          <Field.Description>Described by the field.</Field.Description>
+          <Field.Description>밤 10시부터 아침 8시까지는 알리지 않아요.</Field.Description>
         </Field.Root>
         <Field.Root invalid>
           <Field.Label style={option}>
             <Switch.Root>
               <Switch.Thumb />
             </Switch.Root>
-            Accept terms
+            마감 하루 전 알림
           </Field.Label>
-          <Field.Error match>You must accept the terms.</Field.Error>
+          <Field.Error match>알림을 켜야 마감을 알려드릴 수 있어요.</Field.Error>
         </Field.Root>
         <Field.Root invalid>
           <Field.Label style={option}>

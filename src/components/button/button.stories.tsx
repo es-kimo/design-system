@@ -35,19 +35,22 @@ export const SizesAndStates: Story = {
         <Button.Root size="lg">Large</Button.Root>
         <Button.Root>
           <PlusIcon />
-          With icon
+          모임 만들기
         </Button.Root>
-        <Button.Root aria-label="Add" variant="outline" tone="neutral">
+        <Button.Root aria-label="모임 만들기" variant="soft" tone="neutral">
           <PlusIcon />
         </Button.Root>
       </div>
       <div style={row}>
         <Button.Root disabled>Disabled</Button.Root>
+        <Button.Root disabled variant="soft" tone="neutral">
+          Disabled
+        </Button.Root>
         <Button.Root disabled variant="outline" tone="neutral">
           Disabled
         </Button.Root>
         <Button.Root loading>Loading</Button.Root>
-        <Button.Root loading variant="outline" tone="neutral">
+        <Button.Root loading variant="soft" tone="neutral">
           Loading
         </Button.Root>
       </div>

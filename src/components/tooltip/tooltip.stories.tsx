@@ -22,7 +22,7 @@ function Example({ label, side, children }: ExampleProps) {
     <Tooltip.Provider>
       <Tooltip.Root defaultOpen>
         <Tooltip.Trigger
-          render={<Button.Root variant="outline" tone="neutral" style={iconButton} />}
+          render={<Button.Root variant="soft" tone="neutral" style={iconButton} />}
           aria-label={label}
         >
           {children}
@@ -43,10 +43,10 @@ function Example({ label, side, children }: ExampleProps) {
 export const Open: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 48, padding: '64px 48px' }}>
-      <Example label="Copy link" side="top">
+      <Example label="링크 복사" side="top">
         <CopyIcon />
       </Example>
-      <Example label="Delete" side="bottom">
+      <Example label="정산 지우기" side="bottom">
         <Trash2Icon />
       </Example>
     </div>

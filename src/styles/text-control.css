@@ -41,7 +41,7 @@
 
     &[data-disabled] {
       border-color: var(--ds-color-border-default);
-      background-color: var(--ds-color-bg-subtle);
+      background-color: var(--ds-color-bg-muted);
       color: var(--ds-color-fg-disabled);
       cursor: not-allowed;
 

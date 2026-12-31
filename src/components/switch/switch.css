@@ -9,6 +9,7 @@
 
     --_fill: var(--ds-color-accent-solid);
     --_fill-hover: var(--ds-color-accent-solid-hover);
+    --_fill-active: var(--ds-color-accent-solid-active);
     --_mark: var(--ds-color-accent-on-solid);
     --_border: var(--ds-color-border-strong);
 
@@ -29,8 +30,11 @@
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
+    /* The fill is the state changing, so it takes `normal`; only the press itself is `fast`. */
     transition-property: background-color, border-color, color, scale;
-    transition-duration: var(--ds-duration-fast);
+    transition-duration:
+      var(--ds-duration-normal), var(--ds-duration-normal), var(--ds-duration-normal),
+      var(--ds-duration-fast);
     transition-timing-function: var(--ds-easing-out);
 
     &::before {
@@ -61,6 +65,7 @@
     &[data-invalid] {
       --_fill: var(--ds-color-danger-solid);
       --_fill-hover: var(--ds-color-danger-solid-hover);
+      --_fill-active: var(--ds-color-danger-solid-active);
       --_mark: var(--ds-color-danger-on-solid);
       --_border: var(--ds-color-danger-fg);
     }
@@ -79,6 +84,16 @@
           border-color: var(--_fill-hover);
           background-color: var(--_fill-hover);
         }
+      }
+    }
+
+    /* A press answers where there is no hover too: one step darker than the hover face. */
+    &:active:not([data-disabled], [data-readonly]) {
+      background-color: var(--ds-color-bg-muted);
+
+      &[data-checked] {
+        border-color: var(--_fill-active);
+        background-color: var(--_fill-active);
       }
     }
 
@@ -120,7 +135,7 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      transition: translate var(--ds-duration-fast) var(--ds-easing-in-out);
+      transition: translate var(--ds-duration-normal) var(--ds-easing-in-out);
     }
 
     /* Backgrounds are repainted in forced colors; keep the thumb apart from the track. */
