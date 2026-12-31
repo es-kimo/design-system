@@ -1,0 +1,21 @@
+{
+  "components": {
+    "collapsible": {
+      "id": "collapsible",
+      "name": "Collapsible.Root",
+      "path": "./src/components/collapsible/collapsible.stories.tsx",
+      "import": "import { ChevronDownIcon, Collapsible, Switch } from '@es-kimo/design-system';",
+      "stories": {
+        "collapsible--closed-open-and-settings": {
+          "id": "collapsible--closed-open-and-settings",
+          "name": "Closed Open And Settings",
+          "snippet": "const ClosedOpenAndSettings = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 40, padding: 16 }}>\n    <Receipt />\n    <Receipt defaultOpen />\n    <div style={column}>\n      <Setting title=\"정산 알림\" on />\n      <Collapsible.Root defaultOpen style={pulled}>\n        <Collapsible.Trigger>\n          자세한 설정\n          <ChevronDownIcon />\n        </Collapsible.Trigger>\n        <Collapsible.Panel>\n          <Setting title=\"마감 하루 전 알림\" on />\n          <Setting title=\"밤에는 조용히\" />\n        </Collapsible.Panel>\n      </Collapsible.Root>\n    </div>\n  </div>\n);",
+          "template": [
+            "const ClosedOpenAndSettings = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 40, padding: 16 }}>\n    <Receipt />\n    <Receipt defaultOpen />\n    <div style={column}>\n      <Setting title=\"정산 알림\" on />\n      <Collapsible.Root defaultOpen style={pulled}>\n        <Collapsible.Trigger>\n          자세한 설정\n          <ChevronDownIcon />\n        </Collapsible.Trigger>\n        <Collapsible.Panel>\n          <Setting title=\"마감 하루 전 알림\" on />\n          <Setting title=\"밤에는 조용히\" />\n        </Collapsible.Panel>\n      </Collapsible.Root>\n    </div>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

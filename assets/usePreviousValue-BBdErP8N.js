@@ -1,0 +1,1 @@
+import{a,n}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-CaGSm4q9.js";function r(a){let[n,t]=i.useState({current:a,previous:null});return Object.is(a,n.current)||t({current:a,previous:n.current}),n.previous}var i;function e(){return(e=n((()=>{i=a(t(),1)})))()}export{r as n,e as t};

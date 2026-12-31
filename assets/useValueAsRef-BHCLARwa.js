@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{_ as t,v as e}from"./useRenderElement-sFU-Xsv1.js";import{i,r}from"./formatErrorMessage-EHx1kepv.js";function a(n){let t=e(o,n).current;return t.next=n,i(t.effect),t}function o(n){let t={current:n,next:n,effect:()=>{t.current=t.next}};return t}function s(){return(s=n((()=>{r(),t()})))()}export{a as n,s as t};

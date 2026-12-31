@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{r,t}from"./shared-BbDIpxv2.js";var e;function i(){return(i=n((()=>{t(),e=/jsdom|happydom/.test(r)})))()}export{e as n,i as t};

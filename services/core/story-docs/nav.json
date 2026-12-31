@@ -1,0 +1,31 @@
+{
+  "components": {
+    "nav": {
+      "id": "nav",
+      "name": "Nav.Root",
+      "path": "./src/components/nav/nav.stories.tsx",
+      "import": "import { Badge, InfoIcon, Nav, SendIcon } from '@es-kimo/design-system';",
+      "stories": {
+        "nav--vertical": {
+          "id": "nav--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => (\n  <div style={{ height: '100dvh' }}>\n    <Nav.Root aria-label=\"주 메뉴\" orientation=\"vertical\">\n      <Nav.Title>정산</Nav.Title>\n      <Nav.List>\n        {items.map(({ href, label, Icon }) => (\n          <Nav.Item key={href}>\n            <Nav.Link href={href} current={label === '홈'}>\n              <Icon />\n              {label}\n              {label === '내역' && (\n                <Badge.Root variant=\"solid\" tone=\"accent\" size=\"sm\">\n                  3\n                </Badge.Root>\n              )}\n            </Nav.Link>\n          </Nav.Item>\n        ))}\n      </Nav.List>\n      <Nav.Label id=\"nav-more\">더 보기</Nav.Label>\n      <Nav.List aria-labelledby=\"nav-more\">\n        <Nav.Item>\n          <Nav.Link href=\"#sent\">\n            <SendIcon />\n            보낸 요청\n          </Nav.Link>\n        </Nav.Item>\n        <Nav.Item>\n          <Nav.Link href=\"#help\">\n            <InfoIcon />\n            도움말\n          </Nav.Link>\n        </Nav.Item>\n      </Nav.List>\n    </Nav.Root>\n  </div>\n);",
+          "template": [
+            "const Vertical = () => (\n  <div style={{ height: '100dvh' }}>\n    <Nav.Root aria-label=\"주 메뉴\" orientation=\"vertical\">\n      <Nav.Title>정산</Nav.Title>\n      <Nav.List>\n        {items.map(({ href, label, Icon }) => (\n          <Nav.Item key={href}>\n            <Nav.Link href={href} current={label === '홈'}>\n              <Icon />\n              {label}\n              {label === '내역' && (\n                <Badge.Root variant=\"solid\" tone=\"accent\" size=\"sm\">\n                  3\n                </Badge.Root>\n              )}\n            </Nav.Link>\n          </Nav.Item>\n        ))}\n      </Nav.List>\n      <Nav.Label id=\"nav-more\">더 보기</Nav.Label>\n      <Nav.List aria-labelledby=\"nav-more\">\n        <Nav.Item>\n          <Nav.Link href=\"#sent\">\n            <SendIcon />\n            보낸 요청\n          </Nav.Link>\n        </Nav.Item>\n        <Nav.Item>\n          <Nav.Link href=\"#help\">\n            <InfoIcon />\n            도움말\n          </Nav.Link>\n        </Nav.Item>\n      </Nav.List>\n    </Nav.Root>\n  </div>\n);"
+          ],
+          "description": "The left of a wide screen: the product, the screens, then a named group."
+        },
+        "nav--horizontal": {
+          "id": "nav--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => (\n  <Nav.Root aria-label=\"주 메뉴\">\n    <Nav.List>\n      {items.map(({ href, label, Icon }) => (\n        <Nav.Item key={href}>\n          <Nav.Link href={href} current={label === '홈'}>\n            <Icon />\n            {label}\n          </Nav.Link>\n        </Nav.Item>\n      ))}\n    </Nav.List>\n  </Nav.Root>\n);",
+          "template": [
+            "const Horizontal = () => (\n  <Nav.Root aria-label=\"주 메뉴\">\n    <Nav.List>\n      {items.map(({ href, label, Icon }) => (\n        <Nav.Item key={href}>\n          <Nav.Link href={href} current={label === '홈'}>\n            <Icon />\n            {label}\n          </Nav.Link>\n        </Nav.Item>\n      ))}\n    </Nav.List>\n  </Nav.Root>\n);"
+          ],
+          "description": "The foot of a narrow screen: the same items in the same order."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

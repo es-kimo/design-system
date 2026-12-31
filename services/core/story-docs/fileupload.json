@@ -1,0 +1,21 @@
+{
+  "components": {
+    "fileupload": {
+      "id": "fileupload",
+      "name": "FileUpload.Root",
+      "path": "./src/components/file-upload/file-upload.stories.tsx",
+      "import": "import { Button, Field, FileUpload, Progress, ReceiptTextIcon, UploadIcon, XIcon } from '@es-kimo/design-system';",
+      "stories": {
+        "fileupload--box-button-and-rows": {
+          "id": "fileupload--box-button-and-rows",
+          "name": "Box Button And Rows",
+          "snippet": "const BoxButtonAndRows = () => (\n  <div style={{ display: 'grid', gap: 32, padding: 12 }}>\n    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 24 }}>\n      <Box label=\"영수증 사진\" />\n      <Box label=\"놓을 수 있을 때\" />\n      <Box label=\"영수증 사진\" error=\"3장까지 올릴 수 있어요. 한 장을 지우고 다시 골라 주세요.\" />\n      <Box label=\"Disabled\" disabled />\n    </div>\n    <div style={{ display: 'flex', alignItems: 'start', gap: 48 }}>\n      <div style={{ width: 480 }}>\n        <p style={caption}>Done / Uploading / Error</p>\n        <Files />\n      </div>\n      {/* A narrow screen has one button in place of the box. */}\n      <div style={{ width: 358 }}>\n        <p style={caption}>Narrow</p>\n        <Field.Root>\n          <Field.Label>영수증 사진 (선택)</Field.Label>\n          <FileUpload.Root {...limits} count={2}>\n            <FileUpload.Trigger render={<Button.Root variant=\"soft\" tone=\"neutral\" />}>\n              <UploadIcon />\n              영수증 사진 고르기\n            </FileUpload.Trigger>\n          </FileUpload.Root>\n          <Field.Description>{conditions}</Field.Description>\n        </Field.Root>\n        <div style={{ marginTop: 8 }}>\n          <Files count={2} />\n        </div>\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "const BoxButtonAndRows = () => (\n  <div style={{ display: 'grid', gap: 32, padding: 12 }}>\n    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 24 }}>\n      <Box label=\"영수증 사진\" />\n      <Box label=\"놓을 수 있을 때\" />\n      <Box label=\"영수증 사진\" error=\"3장까지 올릴 수 있어요. 한 장을 지우고 다시 골라 주세요.\" />\n      <Box label=\"Disabled\" disabled />\n    </div>\n    <div style={{ display: 'flex', alignItems: 'start', gap: 48 }}>\n      <div style={{ width: 480 }}>\n        <p style={caption}>Done / Uploading / Error</p>\n        <Files />\n      </div>\n      {/* A narrow screen has one button in place of the box. */}\n      <div style={{ width: 358 }}>\n        <p style={caption}>Narrow</p>\n        <Field.Root>\n          <Field.Label>영수증 사진 (선택)</Field.Label>\n          <FileUpload.Root {...limits} count={2}>\n            <FileUpload.Trigger render={<Button.Root variant=\"soft\" tone=\"neutral\" />}>\n              <UploadIcon />\n              영수증 사진 고르기\n            </FileUpload.Trigger>\n          </FileUpload.Root>\n          <Field.Description>{conditions}</Field.Description>\n        </Field.Root>\n        <div style={{ marginTop: 8 }}>\n          <Files count={2} />\n        </div>\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

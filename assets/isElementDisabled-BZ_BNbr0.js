@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";function t(n){return n==null||n.hasAttribute(`disabled`)||n.getAttribute(`aria-disabled`)===`true`}function e(){return(e=n((()=>{})))()}export{t as n,e as t};

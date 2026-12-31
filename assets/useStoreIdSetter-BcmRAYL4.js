@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{n as e,t}from"./useStableCallback-DyjmzvCb.js";function r(n,t){return e(e=>{let r=typeof e==`function`?e(n.state[t]):e;n.set(t,r)})}function i(){return(i=n((()=>{t()})))()}export{r as n,i as t};

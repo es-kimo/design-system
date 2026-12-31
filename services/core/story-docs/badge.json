@@ -1,0 +1,21 @@
+{
+  "components": {
+    "badge": {
+      "id": "badge",
+      "name": "Badge.Root",
+      "path": "./src/components/badge/badge.stories.tsx",
+      "import": "import { Badge } from '@es-kimo/design-system';",
+      "stories": {
+        "badge--tones-and-sizes": {
+          "id": "badge--tones-and-sizes",
+          "name": "Tones And Sizes",
+          "snippet": "const TonesAndSizes = () => (\n  <>\n    {variants.map((variant) => (\n      <div key={variant} style={row}>\n        {Object.entries(labels).map(([tone, label]) => (\n          <Badge.Root key={tone} variant={variant} tone={tone as keyof typeof labels}>\n            {label}\n          </Badge.Root>\n        ))}\n      </div>\n    ))}\n    <div style={row}>\n      {sizes.map((size) => (\n        <Badge.Root key={size} size={size} tone=\"accent\">\n          받는 중\n        </Badge.Root>\n      ))}\n    </div>\n  </>\n);",
+          "template": [
+            "const TonesAndSizes = () => (\n  <>\n    {variants.map((variant) => (\n      <div key={variant} style={row}>\n        {Object.entries(labels).map(([tone, label]) => (\n          <Badge.Root key={tone} variant={variant} tone={tone as keyof typeof labels}>\n            {label}\n          </Badge.Root>\n        ))}\n      </div>\n    ))}\n    <div style={row}>\n      {sizes.map((size) => (\n        <Badge.Root key={size} size={size} tone=\"accent\">\n          받는 중\n        </Badge.Root>\n      ))}\n    </div>\n  </>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

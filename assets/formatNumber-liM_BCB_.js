@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./stringifyLocale-BJNkedg0.js";function e(n,e){let r=JSON.stringify({locale:t(n),options:e}),a=i.get(r);if(a)return a;let o=new Intl.NumberFormat(n,e);return i.set(r,o),o}function r(n,t,r){return n==null?``:e(t,r).format(n)}var i;function a(){return(a=n((()=>{i=new Map})))()}export{e as n,a as r,r as t};

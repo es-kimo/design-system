@@ -1,0 +1,129 @@
+{
+  "components": {
+    "emptystate": {
+      "id": "emptystate",
+      "path": "./src/components/empty-state/empty-state.stories.tsx",
+      "name": "EmptyState.Root",
+      "description": "What a list, a search result or a first-run screen shows when there is nothing in it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EmptyState.Root",
+        "exportName": "EmptyState",
+        "filePath": "src/components/empty-state/index.ts",
+        "props": {
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ComponentRenderFn<HTMLProps, {}> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseRenderComponentProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/use-render/useRender.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/use-render/useRender.d.mts"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"neutral\" | \"accent\" | \"danger\" | \"success\" | \"warning\"",
+              "value": [
+                {
+                  "value": "\"neutral\""
+                },
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                }
+              ]
+            },
+            "description": "Colors the icon and nothing else: an error is the same structure with `tone=\"danger\"`.",
+            "defaultValue": {
+              "value": "'neutral'"
+            },
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/empty-state/empty-state.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/empty-state/empty-state.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 280
+          }
+        ]
+      },
+      "argTypes": {
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ComponentRenderFn<HTMLProps, {}> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ComponentRenderFn<HTMLProps, {}> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "Colors the icon and nothing else: an error is the same structure with `tone=\"danger\"`.",
+          "type": {
+            "required": false,
+            "raw": "\"neutral\" | \"accent\" | \"danger\" | \"success\" | \"warning\"",
+            "name": "enum",
+            "value": [
+              "neutral",
+              "accent",
+              "danger",
+              "success",
+              "warning"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"neutral\" | \"accent\" | \"danger\" | \"success\" | \"warning\""
+            },
+            "defaultValue": {
+              "summary": "'neutral'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

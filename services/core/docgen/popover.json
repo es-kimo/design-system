@@ -1,0 +1,358 @@
+{
+  "components": {
+    "popover": {
+      "id": "popover",
+      "path": "./src/components/popover/popover.stories.tsx",
+      "name": "Popover.Root",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Popover.Root",
+        "exportName": "Popover",
+        "filePath": "src/components/popover/index.ts",
+        "props": {
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the popover is initially open.\n\nTo render a controlled popover, use the `open` prop instead.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the popover is currently open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean, eventDetails: PopoverRootChangeEventDetails) => void"
+            },
+            "description": "Event handler called when the popover is opened or closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "onOpenChangeComplete": {
+            "name": "onOpenChangeComplete",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Event handler called after any animations complete when the popover is opened or closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "actionsRef": {
+            "name": "actionsRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<PopoverRootActions | null>"
+            },
+            "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the popover after an externally controlled closing animation finishes.\nCall `preventUnmountOnClose()` in `onOpenChange` first, otherwise the popover completes closing on its own.\nWhether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the popover imperatively when called.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "modal": {
+            "name": "modal",
+            "required": false,
+            "type": {
+              "name": "\"trap-focus\" | boolean | undefined"
+            },
+            "description": "Determines if the popover enters a modal state when open.\n- `true`: user interaction is limited to the popover: document page scroll is locked, and pointer interactions on outside elements are disabled.\n- `false`: user interaction with the rest of the document is allowed.\n- `'trap-focus'`: focus is trapped inside the popover, but document page scroll is not locked and pointer interactions outside of it remain enabled.\n\nOn touch devices, a `true` modal blocks outside taps but leaves the page scrollable unless the popup spans nearly the full viewport width, matching native iOS behavior.\n\nWhen `modal` is `true`, focus trapping is enabled only if `<Popover.Close>` is rendered\ninside `<Popover.Popup>`. It can be visually hidden with your own CSS if needed, such as\nTailwind's `sr-only` utility.\n\nWhen `modal` is `'trap-focus'`, render `<Popover.Close>` inside `<Popover.Popup>` so touch\nscreen readers can escape the popup.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "triggerId": {
+            "name": "triggerId",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "ID of the trigger that the popover is associated with.\nThis is useful in conjunction with the `open` prop to create a controlled popover.\nThere's no need to specify this prop when the popover is uncontrolled (that is, when the `open` prop is not set).",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "defaultTriggerId": {
+            "name": "defaultTriggerId",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "ID of the trigger that the popover is associated with.\nThis is useful in conjunction with the `defaultOpen` prop to create an initially open popover.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "handle": {
+            "name": "handle",
+            "required": false,
+            "type": {
+              "name": "PopoverHandle<Payload>"
+            },
+            "description": "A handle to associate the popover with a trigger.\nIf specified, allows external triggers to control the popover's open state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "PayloadChildRenderFunction<Payload> | ReactNode"
+            },
+            "description": "The content of the popover.\nThis can be a regular React node or a render function that receives the `payload` of the active trigger.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          }
+        },
+        "typeParams": "Payload = unknown"
+      },
+      "argTypes": {
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the popover is initially open.\n\nTo render a controlled popover, use the `open` prop instead.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the popover is currently open.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Event handler called when the popover is opened or closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean, eventDetails: PopoverRootChangeEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean, eventDetails: PopoverRootChangeEventDetails) => void"
+            }
+          }
+        },
+        "onOpenChangeComplete": {
+          "name": "onOpenChangeComplete",
+          "description": "Event handler called after any animations complete when the popover is opened or closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "actionsRef": {
+          "name": "actionsRef",
+          "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the popover after an externally controlled closing animation finishes.\nCall `preventUnmountOnClose()` in `onOpenChange` first, otherwise the popover completes closing on its own.\nWhether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the popover imperatively when called.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<PopoverRootActions | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<PopoverRootActions | null>"
+            }
+          }
+        },
+        "modal": {
+          "name": "modal",
+          "description": "Determines if the popover enters a modal state when open.\n- `true`: user interaction is limited to the popover: document page scroll is locked, and pointer interactions on outside elements are disabled.\n- `false`: user interaction with the rest of the document is allowed.\n- `'trap-focus'`: focus is trapped inside the popover, but document page scroll is not locked and pointer interactions outside of it remain enabled.\n\nOn touch devices, a `true` modal blocks outside taps but leaves the page scrollable unless the popup spans nearly the full viewport width, matching native iOS behavior.\n\nWhen `modal` is `true`, focus trapping is enabled only if `<Popover.Close>` is rendered\ninside `<Popover.Popup>`. It can be visually hidden with your own CSS if needed, such as\nTailwind's `sr-only` utility.\n\nWhen `modal` is `'trap-focus'`, render `<Popover.Close>` inside `<Popover.Popup>` so touch\nscreen readers can escape the popup.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"trap-focus\" | boolean | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"trap-focus\" | boolean | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "triggerId": {
+          "name": "triggerId",
+          "description": "ID of the trigger that the popover is associated with.\nThis is useful in conjunction with the `open` prop to create a controlled popover.\nThere's no need to specify this prop when the popover is uncontrolled (that is, when the `open` prop is not set).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "defaultTriggerId": {
+          "name": "defaultTriggerId",
+          "description": "ID of the trigger that the popover is associated with.\nThis is useful in conjunction with the `defaultOpen` prop to create an initially open popover.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "handle": {
+          "name": "handle",
+          "description": "A handle to associate the popover with a trigger.\nIf specified, allows external triggers to control the popover's open state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PopoverHandle<Payload>"
+          },
+          "table": {
+            "type": {
+              "summary": "PopoverHandle<Payload>"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The content of the popover.\nThis can be a regular React node or a render function that receives the `payload` of the active trigger.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PayloadChildRenderFunction<Payload> | ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "PayloadChildRenderFunction<Payload> | ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

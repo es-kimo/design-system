@@ -1,0 +1,21 @@
+{
+  "components": {
+    "alert": {
+      "id": "alert",
+      "name": "Alert.Root",
+      "path": "./src/components/alert/alert.stories.tsx",
+      "import": "import {\n  Alert,\n  CircleAlertIcon,\n  CircleCheckIcon,\n  InfoIcon,\n  SettingsIcon,\n  TriangleAlertIcon,\n} from '@es-kimo/design-system';",
+      "stories": {
+        "alert--tones-and-variants": {
+          "id": "alert--tones-and-variants",
+          "name": "Tones And Variants",
+          "snippet": "const TonesAndVariants = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, padding: 12 }}>\n    {messages.map(({ tone, icon, title, description, ...props }) =>\n      variants.map((variant) => (\n        <Alert.Root key={`${tone}-${variant}`} tone={tone} variant={variant} {...props}>\n          <Alert.Icon>{icon}</Alert.Icon>\n          <Alert.Title>{title}</Alert.Title>\n          <Alert.Description>{description}</Alert.Description>\n        </Alert.Root>\n      )),\n    )}\n  </div>\n);",
+          "template": [
+            "const TonesAndVariants = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, padding: 12 }}>\n    {messages.map(({ tone, icon, title, description, ...props }) =>\n      variants.map((variant) => (\n        <Alert.Root key={`${tone}-${variant}`} tone={tone} variant={variant} {...props}>\n          <Alert.Icon>{icon}</Alert.Icon>\n          <Alert.Title>{title}</Alert.Title>\n          <Alert.Description>{description}</Alert.Description>\n        </Alert.Root>\n      )),\n    )}\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

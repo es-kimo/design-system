@@ -1,0 +1,30 @@
+{
+  "components": {
+    "sheet": {
+      "id": "sheet",
+      "name": "Sheet.Root",
+      "path": "./src/components/sheet/sheet.stories.tsx",
+      "import": "import { Button, Field, Input, Sheet, XIcon } from '@es-kimo/design-system';",
+      "stories": {
+        "sheet--bottom": {
+          "id": "sheet--bottom",
+          "name": "Bottom",
+          "snippet": "const Bottom = () => (\n  <Sheet.Root defaultOpen>\n    <Sheet.Trigger render={<Button.Root variant=\"soft\" tone=\"neutral\" />}>보내기</Sheet.Trigger>\n    <Sheet.Portal>\n      <Sheet.Backdrop />\n      <Sheet.Viewport>\n        <Sheet.Popup>\n          <Sheet.Content>\n            <Sheet.Title>이대로 보낼까요?</Sheet.Title>\n            <Sheet.Description>보낸 뒤에도 마감 전까지는 고칠 수 있어요.</Sheet.Description>\n            <div style={{ display: 'flex', gap: 8, marginTop: 24 }}>\n              <Sheet.Close\n                render={<Button.Root variant=\"soft\" tone=\"neutral\" size=\"lg\" />}\n                style={{ flex: 1 }}\n              >\n                고치기\n              </Sheet.Close>\n              <Sheet.Close render={<Button.Root size=\"lg\" />} style={{ flex: 2 }}>\n                보내기\n              </Sheet.Close>\n            </div>\n          </Sheet.Content>\n        </Sheet.Popup>\n      </Sheet.Viewport>\n    </Sheet.Portal>\n  </Sheet.Root>\n);",
+          "template": [
+            "const Bottom = () => (\n  <Sheet.Root defaultOpen>\n    <Sheet.Trigger render={<Button.Root variant=\"soft\" tone=\"neutral\" />}>보내기</Sheet.Trigger>\n    <Sheet.Portal>\n      <Sheet.Backdrop />\n      <Sheet.Viewport>\n        <Sheet.Popup>\n          <Sheet.Content>\n            <Sheet.Title>이대로 보낼까요?</Sheet.Title>\n            <Sheet.Description>보낸 뒤에도 마감 전까지는 고칠 수 있어요.</Sheet.Description>\n            <div style={{ display: 'flex', gap: 8, marginTop: 24 }}>\n              <Sheet.Close\n                render={<Button.Root variant=\"soft\" tone=\"neutral\" size=\"lg\" />}\n                style={{ flex: 1 }}\n              >\n                고치기\n              </Sheet.Close>\n              <Sheet.Close render={<Button.Root size=\"lg\" />} style={{ flex: 2 }}>\n                보내기\n              </Sheet.Close>\n            </div>\n          </Sheet.Content>\n        </Sheet.Popup>\n      </Sheet.Viewport>\n    </Sheet.Portal>\n  </Sheet.Root>\n);"
+          ]
+        },
+        "sheet--right": {
+          "id": "sheet--right",
+          "name": "Right",
+          "snippet": "const Right = () => (\n  <Sheet.Root defaultOpen swipeDirection=\"right\">\n    <Sheet.Trigger render={<Button.Root variant=\"soft\" tone=\"neutral\" />}>\n      멤버 초대\n    </Sheet.Trigger>\n    <Sheet.Portal>\n      <Sheet.Backdrop />\n      <Sheet.Viewport>\n        <Sheet.Popup>\n          <Sheet.Content>\n            <Sheet.Header>\n              <Sheet.Title>멤버 초대</Sheet.Title>\n              <Sheet.Close\n                render={<Button.Root variant=\"ghost\" tone=\"neutral\" size=\"sm\" />}\n                aria-label=\"닫기\"\n              >\n                <XIcon />\n              </Sheet.Close>\n            </Sheet.Header>\n            <Sheet.Body>\n              <Sheet.Description>\n                초대받은 분은 링크를 누르면 바로 모임에 들어와요.\n              </Sheet.Description>\n              <Field.Root style={{ marginTop: 24 }}>\n                <Field.Label>이메일</Field.Label>\n                <Input.Root type=\"email\" placeholder=\"name@example.com\" />\n                <Field.Description>한 번에 한 명씩 초대할 수 있어요.</Field.Description>\n              </Field.Root>\n            </Sheet.Body>\n            <Sheet.Footer>\n              <Sheet.Close render={<Button.Root variant=\"soft\" tone=\"neutral\" />}>\n                취소\n              </Sheet.Close>\n              <Sheet.Close render={<Button.Root />}>초대 보내기</Sheet.Close>\n            </Sheet.Footer>\n          </Sheet.Content>\n        </Sheet.Popup>\n      </Sheet.Viewport>\n    </Sheet.Portal>\n  </Sheet.Root>\n);",
+          "template": [
+            "const Right = () => (\n  <Sheet.Root defaultOpen swipeDirection=\"right\">\n    <Sheet.Trigger render={<Button.Root variant=\"soft\" tone=\"neutral\" />}>\n      멤버 초대\n    </Sheet.Trigger>\n    <Sheet.Portal>\n      <Sheet.Backdrop />\n      <Sheet.Viewport>\n        <Sheet.Popup>\n          <Sheet.Content>\n            <Sheet.Header>\n              <Sheet.Title>멤버 초대</Sheet.Title>\n              <Sheet.Close\n                render={<Button.Root variant=\"ghost\" tone=\"neutral\" size=\"sm\" />}\n                aria-label=\"닫기\"\n              >\n                <XIcon />\n              </Sheet.Close>\n            </Sheet.Header>\n            <Sheet.Body>\n              <Sheet.Description>\n                초대받은 분은 링크를 누르면 바로 모임에 들어와요.\n              </Sheet.Description>\n              <Field.Root style={{ marginTop: 24 }}>\n                <Field.Label>이메일</Field.Label>\n                <Input.Root type=\"email\" placeholder=\"name@example.com\" />\n                <Field.Description>한 번에 한 명씩 초대할 수 있어요.</Field.Description>\n              </Field.Root>\n            </Sheet.Body>\n            <Sheet.Footer>\n              <Sheet.Close render={<Button.Root variant=\"soft\" tone=\"neutral\" />}>\n                취소\n              </Sheet.Close>\n              <Sheet.Close render={<Button.Root />}>초대 보내기</Sheet.Close>\n            </Sheet.Footer>\n          </Sheet.Content>\n        </Sheet.Popup>\n      </Sheet.Viewport>\n    </Sheet.Portal>\n  </Sheet.Root>\n);"
+          ],
+          "description": "From the side on a wide screen: the head and the foot stay, and only the body scrolls."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

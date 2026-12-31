@@ -1,0 +1,1 @@
+import{a,n}from"./rolldown-runtime-Dxh6kD9_.js";import{n as i}from"./iframe-CaGSm4q9.js";import{n as r,t}from"./formatErrorMessage-EHx1kepv.js";function e(a){let n=o.useContext(s);if(n===void 0&&!a)throw Error(t(16));return n}var o,s;function c(){return(c=n((()=>{r(),o=a(i(),1),s=o.createContext(void 0)})))()}export{c as n,e as r,s as t};

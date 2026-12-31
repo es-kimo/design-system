@@ -1,0 +1,30 @@
+{
+  "components": {
+    "tabs": {
+      "id": "tabs",
+      "name": "Tabs.Root",
+      "path": "./src/components/tabs/tabs.stories.tsx",
+      "import": "import { Tabs } from '@es-kimo/design-system';",
+      "stories": {
+        "tabs--sizes-and-states": {
+          "id": "tabs--sizes-and-states",
+          "name": "Sizes And States",
+          "snippet": "const SizesAndStates = () => (\n  <div style={{ display: 'grid', gap: 24, padding: 16 }}>\n    {sizes.map((size) => (\n      <Tabs.Root key={size} defaultValue=\"all\">\n        <Tabs.List size={size}>\n          <Tabs.Tab value=\"all\">전체 4</Tabs.Tab>\n          <Tabs.Tab value=\"in\">받을 돈 2</Tabs.Tab>\n          <Tabs.Tab value=\"out\">보낼 돈 1</Tabs.Tab>\n          <Tabs.Tab value=\"done\" disabled>\n            끝난 정산 0\n          </Tabs.Tab>\n          <Tabs.Indicator />\n        </Tabs.List>\n        <Tabs.Panel value=\"all\" style={{ paddingBlock: 12 }}>\n          진행 중인 정산을 모두 보여줘요.\n        </Tabs.Panel>\n        <Tabs.Panel value=\"in\" style={{ paddingBlock: 12 }}>\n          받을 돈만 보여줘요.\n        </Tabs.Panel>\n        <Tabs.Panel value=\"out\" style={{ paddingBlock: 12 }}>\n          보낼 돈만 보여줘요.\n        </Tabs.Panel>\n      </Tabs.Root>\n    ))}\n  </div>\n);",
+          "template": [
+            "const SizesAndStates = () => (\n  <div style={{ display: 'grid', gap: 24, padding: 16 }}>\n    {sizes.map((size) => (\n      <Tabs.Root key={size} defaultValue=\"all\">\n        <Tabs.List size={size}>\n          <Tabs.Tab value=\"all\">전체 4</Tabs.Tab>\n          <Tabs.Tab value=\"in\">받을 돈 2</Tabs.Tab>\n          <Tabs.Tab value=\"out\">보낼 돈 1</Tabs.Tab>\n          <Tabs.Tab value=\"done\" disabled>\n            끝난 정산 0\n          </Tabs.Tab>\n          <Tabs.Indicator />\n        </Tabs.List>\n        <Tabs.Panel value=\"all\" style={{ paddingBlock: 12 }}>\n          진행 중인 정산을 모두 보여줘요.\n        </Tabs.Panel>\n        <Tabs.Panel value=\"in\" style={{ paddingBlock: 12 }}>\n          받을 돈만 보여줘요.\n        </Tabs.Panel>\n        <Tabs.Panel value=\"out\" style={{ paddingBlock: 12 }}>\n          보낼 돈만 보여줘요.\n        </Tabs.Panel>\n      </Tabs.Root>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "tabs--vertical-and-overflow": {
+          "id": "tabs--vertical-and-overflow",
+          "name": "Vertical And Overflow",
+          "snippet": "const VerticalAndOverflow = () => (\n  <div style={{ display: 'grid', gap: 32, padding: 16 }}>\n    <Tabs.Root orientation=\"vertical\" defaultValue=\"alerts\">\n      <Tabs.List style={{ width: 176 }}>\n        {settings.map(([value, name]) => (\n          <Tabs.Tab key={value} value={value}>\n            {name}\n          </Tabs.Tab>\n        ))}\n        <Tabs.Indicator />\n      </Tabs.List>\n      {settings.map(([value, , text]) => (\n        <Tabs.Panel key={value} value={value} style={{ paddingBlock: 12 }}>\n          {text}\n        </Tabs.Panel>\n      ))}\n    </Tabs.Root>\n    <Tabs.Root defaultValue={many[0]} style={{ width: 420 }}>\n      <Tabs.List>\n        {many.map((name) => (\n          <Tabs.Tab key={name} value={name}>\n            {name}\n          </Tabs.Tab>\n        ))}\n        <Tabs.Indicator />\n      </Tabs.List>\n      {many.map((name) => (\n        <Tabs.Panel key={name} value={name} style={{ paddingBlock: 12 }}>\n          {name}만 보여줘요.\n        </Tabs.Panel>\n      ))}\n    </Tabs.Root>\n  </div>\n);",
+          "template": [
+            "const VerticalAndOverflow = () => (\n  <div style={{ display: 'grid', gap: 32, padding: 16 }}>\n    <Tabs.Root orientation=\"vertical\" defaultValue=\"alerts\">\n      <Tabs.List style={{ width: 176 }}>\n        {settings.map(([value, name]) => (\n          <Tabs.Tab key={value} value={value}>\n            {name}\n          </Tabs.Tab>\n        ))}\n        <Tabs.Indicator />\n      </Tabs.List>\n      {settings.map(([value, , text]) => (\n        <Tabs.Panel key={value} value={value} style={{ paddingBlock: 12 }}>\n          {text}\n        </Tabs.Panel>\n      ))}\n    </Tabs.Root>\n    <Tabs.Root defaultValue={many[0]} style={{ width: 420 }}>\n      <Tabs.List>\n        {many.map((name) => (\n          <Tabs.Tab key={name} value={name}>\n            {name}\n          </Tabs.Tab>\n        ))}\n        <Tabs.Indicator />\n      </Tabs.List>\n      {many.map((name) => (\n        <Tabs.Panel key={name} value={name} style={{ paddingBlock: 12 }}>\n          {name}만 보여줘요.\n        </Tabs.Panel>\n      ))}\n    </Tabs.Root>\n  </div>\n);"
+          ],
+          "description": "Vertical tabs are for a wide screen. More tabs than fit slide sideways instead of wrapping."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "autocomplete": {
+      "id": "autocomplete",
+      "name": "Autocomplete.Root",
+      "path": "./src/components/autocomplete/autocomplete.stories.tsx",
+      "import": "import { Autocomplete, ClockIcon, Field, XIcon } from '@es-kimo/design-system';",
+      "stories": {
+        "autocomplete--states": {
+          "id": "autocomplete--states",
+          "name": "States",
+          "snippet": "const States = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 24, padding: 12 }}>\n    <div style={{ width: 240 }}>\n      <Field.Root>\n        <Field.Label>모임 이름{required}</Field.Label>\n        <Name open />\n      </Field.Root>\n    </div>\n    <div style={{ width: 240 }}>\n      <Field.Root>\n        <Field.Label>모임 이름{required}</Field.Label>\n        <Name defaultValue=\"주말\" open />\n      </Field.Root>\n    </div>\n    <div style={{ display: 'grid', gap: 20, width: 240 }}>\n      <Field.Root>\n        <Field.Label>모임 이름{required}</Field.Label>\n        <Name defaultValue=\"주말 등산 모임\" />\n        <Field.Description>{help}</Field.Description>\n      </Field.Root>\n      <Field.Root invalid>\n        <Field.Label>모임 이름{required}</Field.Label>\n        <Name defaultValue=\"주\" />\n        <Field.Error match>두 글자 이상 적어 주세요.</Field.Error>\n      </Field.Root>\n      <Field.Root disabled>\n        <Field.Label>Disabled</Field.Label>\n        <Name />\n        <Field.Description>{help}</Field.Description>\n      </Field.Root>\n    </div>\n  </div>\n);",
+          "template": [
+            "const States = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 24, padding: 12 }}>\n    <div style={{ width: 240 }}>\n      <Field.Root>\n        <Field.Label>모임 이름{required}</Field.Label>\n        <Name open />\n      </Field.Root>\n    </div>\n    <div style={{ width: 240 }}>\n      <Field.Root>\n        <Field.Label>모임 이름{required}</Field.Label>\n        <Name defaultValue=\"주말\" open />\n      </Field.Root>\n    </div>\n    <div style={{ display: 'grid', gap: 20, width: 240 }}>\n      <Field.Root>\n        <Field.Label>모임 이름{required}</Field.Label>\n        <Name defaultValue=\"주말 등산 모임\" />\n        <Field.Description>{help}</Field.Description>\n      </Field.Root>\n      <Field.Root invalid>\n        <Field.Label>모임 이름{required}</Field.Label>\n        <Name defaultValue=\"주\" />\n        <Field.Error match>두 글자 이상 적어 주세요.</Field.Error>\n      </Field.Root>\n      <Field.Root disabled>\n        <Field.Label>Disabled</Field.Label>\n        <Name />\n        <Field.Description>{help}</Field.Description>\n      </Field.Root>\n    </div>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

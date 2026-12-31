@@ -1,0 +1,910 @@
+{
+  "components": {
+    "numberfield": {
+      "id": "numberfield",
+      "path": "./src/components/number-field/number-field.stories.tsx",
+      "name": "NumberField.Root",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "NumberField.Root",
+        "exportName": "NumberField",
+        "filePath": "src/components/number-field/index.ts",
+        "props": {
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string | ((state: NumberFieldRootState) => string | undefined) | undefined"
+            },
+            "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ComponentRenderFn<HTMLProps, NumberFieldRootState> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties | ((state: NumberFieldRootState) => CSSProperties | undefined) | undefined"
+            },
+            "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The id of the input element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The minimum value of the input element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The maximum value of the input element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "allowOutOfRange": {
+            "name": "allowOutOfRange",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When true, direct text entry may be outside the `min`/`max` range without clamping,\nso native range underflow/overflow validation can occur.\nStep-based interactions (keyboard arrows, buttons, wheel, scrub) still clamp.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "smallStep": {
+            "name": "smallStep",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The small step value of the input element when incrementing while the alt key is held.\nSnaps to multiples of this value when `snapOnStep` is enabled.",
+            "defaultValue": {
+              "value": "0.1"
+            },
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "step": {
+            "name": "step",
+            "required": false,
+            "type": {
+              "name": "number | \"any\" | undefined"
+            },
+            "description": "Amount to increment and decrement with the buttons and arrow keys, or to scrub with pointer movement in the scrub area.\nTo always enable step validation on form submission, specify the `min` prop explicitly in conjunction with this prop.\nSpecify `step=\"any\"` to always disable step validation; interactive stepping then uses a base amount of `1`, while the alt and shift keys still step by `smallStep` and `largeStep`.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "largeStep": {
+            "name": "largeStep",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The large step value of the input element when incrementing while the shift key is held.\nSnaps to multiples of this value when `snapOnStep` is enabled.",
+            "defaultValue": {
+              "value": "10"
+            },
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the user must enter a value before submitting a form.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the component should ignore user interaction.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the user should be unable to change the field value.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the field when a form is submitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "form": {
+            "name": "form",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the form that owns the hidden input.\nUseful when the number field is rendered outside the form.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "number | null | undefined"
+            },
+            "description": "The raw numeric value of the field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The uncontrolled value of the field when it's initially rendered.\n\nTo render a controlled number field, use the `value` prop instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "allowWheelScrub": {
+            "name": "allowWheelScrub",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to allow the user to scrub the input value with the mouse wheel while focused and\nhovering over the input.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "snapOnStep": {
+            "name": "snapOnStep",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the value should snap to the nearest step when incrementing or decrementing.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "NumberFormatOptions"
+            },
+            "description": "Options to format the input value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: number | null, eventDetails: NumberFieldRootChangeEventDetails) => void"
+            },
+            "description": "Callback fired when the number value changes.\n\nThe `eventDetails.reason` indicates what triggered the change:\n- `'input-change'` for parseable typing or programmatic text updates\n- `'input-clear'` when the field becomes empty\n- `'input-blur'` when formatting (and clamping, if enabled) occurs on blur\n- `'input-paste'` for paste interactions\n- `'keyboard'` for arrow-key/Home/End stepping (typing digits uses `'input-change'`/`'input-clear'`)\n- `'increment-press'` / `'decrement-press'` for button presses on the increment and decrement controls\n- `'wheel'` for wheel-based scrubbing\n- `'scrub'` for scrub area drags",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "onValueCommitted": {
+            "name": "onValueCommitted",
+            "required": false,
+            "type": {
+              "name": "(value: number | null, eventDetails: NumberFieldRootCommitEventDetails) => void"
+            },
+            "description": "Callback function that is fired when the value is committed.\nIt runs later than `onValueChange`, when:\n- The input is blurred after typing a value.\n- The pointer is released after scrubbing or pressing the increment/decrement buttons.\n\nIt runs simultaneously with `onValueChange` when interacting with the keyboard or the\nmouse wheel.\n\n**Warning**: This is a generic event not a change event.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "locale": {
+            "name": "locale",
+            "required": false,
+            "type": {
+              "name": "LocalesArgument"
+            },
+            "description": "The locale of the input element.\nDefaults to the user's runtime locale.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "inputRef": {
+            "name": "inputRef",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "A ref to access the hidden input element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.mts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/number-field/number-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/number-field/number-field.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "AriaAttributes",
+              "HTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 273
+          }
+        ]
+      },
+      "argTypes": {
+        "className": {
+          "name": "className",
+          "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ((state: NumberFieldRootState) => string | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ((state: NumberFieldRootState) => string | undefined) | undefined"
+            }
+          }
+        },
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ComponentRenderFn<HTMLProps, NumberFieldRootState> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ComponentRenderFn<HTMLProps, NumberFieldRootState> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties | ((state: NumberFieldRootState) => CSSProperties | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties | ((state: NumberFieldRootState) => CSSProperties | undefined) | undefined"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "The id of the input element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "The minimum value of the input element.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The maximum value of the input element.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "allowOutOfRange": {
+          "name": "allowOutOfRange",
+          "description": "When true, direct text entry may be outside the `min`/`max` range without clamping,\nso native range underflow/overflow validation can occur.\nStep-based interactions (keyboard arrows, buttons, wheel, scrub) still clamp.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "smallStep": {
+          "name": "smallStep",
+          "description": "The small step value of the input element when incrementing while the alt key is held.\nSnaps to multiples of this value when `snapOnStep` is enabled.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0.1"
+            }
+          }
+        },
+        "step": {
+          "name": "step",
+          "description": "Amount to increment and decrement with the buttons and arrow keys, or to scrub with pointer movement in the scrub area.\nTo always enable step validation on form submission, specify the `min` prop explicitly in conjunction with this prop.\nSpecify `step=\"any\"` to always disable step validation; interactive stepping then uses a base amount of `1`, while the alt and shift keys still step by `smallStep` and `largeStep`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | \"any\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | \"any\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "largeStep": {
+          "name": "largeStep",
+          "description": "The large step value of the input element when incrementing while the shift key is held.\nSnaps to multiples of this value when `snapOnStep` is enabled.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "10"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether the user must enter a value before submitting a form.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the component should ignore user interaction.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "readOnly": {
+          "name": "readOnly",
+          "description": "Whether the user should be unable to change the field value.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Identifies the field when a form is submitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "form": {
+          "name": "form",
+          "description": "Identifies the form that owns the hidden input.\nUseful when the number field is rendered outside the form.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The raw numeric value of the field.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The uncontrolled value of the field when it's initially rendered.\n\nTo render a controlled number field, use the `value` prop instead.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "allowWheelScrub": {
+          "name": "allowWheelScrub",
+          "description": "Whether to allow the user to scrub the input value with the mouse wheel while focused and\nhovering over the input.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "snapOnStep": {
+          "name": "snapOnStep",
+          "description": "Whether the value should snap to the nearest step when incrementing or decrementing.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "Options to format the input value.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "NumberFormatOptions"
+          },
+          "table": {
+            "type": {
+              "summary": "NumberFormatOptions"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Callback fired when the number value changes.\n\nThe `eventDetails.reason` indicates what triggered the change:\n- `'input-change'` for parseable typing or programmatic text updates\n- `'input-clear'` when the field becomes empty\n- `'input-blur'` when formatting (and clamping, if enabled) occurs on blur\n- `'input-paste'` for paste interactions\n- `'keyboard'` for arrow-key/Home/End stepping (typing digits uses `'input-change'`/`'input-clear'`)\n- `'increment-press'` / `'decrement-press'` for button presses on the increment and decrement controls\n- `'wheel'` for wheel-based scrubbing\n- `'scrub'` for scrub area drags",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number | null, eventDetails: NumberFieldRootChangeEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number | null, eventDetails: NumberFieldRootChangeEventDetails) => void"
+            }
+          }
+        },
+        "onValueCommitted": {
+          "name": "onValueCommitted",
+          "description": "Callback function that is fired when the value is committed.\nIt runs later than `onValueChange`, when:\n- The input is blurred after typing a value.\n- The pointer is released after scrubbing or pressing the increment/decrement buttons.\n\nIt runs simultaneously with `onValueChange` when interacting with the keyboard or the\nmouse wheel.\n\n**Warning**: This is a generic event not a change event.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number | null, eventDetails: NumberFieldRootCommitEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number | null, eventDetails: NumberFieldRootCommitEventDetails) => void"
+            }
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "The locale of the input element.\nDefaults to the user's runtime locale.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LocalesArgument"
+          },
+          "table": {
+            "type": {
+              "summary": "LocalesArgument"
+            }
+          }
+        },
+        "inputRef": {
+          "name": "inputRef",
+          "description": "A ref to access the hidden input element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLInputElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLInputElement> | undefined"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{r,t}from"./formatNumber-liM_BCB_.js";function e(n,r,e,i){return n==null||r==null?``:i?t(n,e,i):t(r/100,e,{style:`percent`})}function i(){return(i=n((()=>{r()})))()}function a(){return(a=n((()=>{})))()}export{e as n,i as r,a as t};

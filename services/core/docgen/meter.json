@@ -1,0 +1,483 @@
+{
+  "components": {
+    "meter": {
+      "id": "meter",
+      "path": "./src/components/meter/meter.stories.tsx",
+      "name": "Meter.Root",
+      "description": "How much there is of something. Work that is under way is a `Progress`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Meter.Root",
+        "exportName": "Meter",
+        "filePath": "src/components/meter/index.ts",
+        "props": {
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string | ((state: MeterRootState) => string | undefined) | undefined"
+            },
+            "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ComponentRenderFn<HTMLProps, MeterRootState> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties | ((state: MeterRootState) => CSSProperties | undefined) | undefined"
+            },
+            "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "aria-valuetext": {
+            "name": "aria-valuetext",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A string value that provides a user-friendly name for `aria-valuenow`, the current value of the meter.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MeterRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/meter/root/MeterRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "MeterRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/meter/root/MeterRoot.d.mts"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "NumberFormatOptions"
+            },
+            "description": "Options to format the value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MeterRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/meter/root/MeterRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "MeterRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/meter/root/MeterRoot.d.mts"
+              }
+            ]
+          },
+          "getAriaValueText": {
+            "name": "getAriaValueText",
+            "required": false,
+            "type": {
+              "name": "(formattedValue: string, value: number) => string"
+            },
+            "description": "A function that returns a string value that provides a human-readable text alternative for `aria-valuenow`, the current value of the meter.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MeterRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/meter/root/MeterRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "MeterRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/meter/root/MeterRoot.d.mts"
+              }
+            ]
+          },
+          "locale": {
+            "name": "locale",
+            "required": false,
+            "type": {
+              "name": "LocalesArgument"
+            },
+            "description": "The locale used by `Intl.NumberFormat` when formatting the value.\nDefaults to the user's runtime locale.\nWhen server rendering, `en-US` is used until hydration.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MeterRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/meter/root/MeterRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "MeterRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/meter/root/MeterRoot.d.mts"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The maximum value",
+            "defaultValue": {
+              "value": "100"
+            },
+            "parent": {
+              "name": "MeterRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/meter/root/MeterRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "MeterRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/meter/root/MeterRoot.d.mts"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The minimum value",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "MeterRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/meter/root/MeterRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "MeterRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/meter/root/MeterRoot.d.mts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "The current value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MeterRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/meter/root/MeterRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "MeterRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/meter/root/MeterRoot.d.mts"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"accent\" | \"success\" | \"warning\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "The color of the bar. Anything but `accent` means something, and the line of text beside\nthe meter says what.",
+            "defaultValue": {
+              "value": "'accent'"
+            },
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/meter/meter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/meter/meter.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/meter/meter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/meter/meter.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "AriaAttributes",
+              "HTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 274
+          }
+        ]
+      },
+      "argTypes": {
+        "className": {
+          "name": "className",
+          "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ((state: MeterRootState) => string | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ((state: MeterRootState) => string | undefined) | undefined"
+            }
+          }
+        },
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ComponentRenderFn<HTMLProps, MeterRootState> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ComponentRenderFn<HTMLProps, MeterRootState> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties | ((state: MeterRootState) => CSSProperties | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties | ((state: MeterRootState) => CSSProperties | undefined) | undefined"
+            }
+          }
+        },
+        "aria-valuetext": {
+          "name": "aria-valuetext",
+          "description": "A string value that provides a user-friendly name for `aria-valuenow`, the current value of the meter.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "Options to format the value.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "NumberFormatOptions"
+          },
+          "table": {
+            "type": {
+              "summary": "NumberFormatOptions"
+            }
+          }
+        },
+        "getAriaValueText": {
+          "name": "getAriaValueText",
+          "description": "A function that returns a string value that provides a human-readable text alternative for `aria-valuenow`, the current value of the meter.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(formattedValue: string, value: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(formattedValue: string, value: number) => string"
+            }
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "The locale used by `Intl.NumberFormat` when formatting the value.\nDefaults to the user's runtime locale.\nWhen server rendering, `en-US` is used until hydration.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LocalesArgument"
+          },
+          "table": {
+            "type": {
+              "summary": "LocalesArgument"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The maximum value",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "The minimum value",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The current value.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "The color of the bar. Anything but `accent` means something, and the line of text beside\nthe meter says what.",
+          "type": {
+            "required": false,
+            "raw": "\"accent\" | \"success\" | \"warning\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "accent",
+              "success",
+              "warning",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"accent\" | \"success\" | \"warning\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "'accent'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

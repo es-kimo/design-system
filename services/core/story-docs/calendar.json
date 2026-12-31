@@ -1,0 +1,55 @@
+{
+  "components": {
+    "calendar": {
+      "id": "calendar",
+      "name": "Calendar.Root",
+      "path": "./src/components/calendar/calendar.stories.tsx",
+      "import": "import {\n  Button,\n  Calendar,\n  CalendarIcon,\n  ChevronLeftIcon,\n  ChevronRightIcon,\n  Field,\n  Input,\n  Popover,\n  Sheet,\n} from '@es-kimo/design-system';",
+      "stories": {
+        "calendar--month-and-trigger": {
+          "id": "calendar--month-and-trigger",
+          "name": "Month And Trigger",
+          "snippet": "const MonthAndTrigger = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 32, padding: 16 }}>\n    <div>\n      <p style={caption}>Selected, today, min</p>\n      <Month defaultValue=\"2026-12-24\" aria-label=\"마감일\" />\n    </div>\n    <div>\n      <p style={caption}>Empty</p>\n      <Month defaultMonth=\"2027-02\" aria-label=\"시작일\" />\n    </div>\n    <div style={{ display: 'grid', gap: 12, width: 168 }}>\n      <p style={{ ...caption, margin: 0 }}>Trigger</p>\n      <Calendar.Trigger size=\"sm\">\n        12월 24일 (목)\n        <CalendarIcon />\n      </Calendar.Trigger>\n      <Calendar.Trigger>\n        12월 24일 (목)\n        <CalendarIcon />\n      </Calendar.Trigger>\n      <Calendar.Trigger size=\"lg\">\n        12월 24일 (목)\n        <CalendarIcon />\n      </Calendar.Trigger>\n      <Calendar.Trigger placeholder>\n        날짜 고르기\n        <CalendarIcon />\n      </Calendar.Trigger>\n      <Calendar.Trigger invalid>\n        12월 16일 (수)\n        <CalendarIcon />\n      </Calendar.Trigger>\n      <Calendar.Trigger disabled>\n        12월 24일 (목)\n        <CalendarIcon />\n      </Calendar.Trigger>\n    </div>\n  </div>\n);",
+          "template": [
+            "const MonthAndTrigger = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 32, padding: 16 }}>\n    <div>\n      <p style={caption}>Selected, today, min</p>\n      <Month defaultValue=\"2026-12-24\" aria-label=\"마감일\" />\n    </div>\n    <div>\n      <p style={caption}>Empty</p>\n      <Month defaultMonth=\"2027-02\" aria-label=\"시작일\" />\n    </div>\n    <div style={{ display: 'grid', gap: 12, width: 168 }}>\n      <p style={{ ...caption, margin: 0 }}>Trigger</p>\n      <Calendar.Trigger size=\"sm\">\n        12월 24일 (목)\n        <CalendarIcon />\n      </Calendar.Trigger>\n      <Calendar.Trigger>\n        12월 24일 (목)\n        <CalendarIcon />\n      </Calendar.Trigger>\n      <Calendar.Trigger size=\"lg\">\n        12월 24일 (목)\n        <CalendarIcon />\n      </Calendar.Trigger>\n      <Calendar.Trigger placeholder>\n        날짜 고르기\n        <CalendarIcon />\n      </Calendar.Trigger>\n      <Calendar.Trigger invalid>\n        12월 16일 (수)\n        <CalendarIcon />\n      </Calendar.Trigger>\n      <Calendar.Trigger disabled>\n        12월 24일 (목)\n        <CalendarIcon />\n      </Calendar.Trigger>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "calendar--in-popover": {
+          "id": "calendar--in-popover",
+          "name": "In Popover",
+          "snippet": "const InPopover = () => (\n  <div style={{ padding: 16 }}>\n    <PopoverPicker />\n  </div>\n);",
+          "template": [
+            "const InPopover = () => (\n  <div style={{ padding: 16 }}>\n    <PopoverPicker />\n  </div>\n);"
+          ]
+        },
+        "calendar--in-sheet": {
+          "id": "calendar--in-sheet",
+          "name": "In Sheet",
+          "snippet": "const InSheet = () => <SheetPicker />;",
+          "template": [
+            "const InSheet = () => <SheetPicker />;"
+          ]
+        },
+        "calendar--range": {
+          "id": "calendar--range",
+          "name": "Range",
+          "snippet": "const Range = () => (\n  <div style={{ display: 'grid', gap: 24, padding: 16 }}>\n    <div style={{ display: 'flex', alignItems: 'start', gap: 32 }}>\n      <div>\n        <p style={caption}>Start, preview</p>\n        <Period\n          aria-label=\"기간, 시작만\"\n          defaultMonth=\"2026-12\"\n          defaultValue={{ start: '2026-12-08', end: null }}\n        />\n      </div>\n      <div>\n        <p style={caption}>Start and end</p>\n        <Period aria-label=\"기간\" defaultValue={{ start: '2026-12-08', end: '2026-12-24' }} />\n      </div>\n      <div style={{ display: 'grid', gap: 12, width: 288 }}>\n        <p style={{ ...caption, margin: 0 }}>Trigger</p>\n        <Calendar.Trigger>\n          {Calendar.formatRange({ start: '2026-12-01', end: '2026-12-24' })}\n          <CalendarIcon />\n        </Calendar.Trigger>\n        <Calendar.Trigger>\n          {Calendar.formatRange({ start: '2026-12-24', end: '2027-01-05' })}\n          <CalendarIcon />\n        </Calendar.Trigger>\n        <Calendar.Trigger placeholder>\n          기간 고르기\n          <CalendarIcon />\n        </Calendar.Trigger>\n      </div>\n    </div>\n    <div>\n      <p style={caption}>Two months · {Calendar.countDays(picked)}일</p>\n      <Period months={2} aria-label=\"기간, 두 달\" defaultValue={picked} />\n    </div>\n  </div>\n);",
+          "template": [
+            "const Range = () => (\n  <div style={{ display: 'grid', gap: 24, padding: 16 }}>\n    <div style={{ display: 'flex', alignItems: 'start', gap: 32 }}>\n      <div>\n        <p style={caption}>Start, preview</p>\n        <Period\n          aria-label=\"기간, 시작만\"\n          defaultMonth=\"2026-12\"\n          defaultValue={{ start: '2026-12-08', end: null }}\n        />\n      </div>\n      <div>\n        <p style={caption}>Start and end</p>\n        <Period aria-label=\"기간\" defaultValue={{ start: '2026-12-08', end: '2026-12-24' }} />\n      </div>\n      <div style={{ display: 'grid', gap: 12, width: 288 }}>\n        <p style={{ ...caption, margin: 0 }}>Trigger</p>\n        <Calendar.Trigger>\n          {Calendar.formatRange({ start: '2026-12-01', end: '2026-12-24' })}\n          <CalendarIcon />\n        </Calendar.Trigger>\n        <Calendar.Trigger>\n          {Calendar.formatRange({ start: '2026-12-24', end: '2027-01-05' })}\n          <CalendarIcon />\n        </Calendar.Trigger>\n        <Calendar.Trigger placeholder>\n          기간 고르기\n          <CalendarIcon />\n        </Calendar.Trigger>\n      </div>\n    </div>\n    <div>\n      <p style={caption}>Two months · {Calendar.countDays(picked)}일</p>\n      <Period months={2} aria-label=\"기간, 두 달\" defaultValue={picked} />\n    </div>\n  </div>\n);"
+          ],
+          "description": "Color is only at the two ends. With the start alone, the day pointed at (here the 14th, by a\nmouse that the story moves) previews the band in grey."
+        },
+        "calendar--typed-input": {
+          "id": "calendar--typed-input",
+          "name": "Typed Input",
+          "snippet": "const TypedInput = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 32, padding: 16 }}>\n    <div style={typedBox}>\n      <p style={{ ...caption, margin: 0 }}>Empty, typing, complete</p>\n      <Typed label=\"생년월일\" />\n      {/* Six digits so far: the story types them, a value cannot hold half a date. */}\n      <Typed label=\"생년월일\" data-typing=\"199403\" />\n      <Typed label=\"마감일\" defaultValue=\"2026-12-24\" />\n    </div>\n    <div style={typedBox}>\n      <p style={{ ...caption, margin: 0 }}>Invalid</p>\n      <Typed label=\"마감일\" data-typing=\"20261301\" error=\"없는 날짜예요.\" />\n      <Typed\n        label=\"마감일\"\n        defaultValue=\"2026-12-01\"\n        error=\"오늘(12월 17일)부터 고를 수 있어요.\"\n      />\n    </div>\n  </div>\n);",
+          "template": [
+            "const TypedInput = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 32, padding: 16 }}>\n    <div style={typedBox}>\n      <p style={{ ...caption, margin: 0 }}>Empty, typing, complete</p>\n      <Typed label=\"생년월일\" />\n      {/* Six digits so far: the story types them, a value cannot hold half a date. */}\n      <Typed label=\"생년월일\" data-typing=\"199403\" />\n      <Typed label=\"마감일\" defaultValue=\"2026-12-24\" />\n    </div>\n    <div style={typedBox}>\n      <p style={{ ...caption, margin: 0 }}>Invalid</p>\n      <Typed label=\"마감일\" data-typing=\"20261301\" error=\"없는 날짜예요.\" />\n      <Typed\n        label=\"마감일\"\n        defaultValue=\"2026-12-01\"\n        error=\"오늘(12월 17일)부터 고를 수 있어요.\"\n      />\n    </div>\n  </div>\n);"
+          ],
+          "description": "A day too far to page to is typed. The errors are written by the place that uses the input;\nhere they are fixed so the screenshot shows them."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

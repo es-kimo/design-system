@@ -1,0 +1,21 @@
+{
+  "components": {
+    "textarea": {
+      "id": "textarea",
+      "name": "Textarea.Root",
+      "path": "./src/components/textarea/textarea.stories.tsx",
+      "import": "import { Field, Input, Textarea } from '@es-kimo/design-system';",
+      "stories": {
+        "textarea--states": {
+          "id": "textarea--states",
+          "name": "States",
+          "snippet": "const States = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 24, padding: 12 }}>\n    <div style={{ display: 'grid', gap: 12, width: 320 }}>\n      <Input.Root aria-label=\"모임 이름\" defaultValue=\"주말 등산 모임\" />\n      <Textarea.Root aria-label=\"같이 보낼 말\" placeholder=\"같이 보낼 말을 적어 주세요\" />\n      <Textarea.Root\n        aria-label=\"같이 보낼 말 grows\"\n        defaultValue={\n          '저녁은 제가 먼저 냈어요.\\n택시비는 도윤 님이 내서 뺐어요.\\n이번 주 일요일까지 보내 주시면 돼요. 늦어질 것 같으면 미리 알려 주세요.'\n        }\n      />\n      <Textarea.Root\n        disabled\n        aria-label=\"같이 보낼 말 disabled\"\n        defaultValue=\"같이 보낼 말 disabled\"\n      />\n    </div>\n    <div style={{ display: 'grid', gap: 24, width: 320 }}>\n      <Counted limit={100} defaultValue=\"매주 토요일 아침에 가까운 산을 올라요.\" />\n      <Counted limit={20} defaultValue=\"매주 토요일 아침에 가까운 산을 올라요.\" />\n    </div>\n  </div>\n);",
+          "template": [
+            "const States = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 24, padding: 12 }}>\n    <div style={{ display: 'grid', gap: 12, width: 320 }}>\n      <Input.Root aria-label=\"모임 이름\" defaultValue=\"주말 등산 모임\" />\n      <Textarea.Root aria-label=\"같이 보낼 말\" placeholder=\"같이 보낼 말을 적어 주세요\" />\n      <Textarea.Root\n        aria-label=\"같이 보낼 말 grows\"\n        defaultValue={\n          '저녁은 제가 먼저 냈어요.\\n택시비는 도윤 님이 내서 뺐어요.\\n이번 주 일요일까지 보내 주시면 돼요. 늦어질 것 같으면 미리 알려 주세요.'\n        }\n      />\n      <Textarea.Root\n        disabled\n        aria-label=\"같이 보낼 말 disabled\"\n        defaultValue=\"같이 보낼 말 disabled\"\n      />\n    </div>\n    <div style={{ display: 'grid', gap: 24, width: 320 }}>\n      <Counted limit={100} defaultValue=\"매주 토요일 아침에 가까운 산을 올라요.\" />\n      <Counted limit={20} defaultValue=\"매주 토요일 아침에 가까운 산을 올라요.\" />\n    </div>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

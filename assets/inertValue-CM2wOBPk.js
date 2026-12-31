@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{l as t,u as e}from"./useRenderElement-sFU-Xsv1.js";function r(n){return e(19)?n:n?`true`:void 0}function i(){return(i=n((()=>{t()})))()}export{i as n,r as t};

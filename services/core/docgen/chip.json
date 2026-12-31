@@ -1,0 +1,154 @@
+{
+  "components": {
+    "chip": {
+      "id": "chip",
+      "path": "./src/components/chip/chip.stories.tsx",
+      "name": "Chip.Root",
+      "description": "Something the user picked (a filter, a person), shown so it can be taken away again. A state\nis a `Badge` and an action is a `Button`. An `Avatar` may come first, then `Label`, then `Remove`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Chip.Root",
+        "exportName": "Chip",
+        "filePath": "src/components/chip/index.ts",
+        "props": {
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ComponentRenderFn<HTMLProps, {}> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseRenderComponentProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/use-render/useRender.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/use-render/useRender.d.mts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                }
+              ]
+            },
+            "description": "32px, or 28px inside a table or a row.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/chip/chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/chip/chip.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "It can no longer be taken away: leave `Remove` out as well.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/chip/chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/chip/chip.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 280
+          }
+        ]
+      },
+      "argTypes": {
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ComponentRenderFn<HTMLProps, {}> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ComponentRenderFn<HTMLProps, {}> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "32px, or 28px inside a table or a row.",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "It can no longer be taken away: leave `Remove` out as well.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

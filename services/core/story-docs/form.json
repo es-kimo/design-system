@@ -1,0 +1,21 @@
+{
+  "components": {
+    "form": {
+      "id": "form",
+      "name": "Form",
+      "path": "./src/components/form/form.stories.tsx",
+      "import": "import { Alert, Button, CircleAlertIcon, Field, Form, Input } from '@es-kimo/design-system';",
+      "stories": {
+        "form--states": {
+          "id": "form--states",
+          "name": "States",
+          "snippet": "const States = () => (\n  <div\n    style={{\n      display: 'grid',\n      gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',\n      gap: '40px 24px',\n      alignItems: 'start',\n      padding: 16,\n    }}\n  >\n    <Sample state=\"Initial\" />\n    <Sample state=\"Left one field\" name=\"산\" errors={{ name: '두 글자 이상 적어 주세요.' }} />\n    <Sample\n      state=\"Sent empty\"\n      errors={{ name: '모임 이름을 적어 주세요.', amount: '금액을 적어 주세요.' }}\n    />\n    <Sample state=\"Sending\" {...filled} sending />\n    <Sample\n      state=\"Server error\"\n      {...filled}\n      errors={{ name: '이미 있는 이름이에요. 다른 이름으로 정해 주세요.' }}\n    />\n    {/* Nobody's field is wrong: the form says so on top and keeps what was written. */}\n    <Sample state=\"Not sent\" {...filled}>\n      <Alert.Root tone=\"danger\" role=\"alert\">\n        <Alert.Icon>\n          <CircleAlertIcon />\n        </Alert.Icon>\n        <Alert.Title>만들지 못했어요. 잠시 뒤에 다시 해 주세요.</Alert.Title>\n      </Alert.Root>\n    </Sample>\n  </div>\n);",
+          "template": [
+            "const States = () => (\n  <div\n    style={{\n      display: 'grid',\n      gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',\n      gap: '40px 24px',\n      alignItems: 'start',\n      padding: 16,\n    }}\n  >\n    <Sample state=\"Initial\" />\n    <Sample state=\"Left one field\" name=\"산\" errors={{ name: '두 글자 이상 적어 주세요.' }} />\n    <Sample\n      state=\"Sent empty\"\n      errors={{ name: '모임 이름을 적어 주세요.', amount: '금액을 적어 주세요.' }}\n    />\n    <Sample state=\"Sending\" {...filled} sending />\n    <Sample\n      state=\"Server error\"\n      {...filled}\n      errors={{ name: '이미 있는 이름이에요. 다른 이름으로 정해 주세요.' }}\n    />\n    {/* Nobody's field is wrong: the form says so on top and keeps what was written. */}\n    <Sample state=\"Not sent\" {...filled}>\n      <Alert.Root tone=\"danger\" role=\"alert\">\n        <Alert.Icon>\n          <CircleAlertIcon />\n        </Alert.Icon>\n        <Alert.Title>만들지 못했어요. 잠시 뒤에 다시 해 주세요.</Alert.Title>\n      </Alert.Root>\n    </Sample>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

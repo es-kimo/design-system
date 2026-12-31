@@ -1,0 +1,22 @@
+{
+  "components": {
+    "contextmenu": {
+      "id": "contextmenu",
+      "name": "ContextMenu.Root",
+      "path": "./src/components/context-menu/context-menu.stories.tsx",
+      "import": "import {\n  BellIcon,\n  Button,\n  ContextMenu,\n  CopyIcon,\n  EllipsisIcon,\n  Menu,\n  PencilIcon,\n  Trash2Icon,\n} from '@es-kimo/design-system';",
+      "stories": {
+        "contextmenu--open": {
+          "id": "contextmenu--open",
+          "name": "Open",
+          "snippet": "const Open = () => (\n  <ul style={{ width: 400, margin: 12, padding: 0, listStyle: 'none' }}>\n    {rows.map(({ name, amount: value }) => (\n      <ContextMenu.Root key={name}>\n        <ContextMenu.Trigger render={<li style={row} />}>\n          <span style={{ fontWeight: 600 }}>{name}</span>\n          <span style={amount}>{value}</span>\n          <Menu.Root>\n            <Menu.Trigger\n              render={<Button.Root variant=\"ghost\" tone=\"neutral\" size=\"sm\" />}\n              aria-label={`${name} 메뉴`}\n            >\n              <EllipsisIcon />\n            </Menu.Trigger>\n            <Menu.Portal>\n              <Menu.Positioner align=\"end\" sideOffset={4}>\n                <Menu.Popup>\n                  <Actions />\n                </Menu.Popup>\n              </Menu.Positioner>\n            </Menu.Portal>\n          </Menu.Root>\n        </ContextMenu.Trigger>\n        <ContextMenu.Portal>\n          <ContextMenu.Positioner>\n            <ContextMenu.Popup>\n              <Actions />\n            </ContextMenu.Popup>\n          </ContextMenu.Positioner>\n        </ContextMenu.Portal>\n      </ContextMenu.Root>\n    ))}\n  </ul>\n);",
+          "template": [
+            "const Open = () => (\n  <ul style={{ width: 400, margin: 12, padding: 0, listStyle: 'none' }}>\n    {rows.map(({ name, amount: value }) => (\n      <ContextMenu.Root key={name}>\n        <ContextMenu.Trigger render={<li style={row} />}>\n          <span style={{ fontWeight: 600 }}>{name}</span>\n          <span style={amount}>{value}</span>\n          <Menu.Root>\n            <Menu.Trigger\n              render={<Button.Root variant=\"ghost\" tone=\"neutral\" size=\"sm\" />}\n              aria-label={`${name} 메뉴`}\n            >\n              <EllipsisIcon />\n            </Menu.Trigger>\n            <Menu.Portal>\n              <Menu.Positioner align=\"end\" sideOffset={4}>\n                <Menu.Popup>\n                  <Actions />\n                </Menu.Popup>\n              </Menu.Positioner>\n            </Menu.Portal>\n          </Menu.Root>\n        </ContextMenu.Trigger>\n        <ContextMenu.Portal>\n          <ContextMenu.Positioner>\n            <ContextMenu.Popup>\n              <Actions />\n            </ContextMenu.Popup>\n          </ContextMenu.Positioner>\n        </ContextMenu.Portal>\n      </ContextMenu.Root>\n    ))}\n  </ul>\n);"
+          ],
+          "description": "Opened by a right click on the second row: the row keeps a face while its menu is open."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

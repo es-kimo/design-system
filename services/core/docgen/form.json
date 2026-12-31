@@ -1,0 +1,287 @@
+{
+  "components": {
+    "form": {
+      "id": "form",
+      "path": "./src/components/form/form.stories.tsx",
+      "name": "Form",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Form.Root",
+        "exportName": "Form",
+        "filePath": "src/components/form/index.ts",
+        "props": {
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string | ((state: FormState) => string | undefined) | undefined"
+            },
+            "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ComponentRenderFn<DetailedHTMLProps<FormHTMLAttributes<HTMLFormElement>, HTMLFormElement>, FormState> | ReactElement<...> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties | ((state: FormState) => CSSProperties | undefined) | undefined"
+            },
+            "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "validationMode": {
+            "name": "validationMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"onSubmit\" | \"onBlur\" | \"onChange\"",
+              "value": [
+                {
+                  "value": "\"onSubmit\""
+                },
+                {
+                  "value": "\"onBlur\""
+                },
+                {
+                  "value": "\"onChange\""
+                }
+              ]
+            },
+            "description": "Determines when the form should be validated.\nThe `validationMode` prop on `<Field.Root>` takes precedence over this.\n\n- `onSubmit` (default): validates the field when the form is submitted, afterwards fields will re-validate on change.\n- `onBlur`: validates a field when it loses focus.\n- `onChange`: validates the field on every change to its value.",
+            "defaultValue": {
+              "value": "'onBlur'"
+            },
+            "parent": {
+              "name": "FormProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/form/Form.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "FormProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/form/Form.d.mts"
+              }
+            ]
+          },
+          "errors": {
+            "name": "errors",
+            "required": false,
+            "type": {
+              "name": "Errors"
+            },
+            "description": "Validation errors returned externally, typically after submission by a server or a form action.\nThis should be an object where keys correspond to the `name` attribute on `<Field.Root>`,\nand values correspond to error(s) related to that field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/form/Form.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "FormProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/form/Form.d.mts"
+              }
+            ]
+          },
+          "onFormSubmit": {
+            "name": "onFormSubmit",
+            "required": false,
+            "type": {
+              "name": "(formValues: FormValues, eventDetails: { reason: \"none\"; event: Event; }) => void"
+            },
+            "description": "Event handler called when the form is submitted.\n`preventDefault()` is called on the native submit event when used.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/form/Form.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "FormProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/form/Form.d.mts"
+              }
+            ]
+          },
+          "actionsRef": {
+            "name": "actionsRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<FormActions | null>"
+            },
+            "description": "A ref to imperative actions.\n- `validate`: Validates all fields when called. Optionally pass a field name to validate a single field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/form/Form.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "FormProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/form/Form.d.mts"
+              }
+            ]
+          }
+        },
+        "typeParams": "FormValues extends Values = Values",
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "AriaAttributes",
+              "HTMLAttributes",
+              "FormHTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 283
+          }
+        ]
+      },
+      "argTypes": {
+        "className": {
+          "name": "className",
+          "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ((state: FormState) => string | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ((state: FormState) => string | undefined) | undefined"
+            }
+          }
+        },
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ComponentRenderFn<DetailedHTMLProps<FormHTMLAttributes<HTMLFormElement>, HTMLFormElement>, FormState> | ReactElement<...> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ComponentRenderFn<DetailedHTMLProps<FormHTMLAttributes<HTMLFormElement>, HTMLFormElement>, FormState> | ReactElement<...> | undefined"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties | ((state: FormState) => CSSProperties | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties | ((state: FormState) => CSSProperties | undefined) | undefined"
+            }
+          }
+        },
+        "validationMode": {
+          "name": "validationMode",
+          "description": "Determines when the form should be validated.\nThe `validationMode` prop on `<Field.Root>` takes precedence over this.\n\n- `onSubmit` (default): validates the field when the form is submitted, afterwards fields will re-validate on change.\n- `onBlur`: validates a field when it loses focus.\n- `onChange`: validates the field on every change to its value.",
+          "type": {
+            "required": false,
+            "raw": "\"onSubmit\" | \"onBlur\" | \"onChange\"",
+            "name": "enum",
+            "value": [
+              "onSubmit",
+              "onBlur",
+              "onChange"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"onSubmit\" | \"onBlur\" | \"onChange\""
+            },
+            "defaultValue": {
+              "summary": "'onBlur'"
+            }
+          }
+        },
+        "errors": {
+          "name": "errors",
+          "description": "Validation errors returned externally, typically after submission by a server or a form action.\nThis should be an object where keys correspond to the `name` attribute on `<Field.Root>`,\nand values correspond to error(s) related to that field.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Errors"
+          },
+          "table": {
+            "type": {
+              "summary": "Errors"
+            }
+          }
+        },
+        "onFormSubmit": {
+          "name": "onFormSubmit",
+          "description": "Event handler called when the form is submitted.\n`preventDefault()` is called on the native submit event when used.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(formValues: FormValues, eventDetails: { reason: \"none\"; event: Event; }) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(formValues: FormValues, eventDetails: { reason: \"none\"; event: Event; }) => void"
+            }
+          }
+        },
+        "actionsRef": {
+          "name": "actionsRef",
+          "description": "A ref to imperative actions.\n- `validate`: Validates all fields when called. Optionally pass a field name to validate a single field.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<FormActions | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<FormActions | null>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

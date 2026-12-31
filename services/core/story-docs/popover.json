@@ -1,0 +1,21 @@
+{
+  "components": {
+    "popover": {
+      "id": "popover",
+      "name": "Popover.Root",
+      "path": "./src/components/popover/popover.stories.tsx",
+      "import": "import { Button, InfoIcon, Popover, XIcon } from '@es-kimo/design-system';",
+      "stories": {
+        "popover--open": {
+          "id": "popover--open",
+          "name": "Open",
+          "snippet": "const Open = () => (\n  <div style={{ display: 'flex', alignItems: 'center', gap: 48, height: 320, padding: 12 }}>\n    <Fee side=\"bottom\" />\n    <Fee side=\"top\" close />\n  </div>\n);",
+          "template": [
+            "const Open = () => (\n  <div style={{ display: 'flex', alignItems: 'center', gap: 48, height: 320, padding: 12 }}>\n    <Fee side=\"bottom\" />\n    <Fee side=\"top\" close />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

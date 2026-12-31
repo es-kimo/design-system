@@ -1,0 +1,22 @@
+{
+  "components": {
+    "spinner": {
+      "id": "spinner",
+      "name": "Spinner.Root",
+      "path": "./src/components/spinner/spinner.stories.tsx",
+      "import": "import { Button, Spinner } from '@es-kimo/design-system';",
+      "stories": {
+        "spinner--sizes-and-places": {
+          "id": "spinner--sizes-and-places",
+          "name": "Sizes And Places",
+          "snippet": "const SizesAndPlaces = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, padding: 24 }}>\n    <div style={column}>\n      <div style={block}>\n        <div style={name}>sm 16 / md 18 / lg 24 / 32</div>\n        <div style={row}>\n          <Spinner.Root size=\"sm\" />\n          <Spinner.Root />\n          <Spinner.Root size=\"lg\" />\n          <Spinner.Root style={screen} />\n        </div>\n      </div>\n      <div style={block}>\n        <div style={name}>In a button</div>\n        <div style={{ ...row, gap: 8 }}>\n          <Button.Root size=\"sm\" variant=\"soft\" loading>\n            알려주기\n          </Button.Root>\n          <Button.Root loading>보내기</Button.Root>\n          <Button.Root size=\"lg\" variant=\"soft\" tone=\"neutral\" loading>\n            링크 복사\n          </Button.Root>\n        </div>\n      </div>\n      <div style={block}>\n        <div style={name}>Beside text</div>\n        <div role=\"status\" style={{ ...row, ...note, gap: 8 }}>\n          <Spinner.Root size=\"sm\" />\n          계좌를 확인하고 있어요.\n        </div>\n      </div>\n    </div>\n    <div style={column}>\n      <div style={block}>\n        <div style={name}>Middle of a section</div>\n        <div\n          role=\"status\"\n          style={{ ...block, ...note, justifyItems: 'center', paddingBlock: 32 }}\n        >\n          <Spinner.Root size=\"lg\" />\n          내역을 불러오고 있어요.\n        </div>\n      </div>\n      <div style={block}>\n        <div style={name}>End of a list</div>\n        <div>\n          <div style={item}>12월 독서 모임</div>\n          <div style={item}>팀 점심</div>\n          <div style={{ ...item, justifyContent: 'center', borderBottom: 0 }}>\n            <Spinner.Root aria-label=\"더 불러오는 중\" style={note} />\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "const SizesAndPlaces = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, padding: 24 }}>\n    <div style={column}>\n      <div style={block}>\n        <div style={name}>sm 16 / md 18 / lg 24 / 32</div>\n        <div style={row}>\n          <Spinner.Root size=\"sm\" />\n          <Spinner.Root />\n          <Spinner.Root size=\"lg\" />\n          <Spinner.Root style={screen} />\n        </div>\n      </div>\n      <div style={block}>\n        <div style={name}>In a button</div>\n        <div style={{ ...row, gap: 8 }}>\n          <Button.Root size=\"sm\" variant=\"soft\" loading>\n            알려주기\n          </Button.Root>\n          <Button.Root loading>보내기</Button.Root>\n          <Button.Root size=\"lg\" variant=\"soft\" tone=\"neutral\" loading>\n            링크 복사\n          </Button.Root>\n        </div>\n      </div>\n      <div style={block}>\n        <div style={name}>Beside text</div>\n        <div role=\"status\" style={{ ...row, ...note, gap: 8 }}>\n          <Spinner.Root size=\"sm\" />\n          계좌를 확인하고 있어요.\n        </div>\n      </div>\n    </div>\n    <div style={column}>\n      <div style={block}>\n        <div style={name}>Middle of a section</div>\n        <div\n          role=\"status\"\n          style={{ ...block, ...note, justifyItems: 'center', paddingBlock: 32 }}\n        >\n          <Spinner.Root size=\"lg\" />\n          내역을 불러오고 있어요.\n        </div>\n      </div>\n      <div style={block}>\n        <div style={name}>End of a list</div>\n        <div>\n          <div style={item}>12월 독서 모임</div>\n          <div style={item}>팀 점심</div>\n          <div style={{ ...item, justifyContent: 'center', borderBottom: 0 }}>\n            <Spinner.Root aria-label=\"더 불러오는 중\" style={note} />\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n);"
+          ],
+          "description": "The ring takes the color of the text around it, and never the accent."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

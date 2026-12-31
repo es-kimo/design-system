@@ -1,0 +1,1 @@
+import{a,n}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-CaGSm4q9.js";function r({controlled:a,default:n,name:t,state:r=`value`}){let{current:e}=i.useRef(a!==void 0),[o,s]=i.useState(()=>n);return[e&&a!==void 0?a:o,i.useCallback(a=>{e||s(a)},[])]}var i;function e(){return(e=n((()=>{i=a(t(),1)})))()}export{r as n,e as t};

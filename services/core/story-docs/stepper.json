@@ -1,0 +1,21 @@
+{
+  "components": {
+    "stepper": {
+      "id": "stepper",
+      "name": "Stepper.Root",
+      "path": "./src/components/stepper/stepper.stories.tsx",
+      "import": "import { Stepper } from '@es-kimo/design-system';",
+      "stories": {
+        "stepper--shapes": {
+          "id": "stepper--shapes",
+          "name": "Shapes",
+          "snippet": "const Shapes = () => (\n  <div style={{ display: 'grid', gap: 12, padding: 16 }}>\n    <span style={name}>horizontal · 1/4</span>\n    <Steps current={0} />\n    <span style={name}>horizontal · 2/4</span>\n    <Steps current={1} />\n    <span style={name}>horizontal · 4/4</span>\n    <Steps current={3} />\n    <div style={{ display: 'flex', gap: 64, paddingTop: 12 }}>\n      <div style={{ display: 'grid', gap: 12, alignContent: 'start', width: 280 }}>\n        <span style={name}>vertical</span>\n        <Steps current={1} orientation=\"vertical\" />\n      </div>\n      <div style={{ display: 'grid', gap: 12, alignContent: 'start' }}>\n        <span style={name}>bar · 2/4</span>\n        <Head current={1} />\n        <span style={{ ...name, paddingTop: 12 }}>bar · 4/4</span>\n        <Head current={3} />\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "const Shapes = () => (\n  <div style={{ display: 'grid', gap: 12, padding: 16 }}>\n    <span style={name}>horizontal · 1/4</span>\n    <Steps current={0} />\n    <span style={name}>horizontal · 2/4</span>\n    <Steps current={1} />\n    <span style={name}>horizontal · 4/4</span>\n    <Steps current={3} />\n    <div style={{ display: 'flex', gap: 64, paddingTop: 12 }}>\n      <div style={{ display: 'grid', gap: 12, alignContent: 'start', width: 280 }}>\n        <span style={name}>vertical</span>\n        <Steps current={1} orientation=\"vertical\" />\n      </div>\n      <div style={{ display: 'grid', gap: 12, alignContent: 'start' }}>\n        <span style={name}>bar · 2/4</span>\n        <Head current={1} />\n        <span style={{ ...name, paddingTop: 12 }}>bar · 4/4</span>\n        <Head current={3} />\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

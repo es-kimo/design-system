@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./clamp-DrrcU-oz.js";function e(n,t){return Math.max(0,n-t)}function r(n,e){if(e<=0)return 0;let r=t(n,0,e),i=e-r,a=r<=1,o=i<=1;return a&&o?r<=i?0:e:a?0:o?e:r}function i(){return(i=n((()=>{})))()}export{i as n,r,e as t};

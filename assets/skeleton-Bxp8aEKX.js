@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{y as t}from"./useRenderElement-sFU-Xsv1.js";function e({variant:n=`block`,className:t,...e}){return r.jsx(`span`,{"data-variant":n,...e,"aria-hidden":!0,className:t?`ds-skeleton ${t}`:`ds-skeleton`})}var r;function i(){return(i=n((()=>{r=t()})))()}export{i as n,e as t};

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "slider": {
+      "id": "slider",
+      "name": "Slider.Root",
+      "path": "./src/components/slider/slider.stories.tsx",
+      "import": "import { Field, Slider } from '@es-kimo/design-system';",
+      "stories": {
+        "slider--states": {
+          "id": "slider--states",
+          "name": "States",
+          "snippet": "const States = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 32, padding: 12 }}>\n    <div style={{ display: 'grid', gap: 20, width: 280 }}>\n      <Remind size=\"sm\" defaultValue={1} />\n      <Remind size=\"md\" />\n      <Remind size=\"lg\" defaultValue={7} />\n      <Remind disabled />\n    </div>\n    <div style={{ display: 'grid', gap: 20, width: 280 }}>\n      <Slider.Root defaultValue={[1, 5]} min={0} max={10}>\n        <Slider.Label>금액</Slider.Label>\n        <Slider.Value>{(_, [from, to]) => `${won(from)} ~ ${won(to)}`}</Slider.Value>\n        <Slider.Control>\n          <Slider.Track>\n            <Slider.Indicator />\n            <Slider.Thumb aria-label=\"가장 적은 금액\" />\n            <Slider.Thumb aria-label=\"가장 많은 금액\" />\n          </Slider.Track>\n        </Slider.Control>\n        <div style={ends}>\n          <span>0원</span>\n          <span>10만 원</span>\n        </div>\n      </Slider.Root>\n    </div>\n    <Slider.Root orientation=\"vertical\" defaultValue={3} min={1} max={7}>\n      <Slider.Label>마감 알림</Slider.Label>\n      <Slider.Value>{(_, [days]) => `${days}일 전`}</Slider.Value>\n      <Slider.Control>\n        <Slider.Track>\n          <Slider.Indicator />\n          <Slider.Thumb />\n        </Slider.Track>\n      </Slider.Control>\n    </Slider.Root>\n  </div>\n);",
+          "template": [
+            "const States = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 32, padding: 12 }}>\n    <div style={{ display: 'grid', gap: 20, width: 280 }}>\n      <Remind size=\"sm\" defaultValue={1} />\n      <Remind size=\"md\" />\n      <Remind size=\"lg\" defaultValue={7} />\n      <Remind disabled />\n    </div>\n    <div style={{ display: 'grid', gap: 20, width: 280 }}>\n      <Slider.Root defaultValue={[1, 5]} min={0} max={10}>\n        <Slider.Label>금액</Slider.Label>\n        <Slider.Value>{(_, [from, to]) => `${won(from)} ~ ${won(to)}`}</Slider.Value>\n        <Slider.Control>\n          <Slider.Track>\n            <Slider.Indicator />\n            <Slider.Thumb aria-label=\"가장 적은 금액\" />\n            <Slider.Thumb aria-label=\"가장 많은 금액\" />\n          </Slider.Track>\n        </Slider.Control>\n        <div style={ends}>\n          <span>0원</span>\n          <span>10만 원</span>\n        </div>\n      </Slider.Root>\n    </div>\n    <Slider.Root orientation=\"vertical\" defaultValue={3} min={1} max={7}>\n      <Slider.Label>마감 알림</Slider.Label>\n      <Slider.Value>{(_, [days]) => `${days}일 전`}</Slider.Value>\n      <Slider.Control>\n        <Slider.Track>\n          <Slider.Indicator />\n          <Slider.Thumb />\n        </Slider.Track>\n      </Slider.Control>\n    </Slider.Root>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

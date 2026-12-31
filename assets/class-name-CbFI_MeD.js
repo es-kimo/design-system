@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";function t(n,t){return typeof t==`function`?e=>{let r=t(e);return r?`${n} ${r}`:n}:t?`${n} ${t}`:n}function e(){return(e=n((()=>{})))()}export{e as n,t};

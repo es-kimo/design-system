@@ -1,0 +1,21 @@
+{
+  "components": {
+    "fieldset": {
+      "id": "fieldset",
+      "name": "Fieldset.Root",
+      "path": "./src/components/fieldset/fieldset.stories.tsx",
+      "import": "import {\n  Button,\n  CheckIcon,\n  ChevronDownIcon,\n  Field,\n  Fieldset,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n} from '@es-kimo/design-system';",
+      "stories": {
+        "fieldset--fields-and-rows": {
+          "id": "fieldset--fields-and-rows",
+          "name": "Fields And Rows",
+          "snippet": "const FieldsAndRows = () => (\n  <div\n    style={{\n      display: 'grid',\n      gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',\n      alignItems: 'start',\n      gap: '24px 32px',\n      padding: 16,\n    }}\n  >\n    <Account help=\"정산을 받을 계좌예요.\" />\n\n    <Field.Root name=\"split\">\n      <Fieldset.Root render={<RadioGroup.Root defaultValue={splits[0]} />}>\n        <Fieldset.Legend>정산 방식</Fieldset.Legend>\n        {splits.map((split) => (\n          <Field.Item key={split}>\n            <Field.Label style={option}>\n              <Radio.Root value={split}>\n                <Radio.Indicator />\n              </Radio.Root>\n              {split}\n            </Field.Label>\n          </Field.Item>\n        ))}\n      </Fieldset.Root>\n    </Field.Root>\n\n    <Fieldset.Root>\n      <Fieldset.Legend>받을 주소</Fieldset.Legend>\n      <div style={{ display: 'flex', gap: 8 }}>\n        <Input.Root\n          aria-label=\"우편번호\"\n          inputMode=\"numeric\"\n          defaultValue=\"04524\"\n          style={digits}\n        />\n        <Button.Root variant=\"soft\" tone=\"neutral\" style={{ flex: 'none' }}>\n          주소 찾기\n        </Button.Root>\n      </div>\n      <Input.Root aria-label=\"기본 주소\" defaultValue=\"서울 중구 세종대로 110\" />\n      <Input.Root aria-label=\"상세 주소\" placeholder=\"상세 주소\" />\n    </Fieldset.Root>\n\n    <Account invalid help=\"계좌 번호를 확인해 주세요.\" />\n    <Account disabled help=\"정산을 보낸 뒤에는 바꿀 수 없어요.\" />\n  </div>\n);",
+          "template": [
+            "const FieldsAndRows = () => (\n  <div\n    style={{\n      display: 'grid',\n      gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',\n      alignItems: 'start',\n      gap: '24px 32px',\n      padding: 16,\n    }}\n  >\n    <Account help=\"정산을 받을 계좌예요.\" />\n\n    <Field.Root name=\"split\">\n      <Fieldset.Root render={<RadioGroup.Root defaultValue={splits[0]} />}>\n        <Fieldset.Legend>정산 방식</Fieldset.Legend>\n        {splits.map((split) => (\n          <Field.Item key={split}>\n            <Field.Label style={option}>\n              <Radio.Root value={split}>\n                <Radio.Indicator />\n              </Radio.Root>\n              {split}\n            </Field.Label>\n          </Field.Item>\n        ))}\n      </Fieldset.Root>\n    </Field.Root>\n\n    <Fieldset.Root>\n      <Fieldset.Legend>받을 주소</Fieldset.Legend>\n      <div style={{ display: 'flex', gap: 8 }}>\n        <Input.Root\n          aria-label=\"우편번호\"\n          inputMode=\"numeric\"\n          defaultValue=\"04524\"\n          style={digits}\n        />\n        <Button.Root variant=\"soft\" tone=\"neutral\" style={{ flex: 'none' }}>\n          주소 찾기\n        </Button.Root>\n      </div>\n      <Input.Root aria-label=\"기본 주소\" defaultValue=\"서울 중구 세종대로 110\" />\n      <Input.Root aria-label=\"상세 주소\" placeholder=\"상세 주소\" />\n    </Fieldset.Root>\n\n    <Account invalid help=\"계좌 번호를 확인해 주세요.\" />\n    <Account disabled help=\"정산을 보낸 뒤에는 바꿀 수 없어요.\" />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

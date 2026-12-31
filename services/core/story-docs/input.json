@@ -1,0 +1,30 @@
+{
+  "components": {
+    "input": {
+      "id": "input",
+      "name": "Input.Root",
+      "path": "./src/components/input/input.stories.tsx",
+      "import": "import { Field, Input, SearchIcon, XIcon } from '@es-kimo/design-system';",
+      "stories": {
+        "input--sizes": {
+          "id": "input--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div style={{ display: 'grid', gap: 12, width: 320, padding: 12 }}>\n    <Input.Root size=\"sm\" aria-label=\"모임 이름 sm\" placeholder=\"모임 이름 sm\" />\n    <Input.Root size=\"md\" aria-label=\"모임 이름 md\" placeholder=\"모임 이름 md\" />\n    <Input.Root size=\"lg\" aria-label=\"모임 이름 lg\" defaultValue=\"주말 등산 모임 lg\" />\n    <Input.Root disabled aria-label=\"모임 이름 disabled\" defaultValue=\"주말 등산 모임 disabled\" />\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div style={{ display: 'grid', gap: 12, width: 320, padding: 12 }}>\n    <Input.Root size=\"sm\" aria-label=\"모임 이름 sm\" placeholder=\"모임 이름 sm\" />\n    <Input.Root size=\"md\" aria-label=\"모임 이름 md\" placeholder=\"모임 이름 md\" />\n    <Input.Root size=\"lg\" aria-label=\"모임 이름 lg\" defaultValue=\"주말 등산 모임 lg\" />\n    <Input.Root disabled aria-label=\"모임 이름 disabled\" defaultValue=\"주말 등산 모임 disabled\" />\n  </div>\n);"
+          ]
+        },
+        "input--adornments": {
+          "id": "input--adornments",
+          "name": "Adornments",
+          "snippet": "const Adornments = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 24, padding: 12 }}>\n    <div style={{ display: 'grid', gap: 12, width: 320 }}>\n      <Input.Group>\n        <Input.Prefix>\n          <SearchIcon />\n        </Input.Prefix>\n        <Input.Root type=\"search\" aria-label=\"찾기\" placeholder=\"모임이나 이름으로 찾기\" />\n      </Input.Group>\n      <Input.Group>\n        <Input.Root inputMode=\"numeric\" aria-label=\"금액\" defaultValue=\"96,000\" />\n        <Input.Suffix>원</Input.Suffix>\n      </Input.Group>\n      <Input.Group>\n        <Input.Prefix>\n          <SearchIcon />\n        </Input.Prefix>\n        <Input.Root aria-label=\"찾기\" defaultValue=\"등산\" />\n        <Input.Action aria-label=\"지우기\">\n          <XIcon />\n        </Input.Action>\n      </Input.Group>\n      <Field.Root invalid>\n        <Field.Label>금액</Field.Label>\n        <Input.Group>\n          <Input.Root inputMode=\"numeric\" defaultValue=\"0\" />\n          <Input.Suffix>원</Input.Suffix>\n        </Input.Group>\n        <Field.Error match>금액을 적어 주세요.</Field.Error>\n      </Field.Root>\n      <Input.Group>\n        <Input.Prefix>\n          <SearchIcon />\n        </Input.Prefix>\n        <Input.Root disabled aria-label=\"금액 disabled\" defaultValue=\"96,000\" />\n        <Input.Suffix>원</Input.Suffix>\n      </Input.Group>\n    </div>\n    <div style={{ display: 'grid', gap: 12, width: 240 }}>\n      {sizes.map((size) => (\n        <Input.Group key={size} size={size}>\n          <Input.Prefix>\n            <SearchIcon />\n          </Input.Prefix>\n          <Input.Root aria-label={`찾기 ${size}`} defaultValue={`등산 ${size}`} />\n          <Input.Action aria-label=\"지우기\">\n            <XIcon />\n          </Input.Action>\n        </Input.Group>\n      ))}\n      {sizes.map((size) => (\n        <Input.Group key={size} size={size}>\n          <Input.Root inputMode=\"numeric\" aria-label={`금액 ${size}`} defaultValue=\"96,000\" />\n          <Input.Suffix>원</Input.Suffix>\n        </Input.Group>\n      ))}\n    </div>\n  </div>\n);",
+          "template": [
+            "const Adornments = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 24, padding: 12 }}>\n    <div style={{ display: 'grid', gap: 12, width: 320 }}>\n      <Input.Group>\n        <Input.Prefix>\n          <SearchIcon />\n        </Input.Prefix>\n        <Input.Root type=\"search\" aria-label=\"찾기\" placeholder=\"모임이나 이름으로 찾기\" />\n      </Input.Group>\n      <Input.Group>\n        <Input.Root inputMode=\"numeric\" aria-label=\"금액\" defaultValue=\"96,000\" />\n        <Input.Suffix>원</Input.Suffix>\n      </Input.Group>\n      <Input.Group>\n        <Input.Prefix>\n          <SearchIcon />\n        </Input.Prefix>\n        <Input.Root aria-label=\"찾기\" defaultValue=\"등산\" />\n        <Input.Action aria-label=\"지우기\">\n          <XIcon />\n        </Input.Action>\n      </Input.Group>\n      <Field.Root invalid>\n        <Field.Label>금액</Field.Label>\n        <Input.Group>\n          <Input.Root inputMode=\"numeric\" defaultValue=\"0\" />\n          <Input.Suffix>원</Input.Suffix>\n        </Input.Group>\n        <Field.Error match>금액을 적어 주세요.</Field.Error>\n      </Field.Root>\n      <Input.Group>\n        <Input.Prefix>\n          <SearchIcon />\n        </Input.Prefix>\n        <Input.Root disabled aria-label=\"금액 disabled\" defaultValue=\"96,000\" />\n        <Input.Suffix>원</Input.Suffix>\n      </Input.Group>\n    </div>\n    <div style={{ display: 'grid', gap: 12, width: 240 }}>\n      {sizes.map((size) => (\n        <Input.Group key={size} size={size}>\n          <Input.Prefix>\n            <SearchIcon />\n          </Input.Prefix>\n          <Input.Root aria-label={`찾기 ${size}`} defaultValue={`등산 ${size}`} />\n          <Input.Action aria-label=\"지우기\">\n            <XIcon />\n          </Input.Action>\n        </Input.Group>\n      ))}\n      {sizes.map((size) => (\n        <Input.Group key={size} size={size}>\n          <Input.Root inputMode=\"numeric\" aria-label={`금액 ${size}`} defaultValue=\"96,000\" />\n          <Input.Suffix>원</Input.Suffix>\n        </Input.Group>\n      ))}\n    </div>\n  </div>\n);"
+          ],
+          "description": "Before the text: what kind of input it is. After it: its unit, or the one thing to do with it."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

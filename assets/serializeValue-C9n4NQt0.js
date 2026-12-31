@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";function t(n){if(n==null)return``;if(typeof n==`string`)return n;try{return JSON.stringify(n)}catch{return String(n)}}function e(){return(e=n((()=>{})))()}export{t as n,e as t};

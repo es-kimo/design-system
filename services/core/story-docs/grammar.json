@@ -1,0 +1,29 @@
+{
+  "components": {
+    "grammar": {
+      "id": "grammar",
+      "name": "Grammar",
+      "path": "./src/screens/grammar.stories.tsx",
+      "import": "import {\n  Breadcrumb,\n  Button,\n  Calendar,\n  CalendarIcon,\n  Checkbox,\n  CheckIcon,\n  ChevronDownIcon,\n  ChevronLeftIcon,\n  EllipsisIcon,\n  Field,\n  Form,\n  Frame,\n  GrammarPage,\n  IconButton,\n  Input,\n  MappingAndSizes,\n  NarrowForm,\n  Others,\n  PlusIcon,\n  SearchIcon,\n  Select,\n  Separator,\n  Sheet,\n  SideNav,\n  Spread,\n  Table,\n  Toast,\n  Toggle,\n  ToggleGroup,\n  Toolbar,\n  XIcon,\n} from '@es-kimo/design-system';",
+      "stories": {
+        "grammar--narrow": {
+          "id": "grammar--narrow",
+          "name": "좁은 화면",
+          "snippet": "const Narrow = () => (\n  <GrammarPage page={narrow}>\n    <Spread index={0}>\n      <Frame {...phone} label={narrow.spreads[0].title}>\n        <ListScreen />\n      </Frame>\n    </Spread>\n    <Spread index={1}>\n      <Frame {...phone} label={narrow.spreads[1].title}>\n        <ConfirmScreen />\n      </Frame>\n    </Spread>\n    <Spread index={2}>\n      <Frame {...phone} label={narrow.spreads[2].title}>\n        <ResultScreen />\n      </Frame>\n    </Spread>\n    <Others />\n  </GrammarPage>\n);",
+          "template": [
+            "const Narrow = () => (\n  <GrammarPage page={narrow}>\n    <Spread index={0}>\n      <Frame {...phone} label={narrow.spreads[0].title}>\n        <ListScreen />\n      </Frame>\n    </Spread>\n    <Spread index={1}>\n      <Frame {...phone} label={narrow.spreads[1].title}>\n        <ConfirmScreen />\n      </Frame>\n    </Spread>\n    <Spread index={2}>\n      <Frame {...phone} label={narrow.spreads[2].title}>\n        <ResultScreen />\n      </Frame>\n    </Spread>\n    <Others />\n  </GrammarPage>\n);"
+          ]
+        },
+        "grammar--wide": {
+          "id": "grammar--wide",
+          "name": "넓은 화면",
+          "snippet": "const Wide = () => (\n  <GrammarPage page={wide}>\n    <Spread index={0}>\n      <Frame {...desktop} marks=\"under\" label={wide.spreads[0].title}>\n        <HistoryScreen />\n      </Frame>\n    </Spread>\n    <Spread index={1}>\n      <Frame {...desktop} label={wide.spreads[1].title}>\n        <NewSettlementScreen />\n      </Frame>\n    </Spread>\n    <MappingAndSizes />\n  </GrammarPage>\n);",
+          "template": [
+            "const Wide = () => (\n  <GrammarPage page={wide}>\n    <Spread index={0}>\n      <Frame {...desktop} marks=\"under\" label={wide.spreads[0].title}>\n        <HistoryScreen />\n      </Frame>\n    </Spread>\n    <Spread index={1}>\n      <Frame {...desktop} label={wide.spreads[1].title}>\n        <NewSettlementScreen />\n      </Frame>\n    </Spread>\n    <MappingAndSizes />\n  </GrammarPage>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

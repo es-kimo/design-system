@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{n as e,t}from"./useId-D_6Sjpad.js";function r(n){return e(n,`base-ui`)}function i(){return(i=n((()=>{t()})))()}export{r as n,i as t};

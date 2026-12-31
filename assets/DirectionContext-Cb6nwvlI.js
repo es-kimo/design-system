@@ -1,0 +1,1 @@
+import{a,n}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-CaGSm4q9.js";function r(){return i.useContext(e)?.direction??`ltr`}var i,e;function o(){return(o=n((()=>{i=a(t(),1),e=i.createContext(void 0)})))()}export{r as n,o as t};

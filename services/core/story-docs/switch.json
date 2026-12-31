@@ -1,0 +1,21 @@
+{
+  "components": {
+    "switch": {
+      "id": "switch",
+      "name": "Switch.Root",
+      "path": "./src/components/switch/switch.stories.tsx",
+      "import": "import { Field, Switch } from '@es-kimo/design-system';",
+      "stories": {
+        "switch--sizes-and-states": {
+          "id": "switch--sizes-and-states",
+          "name": "Sizes And States",
+          "snippet": "const SizesAndStates = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 48, padding: 12, fontSize: 14 }}>\n    <div style={{ display: 'grid', gap: 12 }}>\n      {states.map(({ name, props }) => (\n        <div key={name} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>\n          {sizes.map((size) => (\n            <Switch.Root key={size} size={size} aria-label={`${name} ${size}`} {...props}>\n              <Switch.Thumb />\n            </Switch.Root>\n          ))}\n          {name}\n        </div>\n      ))}\n    </div>\n\n    <div style={{ display: 'grid', gap: 24, width: 240 }}>\n      <label htmlFor=\"wrapped\" style={option}>\n        <Switch.Root id=\"wrapped\" defaultChecked>\n          <Switch.Thumb />\n        </Switch.Root>\n        정산 알림\n      </label>\n      <Field.Root>\n        <Field.Label style={option}>\n          <Switch.Root>\n            <Switch.Thumb />\n          </Switch.Root>\n          밤에는 조용히\n        </Field.Label>\n        <Field.Description>밤 10시부터 아침 8시까지는 알리지 않아요.</Field.Description>\n      </Field.Root>\n      <Field.Root invalid>\n        <Field.Label style={option}>\n          <Switch.Root>\n            <Switch.Thumb />\n          </Switch.Root>\n          마감 하루 전 알림\n        </Field.Label>\n        <Field.Error match>알림을 켜야 마감을 알려드릴 수 있어요.</Field.Error>\n      </Field.Root>\n      <Field.Root invalid>\n        <Field.Label style={option}>\n          <Switch.Root defaultChecked>\n            <Switch.Thumb />\n          </Switch.Root>\n          Invalid on\n        </Field.Label>\n      </Field.Root>\n    </div>\n  </div>\n);",
+          "template": [
+            "const SizesAndStates = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 48, padding: 12, fontSize: 14 }}>\n    <div style={{ display: 'grid', gap: 12 }}>\n      {states.map(({ name, props }) => (\n        <div key={name} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>\n          {sizes.map((size) => (\n            <Switch.Root key={size} size={size} aria-label={`${name} ${size}`} {...props}>\n              <Switch.Thumb />\n            </Switch.Root>\n          ))}\n          {name}\n        </div>\n      ))}\n    </div>\n\n    <div style={{ display: 'grid', gap: 24, width: 240 }}>\n      <label htmlFor=\"wrapped\" style={option}>\n        <Switch.Root id=\"wrapped\" defaultChecked>\n          <Switch.Thumb />\n        </Switch.Root>\n        정산 알림\n      </label>\n      <Field.Root>\n        <Field.Label style={option}>\n          <Switch.Root>\n            <Switch.Thumb />\n          </Switch.Root>\n          밤에는 조용히\n        </Field.Label>\n        <Field.Description>밤 10시부터 아침 8시까지는 알리지 않아요.</Field.Description>\n      </Field.Root>\n      <Field.Root invalid>\n        <Field.Label style={option}>\n          <Switch.Root>\n            <Switch.Thumb />\n          </Switch.Root>\n          마감 하루 전 알림\n        </Field.Label>\n        <Field.Error match>알림을 켜야 마감을 알려드릴 수 있어요.</Field.Error>\n      </Field.Root>\n      <Field.Root invalid>\n        <Field.Label style={option}>\n          <Switch.Root defaultChecked>\n            <Switch.Thumb />\n          </Switch.Root>\n          Invalid on\n        </Field.Label>\n      </Field.Root>\n    </div>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";var t,e,r,i;function a(){return(a=n((()=>{t={clipPath:`inset(50%)`,overflow:`hidden`,whiteSpace:`nowrap`,border:0,padding:0,width:1,height:1,margin:-1},e={...t,position:`fixed`,margin:0,top:-1,left:0},r={...t,position:`absolute`},i={...e,width:0,height:0,top:0}})))()}export{i,e as n,r,a as t};

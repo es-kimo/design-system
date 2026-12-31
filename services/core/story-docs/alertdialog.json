@@ -1,0 +1,21 @@
+{
+  "components": {
+    "alertdialog": {
+      "id": "alertdialog",
+      "name": "AlertDialog.Root",
+      "path": "./src/components/alert-dialog/alert-dialog.stories.tsx",
+      "import": "import { AlertDialog, Button } from '@es-kimo/design-system';",
+      "stories": {
+        "alertdialog--open": {
+          "id": "alertdialog--open",
+          "name": "Open",
+          "snippet": "const Open = () => <Example />;",
+          "template": [
+            "const Open = () => <Example />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

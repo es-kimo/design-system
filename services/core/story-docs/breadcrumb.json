@@ -1,0 +1,21 @@
+{
+  "components": {
+    "breadcrumb": {
+      "id": "breadcrumb",
+      "name": "Breadcrumb",
+      "path": "./src/components/breadcrumb/breadcrumb.stories.tsx",
+      "import": "import { Breadcrumb, EllipsisIcon, Menu } from '@es-kimo/design-system';",
+      "stories": {
+        "breadcrumb--trails": {
+          "id": "breadcrumb--trails",
+          "name": "Trails",
+          "snippet": "const Trails = () => (\n  <div style={{ display: 'grid', gap: 28, padding: 16 }}>\n    <Trail steps={['모임', '주말 등산 모임', '정보 고치기']} />\n    <Trail steps={['내역', '2026년 12월']} />\n    <Breadcrumb.Root aria-label=\"현재 위치\">\n      <Breadcrumb.List>\n        <Breadcrumb.Item>\n          <Breadcrumb.Link href=\"#up\">모임</Breadcrumb.Link>\n        </Breadcrumb.Item>\n        <Breadcrumb.Item>\n          <Menu.Root>\n            <Menu.Trigger aria-label=\"접힌 단계 보기\">\n              <EllipsisIcon />\n            </Menu.Trigger>\n            <Menu.Portal>\n              <Menu.Positioner align=\"start\" sideOffset={4}>\n                <Menu.Popup>\n                  <Menu.Item>주말 등산 모임</Menu.Item>\n                  <Menu.Item>정산</Menu.Item>\n                </Menu.Popup>\n              </Menu.Positioner>\n            </Menu.Portal>\n          </Menu.Root>\n        </Breadcrumb.Item>\n        <Breadcrumb.Item>\n          <Breadcrumb.Link href=\"#up\">12월 정산</Breadcrumb.Link>\n        </Breadcrumb.Item>\n        <Breadcrumb.Item>\n          <Breadcrumb.Page>멤버</Breadcrumb.Page>\n        </Breadcrumb.Item>\n      </Breadcrumb.List>\n    </Breadcrumb.Root>\n    <Trail steps={['모임', '2026년 봄 제주도 여행 경비 정산 모임', '정보 고치기']} />\n    <div>\n      <Trail steps={['모임', '주말 등산 모임', '정보 고치기']} />\n      <h1 style={title}>정보 고치기</h1>\n    </div>\n  </div>\n);",
+          "template": [
+            "const Trails = () => (\n  <div style={{ display: 'grid', gap: 28, padding: 16 }}>\n    <Trail steps={['모임', '주말 등산 모임', '정보 고치기']} />\n    <Trail steps={['내역', '2026년 12월']} />\n    <Breadcrumb.Root aria-label=\"현재 위치\">\n      <Breadcrumb.List>\n        <Breadcrumb.Item>\n          <Breadcrumb.Link href=\"#up\">모임</Breadcrumb.Link>\n        </Breadcrumb.Item>\n        <Breadcrumb.Item>\n          <Menu.Root>\n            <Menu.Trigger aria-label=\"접힌 단계 보기\">\n              <EllipsisIcon />\n            </Menu.Trigger>\n            <Menu.Portal>\n              <Menu.Positioner align=\"start\" sideOffset={4}>\n                <Menu.Popup>\n                  <Menu.Item>주말 등산 모임</Menu.Item>\n                  <Menu.Item>정산</Menu.Item>\n                </Menu.Popup>\n              </Menu.Positioner>\n            </Menu.Portal>\n          </Menu.Root>\n        </Breadcrumb.Item>\n        <Breadcrumb.Item>\n          <Breadcrumb.Link href=\"#up\">12월 정산</Breadcrumb.Link>\n        </Breadcrumb.Item>\n        <Breadcrumb.Item>\n          <Breadcrumb.Page>멤버</Breadcrumb.Page>\n        </Breadcrumb.Item>\n      </Breadcrumb.List>\n    </Breadcrumb.Root>\n    <Trail steps={['모임', '2026년 봄 제주도 여행 경비 정산 모임', '정보 고치기']} />\n    <div>\n      <Trail steps={['모임', '주말 등산 모임', '정보 고치기']} />\n      <h1 style={title}>정보 고치기</h1>\n    </div>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

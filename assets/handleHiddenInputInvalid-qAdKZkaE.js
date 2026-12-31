@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";function t(n){let{style:t}=n.currentTarget;t.width=`1px`,t.height=`1px`}function e(){return(e=n((()=>{})))()}export{e as n,t};

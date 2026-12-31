@@ -1,0 +1,30 @@
+{
+  "components": {
+    "combobox": {
+      "id": "combobox",
+      "name": "Combobox.Root",
+      "path": "./src/components/combobox/combobox.stories.tsx",
+      "import": "import { CheckIcon, ChevronDownIcon, Combobox, Field, XIcon } from '@es-kimo/design-system';",
+      "stories": {
+        "combobox--sizes-and-states": {
+          "id": "combobox--sizes-and-states",
+          "name": "Sizes And States",
+          "snippet": "const SizesAndStates = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 24, padding: 12 }}>\n    <div style={{ display: 'grid', gap: 12, width: 240 }}>\n      {sizes.map((size) => (\n        <Bank key={size} size={size} defaultValue=\"카카오뱅크\" aria-label={`받을 은행 ${size}`} />\n      ))}\n      <Field.Root disabled>\n        <Field.Label>Disabled</Field.Label>\n        <Bank defaultValue=\"카카오뱅크\" />\n      </Field.Root>\n    </div>\n    <div style={{ display: 'grid', gap: 24, width: 320 }}>\n      <Field.Root>\n        <Field.Label>받을 은행</Field.Label>\n        <Bank />\n        <Field.Description>이름을 쓰면 걸러 줘요.</Field.Description>\n      </Field.Root>\n      <Field.Root invalid>\n        <Field.Label>받을 은행</Field.Label>\n        <Bank />\n        <Field.Error match>은행을 골라 주세요.</Field.Error>\n      </Field.Root>\n      <Field.Root>\n        <Field.Label>함께할 사람</Field.Label>\n        <People />\n      </Field.Root>\n    </div>\n  </div>\n);",
+          "template": [
+            "const SizesAndStates = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 24, padding: 12 }}>\n    <div style={{ display: 'grid', gap: 12, width: 240 }}>\n      {sizes.map((size) => (\n        <Bank key={size} size={size} defaultValue=\"카카오뱅크\" aria-label={`받을 은행 ${size}`} />\n      ))}\n      <Field.Root disabled>\n        <Field.Label>Disabled</Field.Label>\n        <Bank defaultValue=\"카카오뱅크\" />\n      </Field.Root>\n    </div>\n    <div style={{ display: 'grid', gap: 24, width: 320 }}>\n      <Field.Root>\n        <Field.Label>받을 은행</Field.Label>\n        <Bank />\n        <Field.Description>이름을 쓰면 걸러 줘요.</Field.Description>\n      </Field.Root>\n      <Field.Root invalid>\n        <Field.Label>받을 은행</Field.Label>\n        <Bank />\n        <Field.Error match>은행을 골라 주세요.</Field.Error>\n      </Field.Root>\n      <Field.Root>\n        <Field.Label>함께할 사람</Field.Label>\n        <People />\n      </Field.Root>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "combobox--open": {
+          "id": "combobox--open",
+          "name": "Open",
+          "snippet": "const Open = () => (\n  <div style={{ width: 320, padding: 12 }}>\n    <Field.Root>\n      <Field.Label>받을 은행</Field.Label>\n      <Bank />\n      <Field.Description>이름을 쓰면 걸러 줘요.</Field.Description>\n    </Field.Root>\n  </div>\n);",
+          "template": [
+            "const Open = () => (\n  <div style={{ width: 320, padding: 12 }}>\n    <Field.Root>\n      <Field.Label>받을 은행</Field.Label>\n      <Bank />\n      <Field.Description>이름을 쓰면 걸러 줘요.</Field.Description>\n    </Field.Root>\n  </div>\n);"
+          ],
+          "description": "Being typed in: the list has narrowed to what matches, and its first row is already pointed at."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

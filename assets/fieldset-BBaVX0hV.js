@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{n as e,t}from"./styled-hv-dFNC3.js";import{i,n as a,r,t as o}from"./FieldsetLegend-Y27OJMRx.js";var s,c;function l(){return(l=n((()=>{i(),a(),t(),s=e(r,`ds-fieldset`),c=e(o,`ds-fieldset-legend`)})))()}export{s as n,l as r,c as t};

@@ -1,0 +1,93 @@
+{
+  "components": {
+    "grammarskeletons": {
+      "id": "grammarskeletons",
+      "name": "GrammarSkeletons",
+      "path": "./src/screens/skeletons.stories.tsx",
+      "import": "import {\n  NarrowConfirm,\n  NarrowEmpty,\n  NarrowForm,\n  NarrowList,\n  NarrowResult,\n  NarrowSettings,\n  Nav,\n  WideDetail,\n  WideForm,\n  WideList,\n  WideSettings,\n} from '@es-kimo/design-system';",
+      "stories": {
+        "grammarskeletons--narrow-list-and-detail": {
+          "id": "grammarskeletons--narrow-list-and-detail",
+          "name": "좁은 화면 · 목록과 상세",
+          "snippet": "const NarrowListAndDetail = () => <NarrowList />;",
+          "template": [
+            "const NarrowListAndDetail = () => <NarrowList />;"
+          ]
+        },
+        "grammarskeletons--narrow-form-screen": {
+          "id": "grammarskeletons--narrow-form-screen",
+          "name": "좁은 화면 · 폼",
+          "snippet": "const NarrowFormScreen = () => <NarrowForm />;",
+          "template": [
+            "const NarrowFormScreen = () => <NarrowForm />;"
+          ]
+        },
+        "grammarskeletons--narrow-confirm-sheet": {
+          "id": "grammarskeletons--narrow-confirm-sheet",
+          "name": "좁은 화면 · 보내기 전 확인",
+          "snippet": "const NarrowConfirmSheet = () => (\n  <>\n    <NarrowForm />\n    <NarrowConfirm defaultOpen />\n  </>\n);",
+          "template": [
+            "const NarrowConfirmSheet = () => (\n  <>\n    <NarrowForm />\n    <NarrowConfirm defaultOpen />\n  </>\n);"
+          ]
+        },
+        "grammarskeletons--narrow-result-screen": {
+          "id": "grammarskeletons--narrow-result-screen",
+          "name": "좁은 화면 · 결과",
+          "snippet": "const NarrowResultScreen = () => <NarrowResult />;",
+          "template": [
+            "const NarrowResultScreen = () => <NarrowResult />;"
+          ]
+        },
+        "grammarskeletons--narrow-empty-screen": {
+          "id": "grammarskeletons--narrow-empty-screen",
+          "name": "좁은 화면 · 빈 상태",
+          "snippet": "const NarrowEmptyScreen = () => <NarrowEmpty />;",
+          "template": [
+            "const NarrowEmptyScreen = () => <NarrowEmpty />;"
+          ]
+        },
+        "grammarskeletons--narrow-settings-screen": {
+          "id": "grammarskeletons--narrow-settings-screen",
+          "name": "좁은 화면 · 설정",
+          "snippet": "const NarrowSettingsScreen = () => <NarrowSettings />;",
+          "template": [
+            "const NarrowSettingsScreen = () => <NarrowSettings />;"
+          ]
+        },
+        "grammarskeletons--wide-list-screen": {
+          "id": "grammarskeletons--wide-list-screen",
+          "name": "넓은 화면 · 목록",
+          "snippet": "const WideListScreen = () => <WideList />;",
+          "template": [
+            "const WideListScreen = () => <WideList />;"
+          ]
+        },
+        "grammarskeletons--wide-detail-sheet": {
+          "id": "grammarskeletons--wide-detail-sheet",
+          "name": "넓은 화면 · 상세",
+          "snippet": "const WideDetailSheet = () => (\n  <>\n    <WideList />\n    <WideDetail defaultOpen />\n  </>\n);",
+          "template": [
+            "const WideDetailSheet = () => (\n  <>\n    <WideList />\n    <WideDetail defaultOpen />\n  </>\n);"
+          ]
+        },
+        "grammarskeletons--wide-form-screen": {
+          "id": "grammarskeletons--wide-form-screen",
+          "name": "넓은 화면 · 폼",
+          "snippet": "const WideFormScreen = () => (\n  <Shell current=\"모임\">\n    <WideForm />\n  </Shell>\n);",
+          "template": [
+            "const WideFormScreen = () => (\n  <Shell current=\"모임\">\n    <WideForm />\n  </Shell>\n);"
+          ]
+        },
+        "grammarskeletons--wide-settings-screen": {
+          "id": "grammarskeletons--wide-settings-screen",
+          "name": "넓은 화면 · 설정",
+          "snippet": "const WideSettingsScreen = () => (\n  <Shell current=\"내 정보\">\n    <WideSettings />\n  </Shell>\n);",
+          "template": [
+            "const WideSettingsScreen = () => (\n  <Shell current=\"내 정보\">\n    <WideSettings />\n  </Shell>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

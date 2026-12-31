@@ -1,0 +1,1 @@
+@layer ds.components{.ds-form{--ds-form-gap:var(--ds-space-6);--ds-form-actions-gap:var(--ds-space-8);align-items:stretch;gap:var(--ds-form-gap);flex-direction:column;margin:0;display:flex}.ds-form-actions{gap:var(--ds-space-2);margin-top:calc(var(--ds-form-actions-gap) - var(--ds-form-gap));display:flex;&>*{flex:1}&>[data-variant=solid]:not(:only-child){flex:2}}}

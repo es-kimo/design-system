@@ -1,0 +1,453 @@
+{
+  "components": {
+    "tooltip": {
+      "id": "tooltip",
+      "path": "./src/components/tooltip/tooltip.stories.tsx",
+      "name": "Tooltip.Root",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Tooltip.Root",
+        "exportName": "Tooltip",
+        "filePath": "src/components/tooltip/index.ts",
+        "props": {
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the tooltip is initially open.\n\nTo render a controlled tooltip, use the `open` prop instead.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TooltipRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TooltipRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the tooltip is currently open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TooltipRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean, eventDetails: TooltipRootChangeEventDetails) => void"
+            },
+            "description": "Event handler called when the tooltip is opened or closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TooltipRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+              }
+            ]
+          },
+          "onOpenChangeComplete": {
+            "name": "onOpenChangeComplete",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Event handler called after any animations complete when the tooltip is opened or closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TooltipRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+              }
+            ]
+          },
+          "disableHoverablePopup": {
+            "name": "disableHoverablePopup",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the tooltip contents can be hovered without closing the tooltip.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TooltipRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TooltipRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+              }
+            ]
+          },
+          "trackCursorAxis": {
+            "name": "trackCursorAxis",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"x\" | \"y\" | \"both\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"x\""
+                },
+                {
+                  "value": "\"y\""
+                },
+                {
+                  "value": "\"both\""
+                }
+              ]
+            },
+            "description": "Determines which axis the tooltip should track the cursor on.",
+            "defaultValue": {
+              "value": "'none'"
+            },
+            "parent": {
+              "name": "TooltipRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TooltipRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+              }
+            ]
+          },
+          "actionsRef": {
+            "name": "actionsRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<TooltipRootActions | null>"
+            },
+            "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the tooltip after an externally controlled closing animation finishes.\nCall `preventUnmountOnClose()` in `onOpenChange` first, otherwise the tooltip completes closing on its own.\nWhether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the tooltip imperatively when called.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TooltipRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the tooltip is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TooltipRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TooltipRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+              }
+            ]
+          },
+          "handle": {
+            "name": "handle",
+            "required": false,
+            "type": {
+              "name": "TooltipHandle<Payload>"
+            },
+            "description": "A handle to associate the tooltip with a trigger.\nIf specified, allows external triggers to control the tooltip's open state.\nCan be created with the Tooltip.createHandle() method.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TooltipRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "PayloadChildRenderFunction<Payload> | ReactNode"
+            },
+            "description": "The content of the tooltip.\nThis can be a regular React node or a render function that receives the `payload` of the active trigger.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TooltipRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+              }
+            ]
+          },
+          "triggerId": {
+            "name": "triggerId",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "ID of the trigger that the tooltip is associated with.\nThis is useful in conjunction with the `open` prop to create a controlled tooltip.\nThere's no need to specify this prop when the tooltip is uncontrolled (that is, when the `open` prop is not set).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TooltipRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+              }
+            ]
+          },
+          "defaultTriggerId": {
+            "name": "defaultTriggerId",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "ID of the trigger that the tooltip is associated with.\nThis is useful in conjunction with the `defaultOpen` prop to create an initially open tooltip.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TooltipRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/tooltip/root/TooltipRoot.d.mts"
+              }
+            ]
+          }
+        },
+        "typeParams": "Payload"
+      },
+      "argTypes": {
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the tooltip is initially open.\n\nTo render a controlled tooltip, use the `open` prop instead.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the tooltip is currently open.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Event handler called when the tooltip is opened or closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean, eventDetails: TooltipRootChangeEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean, eventDetails: TooltipRootChangeEventDetails) => void"
+            }
+          }
+        },
+        "onOpenChangeComplete": {
+          "name": "onOpenChangeComplete",
+          "description": "Event handler called after any animations complete when the tooltip is opened or closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "disableHoverablePopup": {
+          "name": "disableHoverablePopup",
+          "description": "Whether the tooltip contents can be hovered without closing the tooltip.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "trackCursorAxis": {
+          "name": "trackCursorAxis",
+          "description": "Determines which axis the tooltip should track the cursor on.",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"x\" | \"y\" | \"both\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "x",
+              "y",
+              "both"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"x\" | \"y\" | \"both\""
+            },
+            "defaultValue": {
+              "summary": "'none'"
+            }
+          }
+        },
+        "actionsRef": {
+          "name": "actionsRef",
+          "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the tooltip after an externally controlled closing animation finishes.\nCall `preventUnmountOnClose()` in `onOpenChange` first, otherwise the tooltip completes closing on its own.\nWhether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the tooltip imperatively when called.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<TooltipRootActions | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<TooltipRootActions | null>"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the tooltip is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "handle": {
+          "name": "handle",
+          "description": "A handle to associate the tooltip with a trigger.\nIf specified, allows external triggers to control the tooltip's open state.\nCan be created with the Tooltip.createHandle() method.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "TooltipHandle<Payload>"
+          },
+          "table": {
+            "type": {
+              "summary": "TooltipHandle<Payload>"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The content of the tooltip.\nThis can be a regular React node or a render function that receives the `payload` of the active trigger.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PayloadChildRenderFunction<Payload> | ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "PayloadChildRenderFunction<Payload> | ReactNode"
+            }
+          }
+        },
+        "triggerId": {
+          "name": "triggerId",
+          "description": "ID of the trigger that the tooltip is associated with.\nThis is useful in conjunction with the `open` prop to create a controlled tooltip.\nThere's no need to specify this prop when the tooltip is uncontrolled (that is, when the `open` prop is not set).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "defaultTriggerId": {
+          "name": "defaultTriggerId",
+          "description": "ID of the trigger that the tooltip is associated with.\nThis is useful in conjunction with the `defaultOpen` prop to create an initially open tooltip.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

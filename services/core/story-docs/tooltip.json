@@ -1,0 +1,21 @@
+{
+  "components": {
+    "tooltip": {
+      "id": "tooltip",
+      "name": "Tooltip.Root",
+      "path": "./src/components/tooltip/tooltip.stories.tsx",
+      "import": "import { Button, CopyIcon, Tooltip, Trash2Icon } from '@es-kimo/design-system';",
+      "stories": {
+        "tooltip--open": {
+          "id": "tooltip--open",
+          "name": "Open",
+          "snippet": "const Open = () => (\n  <div style={{ display: 'flex', gap: 48, padding: '64px 48px' }}>\n    <Example label=\"링크 복사\" side=\"top\">\n      <CopyIcon />\n    </Example>\n    <Example label=\"정산 지우기\" side=\"bottom\">\n      <Trash2Icon />\n    </Example>\n  </div>\n);",
+          "template": [
+            "const Open = () => (\n  <div style={{ display: 'flex', gap: 48, padding: '64px 48px' }}>\n    <Example label=\"링크 복사\" side=\"top\">\n      <CopyIcon />\n    </Example>\n    <Example label=\"정산 지우기\" side=\"bottom\">\n      <Trash2Icon />\n    </Example>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

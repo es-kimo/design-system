@@ -1,0 +1,1 @@
+import{a,n}from"./rolldown-runtime-Dxh6kD9_.js";import{n as i}from"./iframe-CaGSm4q9.js";import{n as r,t}from"./useRenderElement-sFU-Xsv1.js";function e(a){let n=r(a.render);if(o.isValidElement(n)){let a=n.props;if(Object.hasOwn(a,`aria-label`))return a[`aria-label`]}return a[`aria-label`]}var o;function s(){return(s=n((()=>{o=a(i(),1),t()})))()}export{e as n,s as t};

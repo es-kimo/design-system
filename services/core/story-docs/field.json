@@ -1,0 +1,30 @@
+{
+  "components": {
+    "field": {
+      "id": "field",
+      "name": "Field.Root",
+      "path": "./src/components/field/field.stories.tsx",
+      "import": "import { Field, Input, Switch, Textarea } from '@es-kimo/design-system';",
+      "stories": {
+        "field--states": {
+          "id": "field--states",
+          "name": "States",
+          "snippet": "const States = () => (\n  <div style={{ display: 'grid', gap: 24, width: 320, padding: 12 }}>\n    <Field.Root>\n      <Field.Label>이메일</Field.Label>\n      <Input.Root placeholder=\"you@example.com\" />\n      <Field.Description>로그인할 때만 써요.</Field.Description>\n    </Field.Root>\n    <Field.Root invalid>\n      <Field.Label>이메일</Field.Label>\n      <Input.Root defaultValue=\"you@example\" />\n      <Field.Error match>이메일 주소를 다시 확인해 주세요.</Field.Error>\n    </Field.Root>\n    <Field.Root disabled>\n      <Field.Label>이메일</Field.Label>\n      <Input.Root defaultValue=\"you@example.com\" />\n    </Field.Root>\n  </div>\n);",
+          "template": [
+            "const States = () => (\n  <div style={{ display: 'grid', gap: 24, width: 320, padding: 12 }}>\n    <Field.Root>\n      <Field.Label>이메일</Field.Label>\n      <Input.Root placeholder=\"you@example.com\" />\n      <Field.Description>로그인할 때만 써요.</Field.Description>\n    </Field.Root>\n    <Field.Root invalid>\n      <Field.Label>이메일</Field.Label>\n      <Input.Root defaultValue=\"you@example\" />\n      <Field.Error match>이메일 주소를 다시 확인해 주세요.</Field.Error>\n    </Field.Root>\n    <Field.Root disabled>\n      <Field.Label>이메일</Field.Label>\n      <Input.Root defaultValue=\"you@example.com\" />\n    </Field.Root>\n  </div>\n);"
+          ]
+        },
+        "field--horizontal": {
+          "id": "field--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => (\n  <div style={{ display: 'grid', gap: 24, width: 584, padding: 12 }}>\n    <Field.Root orientation=\"horizontal\">\n      <Field.Label>모임 이름*</Field.Label>\n      <Input.Root required defaultValue=\"주말 등산 모임\" />\n      <Field.Description>정산을 받는 사람에게 보여요.</Field.Description>\n    </Field.Root>\n    <Field.Root orientation=\"horizontal\">\n      <Field.Label>기본 금액</Field.Label>\n      <Input.Group>\n        <Input.Root inputMode=\"numeric\" defaultValue=\"24,000\" />\n        <Input.Suffix>원</Input.Suffix>\n      </Input.Group>\n      <Field.Description>새 정산을 만들 때 미리 채워져요.</Field.Description>\n    </Field.Root>\n    <Field.Root orientation=\"horizontal\">\n      <Field.Label>소개(선택)</Field.Label>\n      <Textarea.Root defaultValue=\"토요일 아침마다 산에 가요.\" />\n    </Field.Root>\n    <Field.Root orientation=\"horizontal\" invalid>\n      <Field.Label>모임 이름*</Field.Label>\n      <Input.Root required defaultValue=\"산\" />\n      <Field.Error match>두 글자 이상 적어 주세요.</Field.Error>\n    </Field.Root>\n    <Field.Root orientation=\"horizontal\">\n      <Field.Label>마감 알림</Field.Label>\n      <Switch.Root defaultChecked>\n        <Switch.Thumb />\n      </Switch.Root>\n    </Field.Root>\n  </div>\n);",
+          "template": [
+            "const Horizontal = () => (\n  <div style={{ display: 'grid', gap: 24, width: 584, padding: 12 }}>\n    <Field.Root orientation=\"horizontal\">\n      <Field.Label>모임 이름*</Field.Label>\n      <Input.Root required defaultValue=\"주말 등산 모임\" />\n      <Field.Description>정산을 받는 사람에게 보여요.</Field.Description>\n    </Field.Root>\n    <Field.Root orientation=\"horizontal\">\n      <Field.Label>기본 금액</Field.Label>\n      <Input.Group>\n        <Input.Root inputMode=\"numeric\" defaultValue=\"24,000\" />\n        <Input.Suffix>원</Input.Suffix>\n      </Input.Group>\n      <Field.Description>새 정산을 만들 때 미리 채워져요.</Field.Description>\n    </Field.Root>\n    <Field.Root orientation=\"horizontal\">\n      <Field.Label>소개(선택)</Field.Label>\n      <Textarea.Root defaultValue=\"토요일 아침마다 산에 가요.\" />\n    </Field.Root>\n    <Field.Root orientation=\"horizontal\" invalid>\n      <Field.Label>모임 이름*</Field.Label>\n      <Input.Root required defaultValue=\"산\" />\n      <Field.Error match>두 글자 이상 적어 주세요.</Field.Error>\n    </Field.Root>\n    <Field.Root orientation=\"horizontal\">\n      <Field.Label>마감 알림</Field.Label>\n      <Switch.Root defaultChecked>\n        <Switch.Thumb />\n      </Switch.Root>\n    </Field.Root>\n  </div>\n);"
+          ],
+          "description": "The editing form of a wide screen: labels in a column of their own, help under the control."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

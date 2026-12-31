@@ -1,0 +1,159 @@
+{
+  "components": {
+    "toast": {
+      "id": "toast",
+      "path": "./src/components/toast/toast.stories.tsx",
+      "name": "Toast",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Toast.Provider",
+        "exportName": "Toast",
+        "filePath": "src/components/toast/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProviderProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/toast/provider/ToastProvider.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProviderProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/toast/provider/ToastProvider.d.mts"
+              }
+            ]
+          },
+          "timeout": {
+            "name": "timeout",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The default amount of time (in ms) before a toast is auto dismissed.\nA value of `0` will prevent the toast from being dismissed automatically.",
+            "defaultValue": {
+              "value": "5000"
+            },
+            "parent": {
+              "name": "ToastProviderProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/toast/provider/ToastProvider.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProviderProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/toast/provider/ToastProvider.d.mts"
+              }
+            ]
+          },
+          "limit": {
+            "name": "limit",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The maximum number of toasts that can be displayed at once.\nWhen the limit is exceeded, the oldest toasts are marked as `limited` (via the `data-limited`\nattribute) rather than removed, so they can be hidden or animated out.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "ToastProviderProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/toast/provider/ToastProvider.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProviderProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/toast/provider/ToastProvider.d.mts"
+              }
+            ]
+          },
+          "toastManager": {
+            "name": "toastManager",
+            "required": false,
+            "type": {
+              "name": "ToastManager<any>"
+            },
+            "description": "A global manager for toasts to use outside of a React component.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProviderProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/toast/provider/ToastProvider.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProviderProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/toast/provider/ToastProvider.d.mts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "timeout": {
+          "name": "timeout",
+          "description": "The default amount of time (in ms) before a toast is auto dismissed.\nA value of `0` will prevent the toast from being dismissed automatically.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "5000"
+            }
+          }
+        },
+        "limit": {
+          "name": "limit",
+          "description": "The maximum number of toasts that can be displayed at once.\nWhen the limit is exceeded, the oldest toasts are marked as `limited` (via the `data-limited`\nattribute) rather than removed, so they can be hidden or animated out.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "toastManager": {
+          "name": "toastManager",
+          "description": "A global manager for toasts to use outside of a React component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ToastManager<any>"
+          },
+          "table": {
+            "type": {
+              "summary": "ToastManager<any>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

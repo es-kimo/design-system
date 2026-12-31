@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{n as e,t}from"./styled-hv-dFNC3.js";import{n as r,t as i}from"./Separator-DBd2AcJp.js";var a;function o(){return(o=n((()=>{r(),t(),a=e(i,`ds-separator`)})))()}export{o as n,a as t};

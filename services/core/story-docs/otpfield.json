@@ -1,0 +1,21 @@
+{
+  "components": {
+    "otpfield": {
+      "id": "otpfield",
+      "name": "OTPField.Root",
+      "path": "./src/components/otp-field/otp-field.stories.tsx",
+      "import": "import { Field, OTPField } from '@es-kimo/design-system';",
+      "stories": {
+        "otpfield--states": {
+          "id": "otpfield--states",
+          "name": "States",
+          "snippet": "const States = () => (\n  <div\n    style={{\n      display: 'grid',\n      gridTemplateColumns: 'repeat(2, 328px)',\n      gap: '28px 48px',\n      alignItems: 'start',\n      padding: 16,\n    }}\n  >\n    <Code state=\"Empty\">\n      <Field.Description>{help}</Field.Description>\n    </Code>\n    <Code state=\"Partial\" value=\"482\">\n      <Field.Description>{help}</Field.Description>\n    </Code>\n    <Code state=\"Complete\" value=\"482913\">\n      <Field.Description>{help}</Field.Description>\n    </Code>\n    <Code state=\"Invalid\" value=\"482913\" invalid>\n      <Field.Error match>번호가 맞지 않아요. 다시 적어 주세요.</Field.Error>\n    </Code>\n    <Code state=\"Disabled\" value=\"482913\" disabled>\n      <Field.Description>시간이 지났어요. 번호를 다시 받아 주세요.</Field.Description>\n    </Code>\n    {/* The time left and the way to a new code go under the boxes, not beside the label. */}\n    <Code state=\"With timer\" value=\"482\">\n      <Field.Description>{help}</Field.Description>\n      <div style={under}>\n        <span>\n          남은 시간{' '}\n          <span\n            style={{\n              color: 'var(--ds-color-fg-default)',\n              fontWeight: 600,\n              fontVariantNumeric: 'tabular-nums',\n            }}\n          >\n            2:48\n          </span>\n        </span>\n        <button type=\"button\" style={link}>\n          다시 받기\n        </button>\n      </div>\n    </Code>\n  </div>\n);",
+          "template": [
+            "const States = () => (\n  <div\n    style={{\n      display: 'grid',\n      gridTemplateColumns: 'repeat(2, 328px)',\n      gap: '28px 48px',\n      alignItems: 'start',\n      padding: 16,\n    }}\n  >\n    <Code state=\"Empty\">\n      <Field.Description>{help}</Field.Description>\n    </Code>\n    <Code state=\"Partial\" value=\"482\">\n      <Field.Description>{help}</Field.Description>\n    </Code>\n    <Code state=\"Complete\" value=\"482913\">\n      <Field.Description>{help}</Field.Description>\n    </Code>\n    <Code state=\"Invalid\" value=\"482913\" invalid>\n      <Field.Error match>번호가 맞지 않아요. 다시 적어 주세요.</Field.Error>\n    </Code>\n    <Code state=\"Disabled\" value=\"482913\" disabled>\n      <Field.Description>시간이 지났어요. 번호를 다시 받아 주세요.</Field.Description>\n    </Code>\n    {/* The time left and the way to a new code go under the boxes, not beside the label. */}\n    <Code state=\"With timer\" value=\"482\">\n      <Field.Description>{help}</Field.Description>\n      <div style={under}>\n        <span>\n          남은 시간{' '}\n          <span\n            style={{\n              color: 'var(--ds-color-fg-default)',\n              fontWeight: 600,\n              fontVariantNumeric: 'tabular-nums',\n            }}\n          >\n            2:48\n          </span>\n        </span>\n        <button type=\"button\" style={link}>\n          다시 받기\n        </button>\n      </div>\n    </Code>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

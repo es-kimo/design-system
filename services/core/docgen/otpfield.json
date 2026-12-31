@@ -1,0 +1,807 @@
+{
+  "components": {
+    "otpfield": {
+      "id": "otpfield",
+      "path": "./src/components/otp-field/otp-field.stories.tsx",
+      "name": "OTPField.Root",
+      "description": "A code sent by text message, one box for each character. The first box takes the name of the\nfield (`Field.Label`); give the others an `aria-label` that says which one they are.\n`onValueComplete` fires once every box is filled, so checking can start without a press.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "OTPField.Root",
+        "exportName": "OTPField",
+        "filePath": "src/components/otp-field/index.ts",
+        "props": {
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string | ((state: OTPFieldRootState) => string | undefined) | undefined"
+            },
+            "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ComponentRenderFn<HTMLProps, OTPFieldRootState> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties | ((state: OTPFieldRootState) => CSSProperties | undefined) | undefined"
+            },
+            "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The id of the first input element.\nSubsequent inputs derive their ids from it (`{id}-2`, `{id}-3`, and so on).",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          },
+          "autoComplete": {
+            "name": "autoComplete",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The input autocomplete attribute. Applied to the first slot and hidden validation input.",
+            "defaultValue": {
+              "value": "'one-time-code'"
+            },
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          },
+          "form": {
+            "name": "form",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A string specifying the `form` element with which the hidden input is associated.\nThis string's value must match the id of a `form` element in the same document.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          },
+          "length": {
+            "name": "length",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "The number of OTP input slots.\nRequired so the root can clamp values, detect completion, and generate\nconsistent validation markup before all slots hydrate.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          },
+          "autoSubmit": {
+            "name": "autoSubmit",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to submit the owning form when the OTP becomes complete.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          },
+          "mask": {
+            "name": "mask",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the slot inputs should mask entered characters.\nPass `type` directly to individual `<OTPField.Input>` parts to use a custom\ninput type.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          },
+          "inputMode": {
+            "name": "inputMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"decimal\" | \"email\" | \"none\" | \"numeric\" | \"search\" | \"tel\" | \"text\" | \"url\"",
+              "value": [
+                {
+                  "value": "\"decimal\""
+                },
+                {
+                  "value": "\"email\""
+                },
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"numeric\""
+                },
+                {
+                  "value": "\"search\""
+                },
+                {
+                  "value": "\"tel\""
+                },
+                {
+                  "value": "\"text\""
+                },
+                {
+                  "value": "\"url\""
+                }
+              ]
+            },
+            "description": "The virtual keyboard hint applied to the slot inputs and hidden validation input.\n\nBuilt-in validation modes provide sensible defaults, but you can override them when needed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          },
+          "validationType": {
+            "name": "validationType",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"numeric\" | \"alpha\" | \"alphanumeric\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"numeric\""
+                },
+                {
+                  "value": "\"alpha\""
+                },
+                {
+                  "value": "\"alphanumeric\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "The type of input validation to apply to the OTP value.",
+            "defaultValue": {
+              "value": "'numeric'"
+            },
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          },
+          "normalizeValue": {
+            "name": "normalizeValue",
+            "required": false,
+            "type": {
+              "name": "(value: string) => string"
+            },
+            "description": "Function that normalizes the OTP value after whitespace and `validationType` filtering.\nIt runs whenever OTP Field normalizes a value, including initial/default values, controlled\nvalues, and user edits.\n\nThe returned value is filtered by `validationType` again, then clamped to `length`.\nIt should be idempotent because OTP Field may normalize the same value more than once while\nhandling edits, storing state, and rendering controlled or uncontrolled values. Non-idempotent\nnormalizers can compound across those normalization passes. Characters rejected while\nnormalizing typed or pasted text are reported through `onValueInvalid`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the user must enter a value before submitting a form.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the component should ignore user interaction.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the user should be unable to change the field value.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the field when a form is submitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The OTP value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The uncontrolled OTP value when the component is initially rendered.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: string, eventDetails: OTPFieldRootChangeEventDetails) => void"
+            },
+            "description": "Callback fired when the OTP value changes.\n\nThe `eventDetails.reason` indicates what triggered the change:\n- `'input-change'` for typing or autofill\n- `'input-clear'` when a character is removed by text input\n- `'input-paste'` for paste interactions\n- `'keyboard'` for keyboard interactions that change the value",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          },
+          "onValueInvalid": {
+            "name": "onValueInvalid",
+            "required": false,
+            "type": {
+              "name": "(value: string, eventDetails: OTPFieldRootInvalidEventDetails) => void"
+            },
+            "description": "Callback fired when entered text contains characters that are rejected by validation or\nnormalization before the OTP value updates.\n\nThe `value` argument is the attempted user-entered string before normalization.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          },
+          "onValueComplete": {
+            "name": "onValueComplete",
+            "required": false,
+            "type": {
+              "name": "(value: string, eventDetails: OTPFieldRootCompleteEventDetails) => void"
+            },
+            "description": "Callback function that is fired when the OTP value becomes complete, or when a complete value\nis pasted while the OTP is already complete.\n\nWhen the value changes, it runs later than `onValueChange`, after the internal value update is\napplied. If a complete pasted value matches the current value, `onValueChange` does not fire.\n\nIf `autoSubmit` is enabled, it runs immediately before the owning form is submitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPFieldRootProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "OTPFieldRootProps",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/otp-field/root/OTPFieldRoot.d.mts"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "AriaAttributes",
+              "HTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 272
+          }
+        ]
+      },
+      "argTypes": {
+        "className": {
+          "name": "className",
+          "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ((state: OTPFieldRootState) => string | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ((state: OTPFieldRootState) => string | undefined) | undefined"
+            }
+          }
+        },
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ComponentRenderFn<HTMLProps, OTPFieldRootState> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ComponentRenderFn<HTMLProps, OTPFieldRootState> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties | ((state: OTPFieldRootState) => CSSProperties | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties | ((state: OTPFieldRootState) => CSSProperties | undefined) | undefined"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "The id of the first input element.\nSubsequent inputs derive their ids from it (`{id}-2`, `{id}-3`, and so on).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "autoComplete": {
+          "name": "autoComplete",
+          "description": "The input autocomplete attribute. Applied to the first slot and hidden validation input.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'one-time-code'"
+            }
+          }
+        },
+        "form": {
+          "name": "form",
+          "description": "A string specifying the `form` element with which the hidden input is associated.\nThis string's value must match the id of a `form` element in the same document.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "length": {
+          "name": "length",
+          "description": "The number of OTP input slots.\nRequired so the root can clamp values, detect completion, and generate\nconsistent validation markup before all slots hydrate.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "autoSubmit": {
+          "name": "autoSubmit",
+          "description": "Whether to submit the owning form when the OTP becomes complete.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "mask": {
+          "name": "mask",
+          "description": "Whether the slot inputs should mask entered characters.\nPass `type` directly to individual `<OTPField.Input>` parts to use a custom\ninput type.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "inputMode": {
+          "name": "inputMode",
+          "description": "The virtual keyboard hint applied to the slot inputs and hidden validation input.\n\nBuilt-in validation modes provide sensible defaults, but you can override them when needed.",
+          "type": {
+            "required": false,
+            "raw": "\"decimal\" | \"email\" | \"none\" | \"numeric\" | \"search\" | \"tel\" | \"text\" | \"url\"",
+            "name": "enum",
+            "value": [
+              "decimal",
+              "email",
+              "none",
+              "numeric",
+              "search",
+              "tel",
+              "text",
+              "url"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"decimal\" | \"email\" | \"none\" | \"numeric\" | \"search\" | \"tel\" | \"text\" | \"url\""
+            }
+          }
+        },
+        "validationType": {
+          "name": "validationType",
+          "description": "The type of input validation to apply to the OTP value.",
+          "type": {
+            "required": false,
+            "raw": "\"numeric\" | \"alpha\" | \"alphanumeric\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "numeric",
+              "alpha",
+              "alphanumeric",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"numeric\" | \"alpha\" | \"alphanumeric\" | \"none\""
+            },
+            "defaultValue": {
+              "summary": "'numeric'"
+            }
+          }
+        },
+        "normalizeValue": {
+          "name": "normalizeValue",
+          "description": "Function that normalizes the OTP value after whitespace and `validationType` filtering.\nIt runs whenever OTP Field normalizes a value, including initial/default values, controlled\nvalues, and user edits.\n\nThe returned value is filtered by `validationType` again, then clamped to `length`.\nIt should be idempotent because OTP Field may normalize the same value more than once while\nhandling edits, storing state, and rendering controlled or uncontrolled values. Non-idempotent\nnormalizers can compound across those normalization passes. Characters rejected while\nnormalizing typed or pasted text are reported through `onValueInvalid`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether the user must enter a value before submitting a form.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the component should ignore user interaction.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "readOnly": {
+          "name": "readOnly",
+          "description": "Whether the user should be unable to change the field value.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Identifies the field when a form is submitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The OTP value.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The uncontrolled OTP value when the component is initially rendered.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Callback fired when the OTP value changes.\n\nThe `eventDetails.reason` indicates what triggered the change:\n- `'input-change'` for typing or autofill\n- `'input-clear'` when a character is removed by text input\n- `'input-paste'` for paste interactions\n- `'keyboard'` for keyboard interactions that change the value",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string, eventDetails: OTPFieldRootChangeEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string, eventDetails: OTPFieldRootChangeEventDetails) => void"
+            }
+          }
+        },
+        "onValueInvalid": {
+          "name": "onValueInvalid",
+          "description": "Callback fired when entered text contains characters that are rejected by validation or\nnormalization before the OTP value updates.\n\nThe `value` argument is the attempted user-entered string before normalization.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string, eventDetails: OTPFieldRootInvalidEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string, eventDetails: OTPFieldRootInvalidEventDetails) => void"
+            }
+          }
+        },
+        "onValueComplete": {
+          "name": "onValueComplete",
+          "description": "Callback function that is fired when the OTP value becomes complete, or when a complete value\nis pasted while the OTP is already complete.\n\nWhen the value changes, it runs later than `onValueChange`, after the internal value update is\napplied. If a complete pasted value matches the current value, `onValueChange` does not fire.\n\nIf `autoSubmit` is enabled, it runs immediately before the owning form is submitted.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string, eventDetails: OTPFieldRootCompleteEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string, eventDetails: OTPFieldRootCompleteEventDetails) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

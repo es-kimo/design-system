@@ -1,0 +1,30 @@
+{
+  "components": {
+    "chip": {
+      "id": "chip",
+      "name": "Chip.Root",
+      "path": "./src/components/chip/chip.stories.tsx",
+      "import": "import { Avatar, Chip, XIcon } from '@es-kimo/design-system';",
+      "stories": {
+        "chip--states": {
+          "id": "chip--states",
+          "name": "States",
+          "snippet": "const States = () => (\n  <div style={grid}>\n    <span style={name}>default</span>\n    <div style={row}>\n      <Removable>받음</Removable>\n      <Removable>12월</Removable>\n      <Removable>주말 등산 모임</Removable>\n      <button type=\"button\" style={clear}>\n        모두 지우기\n      </button>\n    </div>\n    <span style={name}>avatar</span>\n    <div style={row}>\n      <Person name=\"김민지\" />\n      <Person name=\"박서연\" />\n    </div>\n    <span style={name}>md · sm</span>\n    <div style={row}>\n      <Removable>받음</Removable>\n      <Removable size=\"sm\">받음</Removable>\n    </div>\n    <span style={name}>disabled</span>\n    <div style={row}>\n      <Chip.Root disabled>\n        <Chip.Label>받음</Chip.Label>\n      </Chip.Root>\n      <Chip.Root disabled>\n        <Chip.Label>12월</Chip.Label>\n      </Chip.Root>\n      <Chip.Toggle disabled>보냄</Chip.Toggle>\n    </div>\n    <span style={name}>toggle</span>\n    <div style={row}>\n      {kinds.map((kind) => (\n        <Chip.Toggle key={kind} defaultPressed={kind === '받음'}>\n          {kind}\n        </Chip.Toggle>\n      ))}\n      <Chip.Toggle size=\"sm\">보냄</Chip.Toggle>\n      <Chip.Toggle size=\"sm\" defaultPressed>\n        받음\n      </Chip.Toggle>\n    </div>\n    <span style={name}>long</span>\n    <div style={row}>\n      <Removable>2026년 겨울 주말 등산 모임 뒤풀이 정산</Removable>\n    </div>\n  </div>\n);",
+          "template": [
+            "const States = () => (\n  <div style={grid}>\n    <span style={name}>default</span>\n    <div style={row}>\n      <Removable>받음</Removable>\n      <Removable>12월</Removable>\n      <Removable>주말 등산 모임</Removable>\n      <button type=\"button\" style={clear}>\n        모두 지우기\n      </button>\n    </div>\n    <span style={name}>avatar</span>\n    <div style={row}>\n      <Person name=\"김민지\" />\n      <Person name=\"박서연\" />\n    </div>\n    <span style={name}>md · sm</span>\n    <div style={row}>\n      <Removable>받음</Removable>\n      <Removable size=\"sm\">받음</Removable>\n    </div>\n    <span style={name}>disabled</span>\n    <div style={row}>\n      <Chip.Root disabled>\n        <Chip.Label>받음</Chip.Label>\n      </Chip.Root>\n      <Chip.Root disabled>\n        <Chip.Label>12월</Chip.Label>\n      </Chip.Root>\n      <Chip.Toggle disabled>보냄</Chip.Toggle>\n    </div>\n    <span style={name}>toggle</span>\n    <div style={row}>\n      {kinds.map((kind) => (\n        <Chip.Toggle key={kind} defaultPressed={kind === '받음'}>\n          {kind}\n        </Chip.Toggle>\n      ))}\n      <Chip.Toggle size=\"sm\">보냄</Chip.Toggle>\n      <Chip.Toggle size=\"sm\" defaultPressed>\n        받음\n      </Chip.Toggle>\n    </div>\n    <span style={name}>long</span>\n    <div style={row}>\n      <Removable>2026년 겨울 주말 등산 모임 뒤풀이 정산</Removable>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "chip--narrow-and-wide": {
+          "id": "chip--narrow-and-wide",
+          "name": "Narrow And Wide",
+          "snippet": "const NarrowAndWide = () => (\n  <div style={{ display: 'grid', gap: 12, justifyItems: 'start', padding: 16 }}>\n    <span style={name}>narrow</span>\n    <div style={{ ...frame, width: 320 }}>\n      <Picked style={narrow} />\n    </div>\n    <span style={name}>wide</span>\n    <div style={{ ...frame, width: 440 }}>\n      <Picked style={row} />\n    </div>\n  </div>\n);",
+          "template": [
+            "const NarrowAndWide = () => (\n  <div style={{ display: 'grid', gap: 12, justifyItems: 'start', padding: 16 }}>\n    <span style={name}>narrow</span>\n    <div style={{ ...frame, width: 320 }}>\n      <Picked style={narrow} />\n    </div>\n    <span style={name}>wide</span>\n    <div style={{ ...frame, width: 440 }}>\n      <Picked style={row} />\n    </div>\n  </div>\n);"
+          ],
+          "description": "The chip is the same; whoever uses it decides between one line and several."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

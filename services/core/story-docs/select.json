@@ -1,0 +1,29 @@
+{
+  "components": {
+    "select": {
+      "id": "select",
+      "name": "Select.Root",
+      "path": "./src/components/select/select.stories.tsx",
+      "import": "import { CheckIcon, ChevronDownIcon, Field, Select } from '@es-kimo/design-system';",
+      "stories": {
+        "select--sizes-and-states": {
+          "id": "select--sizes-and-states",
+          "name": "Sizes And States",
+          "snippet": "const SizesAndStates = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 24, padding: 12 }}>\n    <div style={{ display: 'grid', gap: 12, width: 320 }}>\n      {(['sm', 'md', 'lg'] as const).map((size) => (\n        <Field.Root key={size}>\n          <Field.Label>모임 {size}</Field.Label>\n          <Example size={size} defaultValue=\"hiking\" />\n        </Field.Root>\n      ))}\n    </div>\n    <div style={{ display: 'grid', gap: 12, width: 320 }}>\n      <Field.Root>\n        <Field.Label>Placeholder</Field.Label>\n        <Example />\n      </Field.Root>\n      <Field.Root invalid>\n        <Field.Label>Invalid</Field.Label>\n        <Example />\n        <Field.Error match>모임을 골라 주세요.</Field.Error>\n      </Field.Root>\n      <Field.Root disabled>\n        <Field.Label>Disabled</Field.Label>\n        <Example defaultValue=\"reading\" />\n      </Field.Root>\n    </div>\n  </div>\n);",
+          "template": [
+            "const SizesAndStates = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 24, padding: 12 }}>\n    <div style={{ display: 'grid', gap: 12, width: 320 }}>\n      {(['sm', 'md', 'lg'] as const).map((size) => (\n        <Field.Root key={size}>\n          <Field.Label>모임 {size}</Field.Label>\n          <Example size={size} defaultValue=\"hiking\" />\n        </Field.Root>\n      ))}\n    </div>\n    <div style={{ display: 'grid', gap: 12, width: 320 }}>\n      <Field.Root>\n        <Field.Label>Placeholder</Field.Label>\n        <Example />\n      </Field.Root>\n      <Field.Root invalid>\n        <Field.Label>Invalid</Field.Label>\n        <Example />\n        <Field.Error match>모임을 골라 주세요.</Field.Error>\n      </Field.Root>\n      <Field.Root disabled>\n        <Field.Label>Disabled</Field.Label>\n        <Example defaultValue=\"reading\" />\n      </Field.Root>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "select--open": {
+          "id": "select--open",
+          "name": "Open",
+          "snippet": "const Open = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 24, padding: 12 }}>\n    <OpenExample label=\"정산 방식\" items={methods}>\n      {methods.map((item) => (\n        <Row key={item.value} {...item} />\n      ))}\n    </OpenExample>\n    <OpenExample label=\"기간\" items={[...months, custom]}>\n      <Select.Group>\n        <Select.GroupLabel>달</Select.GroupLabel>\n        {months.map((item) => (\n          <Row key={item.value} {...item} />\n        ))}\n      </Select.Group>\n      <Select.Separator />\n      <Row {...custom} />\n    </OpenExample>\n    {/* More than six rows: the list stops halfway through the seventh to say there is more. */}\n    <OpenExample label=\"받을 은행\" items={banks}>\n      {banks.map((item) => (\n        <Row key={item.value} {...item} />\n      ))}\n    </OpenExample>\n  </div>\n);",
+          "template": [
+            "const Open = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 24, padding: 12 }}>\n    <OpenExample label=\"정산 방식\" items={methods}>\n      {methods.map((item) => (\n        <Row key={item.value} {...item} />\n      ))}\n    </OpenExample>\n    <OpenExample label=\"기간\" items={[...months, custom]}>\n      <Select.Group>\n        <Select.GroupLabel>달</Select.GroupLabel>\n        {months.map((item) => (\n          <Row key={item.value} {...item} />\n        ))}\n      </Select.Group>\n      <Select.Separator />\n      <Row {...custom} />\n    </OpenExample>\n    {/* More than six rows: the list stops halfway through the seventh to say there is more. */}\n    <OpenExample label=\"받을 은행\" items={banks}>\n      {banks.map((item) => (\n        <Row key={item.value} {...item} />\n      ))}\n    </OpenExample>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

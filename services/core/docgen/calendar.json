@@ -1,0 +1,552 @@
+{
+  "components": {
+    "calendar": {
+      "id": "calendar",
+      "path": "./src/components/calendar/calendar.stories.tsx",
+      "name": "Calendar.Root",
+      "description": "One month to choose a day from, or two days for a range. The calendar is the same wherever it\nis put: in a `Popover` a press chooses, in a `Sheet` the place that uses it keeps the press\nuntil a button confirms.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Calendar.Root",
+        "exportName": "Calendar",
+        "filePath": "src/components/calendar/index.ts",
+        "props": {
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ComponentRenderFn<HTMLProps, {}> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseRenderComponentProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/use-render/useRender.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/use-render/useRender.d.mts"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The first and the last day that can be chosen, as `YYYY-MM-DD`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharedRootProps",
+              "fileName": "src/components/calendar/calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SharedRootProps",
+                "fileName": "src/components/calendar/calendar.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharedRootProps",
+              "fileName": "src/components/calendar/calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SharedRootProps",
+                "fileName": "src/components/calendar/calendar.tsx"
+              }
+            ]
+          },
+          "month": {
+            "name": "month",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The month on screen, as `YYYY-MM`. It starts at the chosen day's month, or at today's.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharedRootProps",
+              "fileName": "src/components/calendar/calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SharedRootProps",
+                "fileName": "src/components/calendar/calendar.tsx"
+              }
+            ]
+          },
+          "defaultMonth": {
+            "name": "defaultMonth",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharedRootProps",
+              "fileName": "src/components/calendar/calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SharedRootProps",
+                "fileName": "src/components/calendar/calendar.tsx"
+              }
+            ]
+          },
+          "onMonthChange": {
+            "name": "onMonthChange",
+            "required": false,
+            "type": {
+              "name": "(month: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharedRootProps",
+              "fileName": "src/components/calendar/calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SharedRootProps",
+                "fileName": "src/components/calendar/calendar.tsx"
+              }
+            ]
+          },
+          "months": {
+            "name": "months",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "How many months are on screen: `month` is the first, and each `Header`, `Heading` and `Grid`\nsays which one it draws with `offset`. Two stand side by side.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "SharedRootProps",
+              "fileName": "src/components/calendar/calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SharedRootProps",
+                "fileName": "src/components/calendar/calendar.tsx"
+              }
+            ]
+          },
+          "today": {
+            "name": "today",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The day marked as today, as `YYYY-MM-DD`. Set it where the clock must not decide (tests).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharedRootProps",
+              "fileName": "src/components/calendar/calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SharedRootProps",
+                "fileName": "src/components/calendar/calendar.tsx"
+              }
+            ]
+          },
+          "fill": {
+            "name": "fill",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "`true` lets the seven columns share the width of the place the calendar is in (a sheet);\notherwise every cell is a square of `--ds-calendar-cell-size`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SharedRootProps",
+              "fileName": "src/components/calendar/calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SharedRootProps",
+                "fileName": "src/components/calendar/calendar.tsx"
+              }
+            ]
+          },
+          "locale": {
+            "name": "locale",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "For the names of months and days.",
+            "defaultValue": {
+              "value": "'ko-KR'"
+            },
+            "parent": {
+              "name": "SharedRootProps",
+              "fileName": "src/components/calendar/calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SharedRootProps",
+                "fileName": "src/components/calendar/calendar.tsx"
+              }
+            ]
+          },
+          "mode": {
+            "name": "mode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"range\" | \"single\"",
+              "value": [
+                {
+                  "value": "\"range\""
+                },
+                {
+                  "value": "\"single\""
+                }
+              ]
+            },
+            "description": "Two days: the first press is the start and the second the end. A press before the start is\na new start, and so is a press once both are chosen.",
+            "defaultValue": {
+              "value": "'single'"
+            },
+            "parent": {
+              "name": "RangeRootProps",
+              "fileName": "src/components/calendar/calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RangeRootProps",
+                "fileName": "src/components/calendar/calendar.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | DateRange | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeRootProps",
+              "fileName": "src/components/calendar/calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RangeRootProps",
+                "fileName": "src/components/calendar/calendar.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string | DateRange | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeRootProps",
+              "fileName": "src/components/calendar/calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RangeRootProps",
+                "fileName": "src/components/calendar/calendar.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "((value: string) => void) | ((value: DateRange) => void) | undefined"
+            },
+            "description": "Called on every press. `end` is `null` until the second one: a picker closes when it is not.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeRootProps",
+              "fileName": "src/components/calendar/calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RangeRootProps",
+                "fileName": "src/components/calendar/calendar.tsx"
+              }
+            ]
+          },
+          "maxDays": {
+            "name": "maxDays",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The most days a range may cover. Once the start is chosen, the days past it cannot be\nchosen; say why beside the calendar (\"한 번에 1년까지 볼 수 있어요.\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeRootProps",
+              "fileName": "src/components/calendar/calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RangeRootProps",
+                "fileName": "src/components/calendar/calendar.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 279
+          }
+        ]
+      },
+      "argTypes": {
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ComponentRenderFn<HTMLProps, {}> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ComponentRenderFn<HTMLProps, {}> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "The first and the last day that can be chosen, as `YYYY-MM-DD`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "month": {
+          "name": "month",
+          "description": "The month on screen, as `YYYY-MM`. It starts at the chosen day's month, or at today's.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultMonth": {
+          "name": "defaultMonth",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onMonthChange": {
+          "name": "onMonthChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(month: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(month: string) => void"
+            }
+          }
+        },
+        "months": {
+          "name": "months",
+          "description": "How many months are on screen: `month` is the first, and each `Header`, `Heading` and `Grid`\nsays which one it draws with `offset`. Two stand side by side.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "today": {
+          "name": "today",
+          "description": "The day marked as today, as `YYYY-MM-DD`. Set it where the clock must not decide (tests).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "fill": {
+          "name": "fill",
+          "description": "`true` lets the seven columns share the width of the place the calendar is in (a sheet);\notherwise every cell is a square of `--ds-calendar-cell-size`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "For the names of months and days.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'ko-KR'"
+            }
+          }
+        },
+        "mode": {
+          "name": "mode",
+          "description": "Two days: the first press is the start and the second the end. A press before the start is\na new start, and so is a press once both are chosen.",
+          "type": {
+            "required": false,
+            "raw": "\"range\" | \"single\"",
+            "name": "enum",
+            "value": [
+              "range",
+              "single"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"range\" | \"single\""
+            },
+            "defaultValue": {
+              "summary": "'single'"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | DateRange | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | DateRange | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | DateRange | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | DateRange | null | undefined"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Called on every press. `end` is `null` until the second one: a picker closes when it is not.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "((value: string) => void) | ((value: DateRange) => void) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "((value: string) => void) | ((value: DateRange) => void) | undefined"
+            }
+          }
+        },
+        "maxDays": {
+          "name": "maxDays",
+          "description": "The most days a range may cover. Once the start is chosen, the days past it cannot be\nchosen; say why beside the calendar (\"한 번에 1년까지 볼 수 있어요.\").",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

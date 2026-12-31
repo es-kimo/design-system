@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";function t(n,t,e,r){return n.addEventListener(t,e,r),()=>{n.removeEventListener(t,e,r)}}function e(){return(e=n((()=>{})))()}export{e as n,t};

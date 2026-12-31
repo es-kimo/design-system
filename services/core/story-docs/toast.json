@@ -1,0 +1,21 @@
+{
+  "components": {
+    "toast": {
+      "id": "toast",
+      "name": "Toast",
+      "path": "./src/components/toast/toast.stories.tsx",
+      "import": "import { CheckIcon, Toast, XIcon } from '@es-kimo/design-system';",
+      "stories": {
+        "toast--open": {
+          "id": "toast--open",
+          "name": "Open",
+          "snippet": "const Open = () => (\n  <Toast.Provider>\n    <Stack />\n    <Toast.Portal>\n      <Toast.Viewport>\n        <List />\n      </Toast.Viewport>\n    </Toast.Portal>\n  </Toast.Provider>\n);",
+          "template": [
+            "const Open = () => (\n  <Toast.Provider>\n    <Stack />\n    <Toast.Portal>\n      <Toast.Viewport>\n        <List />\n      </Toast.Viewport>\n    </Toast.Portal>\n  </Toast.Provider>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

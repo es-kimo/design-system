@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{r,t}from"./useRenderElement-sFU-Xsv1.js";function e(n){return r(n.defaultTagName??`div`,n,n)}function i(){return(i=n((()=>{t()})))()}export{e as n,i as t};

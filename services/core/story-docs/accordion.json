@@ -1,0 +1,21 @@
+{
+  "components": {
+    "accordion": {
+      "id": "accordion",
+      "name": "Accordion.Root",
+      "path": "./src/components/accordion/accordion.stories.tsx",
+      "import": "import { Accordion, ChevronDownIcon } from '@es-kimo/design-system';",
+      "stories": {
+        "accordion--open-and-disabled": {
+          "id": "accordion--open-and-disabled",
+          "name": "Open And Disabled",
+          "snippet": "const OpenAndDisabled = () => (\n  // The pressed face of a row reaches past its text, so the list keeps room at its sides.\n  <div style={{ width: 358, padding: '12px 16px' }}>\n    <Accordion.Root defaultValue={[questions[0].question]}>\n      {questions.map(({ question, answer, disabled }) => (\n        <Accordion.Item key={question} value={question} disabled={disabled}>\n          <Accordion.Header>\n            <Accordion.Trigger>\n              {question}\n              <ChevronDownIcon />\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Panel>{answer}</Accordion.Panel>\n        </Accordion.Item>\n      ))}\n    </Accordion.Root>\n  </div>\n);",
+          "template": [
+            "const OpenAndDisabled = () => (\n  // The pressed face of a row reaches past its text, so the list keeps room at its sides.\n  <div style={{ width: 358, padding: '12px 16px' }}>\n    <Accordion.Root defaultValue={[questions[0].question]}>\n      {questions.map(({ question, answer, disabled }) => (\n        <Accordion.Item key={question} value={question} disabled={disabled}>\n          <Accordion.Header>\n            <Accordion.Trigger>\n              {question}\n              <ChevronDownIcon />\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Panel>{answer}</Accordion.Panel>\n        </Accordion.Item>\n      ))}\n    </Accordion.Root>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,88 @@
+{
+  "components": {
+    "spinner": {
+      "id": "spinner",
+      "path": "./src/components/spinner/spinner.stories.tsx",
+      "name": "Spinner.Root",
+      "description": "Takes the color of the surrounding text. Announced as a status when given an accessible name,\ndecorative otherwise.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Spinner.Root",
+        "exportName": "Spinner",
+        "filePath": "src/components/spinner/index.ts",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "16 / 18 / 24px, the sizes of an icon. Anything else is given with `--ds-spinner-size` and\n`--ds-spinner-thickness`.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/spinner/spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/spinner/spinner.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 280
+          }
+        ]
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "16 / 18 / 24px, the sizes of an icon. Anything else is given with `--ds-spinner-size` and\n`--ds-spinner-thickness`.",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

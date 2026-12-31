@@ -1,0 +1,84 @@
+{
+  "components": {
+    "skeleton": {
+      "id": "skeleton",
+      "path": "./src/components/skeleton/skeleton.stories.tsx",
+      "name": "Skeleton.Root",
+      "description": "Placeholder for content that is still loading. Always hidden from assistive technology:\nmark the region being loaded with `aria-busy` instead.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Skeleton.Root",
+        "exportName": "Skeleton",
+        "filePath": "src/components/skeleton/index.ts",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"block\" | \"text\"",
+              "value": [
+                {
+                  "value": "\"block\""
+                },
+                {
+                  "value": "\"text\""
+                }
+              ]
+            },
+            "description": "`block` fills whatever box the usage gives it; `text` is a bar that takes up exactly one line\nof the surrounding text.",
+            "defaultValue": {
+              "value": "'block'"
+            },
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/skeleton/skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/skeleton/skeleton.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 280
+          }
+        ]
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "`block` fills whatever box the usage gives it; `text` is a bar that takes up exactly one line\nof the surrounding text.",
+          "type": {
+            "required": false,
+            "raw": "\"block\" | \"text\"",
+            "name": "enum",
+            "value": [
+              "block",
+              "text"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"block\" | \"text\""
+            },
+            "defaultValue": {
+              "summary": "'block'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

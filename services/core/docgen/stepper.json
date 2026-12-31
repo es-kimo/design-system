@@ -1,0 +1,169 @@
+{
+  "components": {
+    "stepper": {
+      "id": "stepper",
+      "path": "./src/components/stepper/stepper.stories.tsx",
+      "name": "Stepper.Root",
+      "description": "Where the user is in a task of two to five screens. With steps it is an ordered list: name\nit (\"새 정산 단계\"). A bar is a picture with one sentence for a name (\"4단계 중 2단계\"), worked\nout from its `Step`s unless `aria-label` says it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Stepper.Root",
+        "exportName": "Stepper",
+        "filePath": "src/components/stepper/index.ts",
+        "props": {
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ComponentRenderFn<HTMLProps, {}> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseRenderComponentProps",
+              "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/use-render/useRender.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@base-ui+react@1.10.0_@types+react@19.3.4_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@base-ui/react/use-render/useRender.d.mts"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"steps\" | \"bar\"",
+              "value": [
+                {
+                  "value": "\"steps\""
+                },
+                {
+                  "value": "\"bar\""
+                }
+              ]
+            },
+            "description": "`steps`: a numbered circle and a name for every step, for a wide screen. `bar`: a thin bar\nof cells under the head of a narrow screen. Whoever uses it chooses; it never changes itself.",
+            "defaultValue": {
+              "value": "'steps'"
+            },
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/stepper/stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/stepper/stepper.tsx"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "`vertical` when every step needs a line of description.",
+            "defaultValue": {
+              "value": "'horizontal'"
+            },
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/stepper/stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/stepper/stepper.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "OlHTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 283
+          }
+        ]
+      },
+      "argTypes": {
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ComponentRenderFn<HTMLProps, {}> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ComponentRenderFn<HTMLProps, {}> | ReactElement<unknown, string | JSXElementConstructor<any>> | undefined"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`steps`: a numbered circle and a name for every step, for a wide screen. `bar`: a thin bar\nof cells under the head of a narrow screen. Whoever uses it chooses; it never changes itself.",
+          "type": {
+            "required": false,
+            "raw": "\"steps\" | \"bar\"",
+            "name": "enum",
+            "value": [
+              "steps",
+              "bar"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"steps\" | \"bar\""
+            },
+            "defaultValue": {
+              "summary": "'steps'"
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "`vertical` when every step needs a line of description.",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "'horizontal'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

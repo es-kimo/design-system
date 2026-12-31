@@ -1,0 +1,21 @@
+{
+  "components": {
+    "pagination": {
+      "id": "pagination",
+      "name": "Pagination.Root",
+      "path": "./src/components/pagination/pagination.stories.tsx",
+      "import": "import { ChevronLeftIcon, ChevronRightIcon, Pagination } from '@es-kimo/design-system';",
+      "stories": {
+        "pagination--sizes-and-ends": {
+          "id": "pagination--sizes-and-ends",
+          "name": "Sizes And Ends",
+          "snippet": "const SizesAndEnds = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 32, padding: 16 }}>\n    <div style={{ display: 'grid', gap: 16 }}>\n      <div style={block}>\n        <div style={name}>sm · 5 / 12</div>\n        <Pages size=\"sm\" page={5} last={12} />\n      </div>\n      <div style={block}>\n        <div style={name}>sm · 1 / 12</div>\n        <Pages size=\"sm\" page={1} last={12} />\n      </div>\n      <div style={block}>\n        <div style={name}>sm · 12 / 12</div>\n        <Pages size=\"sm\" page={12} last={12} />\n      </div>\n      <div style={block}>\n        <div style={name}>Count only</div>\n        <Pagination.Root aria-label=\"쪽 이동\" size=\"sm\">\n          <Pagination.List>\n            <Pagination.Item>\n              <Pagination.Previous href=\"#4\" aria-label=\"이전 쪽\">\n                <ChevronLeftIcon />\n              </Pagination.Previous>\n            </Pagination.Item>\n            <Pagination.Item aria-current=\"page\" style={{ paddingInline: 12 }}>\n              <span>\n                <strong>5</strong>{' '}\n                <span style={{ color: 'var(--ds-color-fg-subtle)' }}>/ 12</span>\n              </span>\n            </Pagination.Item>\n            <Pagination.Item>\n              <Pagination.Next href=\"#6\" aria-label=\"다음 쪽\">\n                <ChevronRightIcon />\n              </Pagination.Next>\n            </Pagination.Item>\n          </Pagination.List>\n        </Pagination.Root>\n      </div>\n    </div>\n    <div style={{ display: 'grid', gap: 16 }}>\n      <div style={block}>\n        <div style={name}>md</div>\n        <Pages page={3} last={5} />\n      </div>\n      <div style={block}>\n        <div style={name}>lg</div>\n        <Pages size=\"lg\" page={3} last={5} />\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "const SizesAndEnds = () => (\n  <div style={{ display: 'flex', alignItems: 'start', gap: 32, padding: 16 }}>\n    <div style={{ display: 'grid', gap: 16 }}>\n      <div style={block}>\n        <div style={name}>sm · 5 / 12</div>\n        <Pages size=\"sm\" page={5} last={12} />\n      </div>\n      <div style={block}>\n        <div style={name}>sm · 1 / 12</div>\n        <Pages size=\"sm\" page={1} last={12} />\n      </div>\n      <div style={block}>\n        <div style={name}>sm · 12 / 12</div>\n        <Pages size=\"sm\" page={12} last={12} />\n      </div>\n      <div style={block}>\n        <div style={name}>Count only</div>\n        <Pagination.Root aria-label=\"쪽 이동\" size=\"sm\">\n          <Pagination.List>\n            <Pagination.Item>\n              <Pagination.Previous href=\"#4\" aria-label=\"이전 쪽\">\n                <ChevronLeftIcon />\n              </Pagination.Previous>\n            </Pagination.Item>\n            <Pagination.Item aria-current=\"page\" style={{ paddingInline: 12 }}>\n              <span>\n                <strong>5</strong>{' '}\n                <span style={{ color: 'var(--ds-color-fg-subtle)' }}>/ 12</span>\n              </span>\n            </Pagination.Item>\n            <Pagination.Item>\n              <Pagination.Next href=\"#6\" aria-label=\"다음 쪽\">\n                <ChevronRightIcon />\n              </Pagination.Next>\n            </Pagination.Item>\n          </Pagination.List>\n        </Pagination.Root>\n      </div>\n    </div>\n    <div style={{ display: 'grid', gap: 16 }}>\n      <div style={block}>\n        <div style={name}>md</div>\n        <Pages page={3} last={5} />\n      </div>\n      <div style={block}>\n        <div style={name}>lg</div>\n        <Pages size=\"lg\" page={3} last={5} />\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{r,t}from"./shared-BbDIpxv2.js";var e,i;function a(){return(a=n((()=>{t(),e=typeof CSS<`u`&&!!CSS.supports?.(`-webkit-backdrop-filter:none`),i=!e&&r.includes(`firefox`),!e&&r.includes(`chrom`)})))()}export{a as n,e as r,i as t};

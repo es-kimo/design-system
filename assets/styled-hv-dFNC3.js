@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{y as e}from"./useRenderElement-sFU-Xsv1.js";import{t}from"./class-name-CbFI_MeD.js";function r(n,e){let r=n;function a(n){return i.jsx(r,{...n,className:t(e,n.className)})}return a.displayName=e,a}var i;function a(){return(a=n((()=>{i=e()})))()}export{r as n,a as t};

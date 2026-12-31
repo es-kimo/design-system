@@ -1,0 +1,326 @@
+{
+  "components": {
+    "fileupload": {
+      "id": "fileupload",
+      "path": "./src/components/file-upload/file-upload.stories.tsx",
+      "name": "FileUpload.Root",
+      "description": "Holds the picking: the conditions, and the one file input that the `Dropzone` and the `Trigger`\nopen. It draws nothing but that input, which is never seen. Files that were chosen, dropped or\npasted are checked here and handed on; keeping and sending them belongs to the usage.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FileUpload.Root",
+        "exportName": "FileUpload",
+        "filePath": "src/components/file-upload/index.ts",
+        "props": {
+          "accept": {
+            "name": "accept",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "What may be picked, as on a file input: `\"image/jpeg,image/png\"`, `\".pdf\"`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/file-upload/file-upload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/file-upload/file-upload.tsx"
+              }
+            ]
+          },
+          "multiple": {
+            "name": "multiple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "More than one file at a time.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/file-upload/file-upload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/file-upload/file-upload.tsx"
+              }
+            ]
+          },
+          "maxFiles": {
+            "name": "maxFiles",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "How many files there may be in all.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/file-upload/file-upload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/file-upload/file-upload.tsx"
+              }
+            ]
+          },
+          "count": {
+            "name": "count",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "How many of them are already there: what is left is `maxFiles - count`.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/file-upload/file-upload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/file-upload/file-upload.tsx"
+              }
+            ]
+          },
+          "maxSize": {
+            "name": "maxSize",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The weight of one file, in bytes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/file-upload/file-upload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/file-upload/file-upload.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/file-upload/file-upload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/file-upload/file-upload.tsx"
+              }
+            ]
+          },
+          "onFilesAccepted": {
+            "name": "onFilesAccepted",
+            "required": false,
+            "type": {
+              "name": "(files: File[]) => void"
+            },
+            "description": "The files that passed. Sending them is the usage's job.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/file-upload/file-upload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/file-upload/file-upload.tsx"
+              }
+            ]
+          },
+          "onFilesRejected": {
+            "name": "onFilesRejected",
+            "required": false,
+            "type": {
+              "name": "(rejections: Rejection[]) => void"
+            },
+            "description": "The files that did not, each with the reason.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/file-upload/file-upload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/file-upload/file-upload.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RootProps",
+              "fileName": "src/components/file-upload/file-upload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RootProps",
+                "fileName": "src/components/file-upload/file-upload.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "accept": {
+          "name": "accept",
+          "description": "What may be picked, as on a file input: `\"image/jpeg,image/png\"`, `\".pdf\"`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "multiple": {
+          "name": "multiple",
+          "description": "More than one file at a time.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "maxFiles": {
+          "name": "maxFiles",
+          "description": "How many files there may be in all.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "count": {
+          "name": "count",
+          "description": "How many of them are already there: what is left is `maxFiles - count`.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "maxSize": {
+          "name": "maxSize",
+          "description": "The weight of one file, in bytes.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onFilesAccepted": {
+          "name": "onFilesAccepted",
+          "description": "The files that passed. Sending them is the usage's job.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(files: File[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(files: File[]) => void"
+            }
+          }
+        },
+        "onFilesRejected": {
+          "name": "onFilesRejected",
+          "description": "The files that did not, each with the reason.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(rejections: Rejection[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(rejections: Rejection[]) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

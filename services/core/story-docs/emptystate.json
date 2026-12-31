@@ -1,0 +1,29 @@
+{
+  "components": {
+    "emptystate": {
+      "id": "emptystate",
+      "name": "EmptyState.Root",
+      "path": "./src/components/empty-state/empty-state.stories.tsx",
+      "import": "import { Button, CircleAlertIcon, EmptyState, InboxIcon, PlusIcon } from '@es-kimo/design-system';",
+      "stories": {
+        "emptystate--default": {
+          "id": "emptystate--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <EmptyState.Root>\n    <EmptyState.Icon>\n      <InboxIcon />\n    </EmptyState.Icon>\n    <EmptyState.Title render={(props) => <h2 {...props} />}>아직 모임이 없어요</EmptyState.Title>\n    <EmptyState.Description>\n      자주 정산하는 사람들을 모임으로 묶어 두면 다음부터 한 번에 나눌 수 있어요.\n    </EmptyState.Description>\n    <EmptyState.Actions>\n      <Button.Root variant=\"soft\">\n        <PlusIcon />\n        모임 만들기\n      </Button.Root>\n    </EmptyState.Actions>\n  </EmptyState.Root>\n);",
+          "template": [
+            "const Default = () => (\n  <EmptyState.Root>\n    <EmptyState.Icon>\n      <InboxIcon />\n    </EmptyState.Icon>\n    <EmptyState.Title render={(props) => <h2 {...props} />}>아직 모임이 없어요</EmptyState.Title>\n    <EmptyState.Description>\n      자주 정산하는 사람들을 모임으로 묶어 두면 다음부터 한 번에 나눌 수 있어요.\n    </EmptyState.Description>\n    <EmptyState.Actions>\n      <Button.Root variant=\"soft\">\n        <PlusIcon />\n        모임 만들기\n      </Button.Root>\n    </EmptyState.Actions>\n  </EmptyState.Root>\n);"
+          ]
+        },
+        "emptystate--error-tone": {
+          "id": "emptystate--error-tone",
+          "name": "Error Tone",
+          "snippet": "const ErrorTone = () => (\n  <EmptyState.Root tone=\"danger\">\n    <EmptyState.Icon>\n      <CircleAlertIcon />\n    </EmptyState.Icon>\n    <EmptyState.Title render={(props) => <h2 {...props} />}>\n      모임을 불러오지 못했어요\n    </EmptyState.Title>\n    <EmptyState.Description>연결 상태를 확인하고 다시 시도해 주세요.</EmptyState.Description>\n    <EmptyState.Actions>\n      <Button.Root variant=\"soft\" tone=\"neutral\">\n        다시 시도\n      </Button.Root>\n    </EmptyState.Actions>\n  </EmptyState.Root>\n);",
+          "template": [
+            "const ErrorTone = () => (\n  <EmptyState.Root tone=\"danger\">\n    <EmptyState.Icon>\n      <CircleAlertIcon />\n    </EmptyState.Icon>\n    <EmptyState.Title render={(props) => <h2 {...props} />}>\n      모임을 불러오지 못했어요\n    </EmptyState.Title>\n    <EmptyState.Description>연결 상태를 확인하고 다시 시도해 주세요.</EmptyState.Description>\n    <EmptyState.Actions>\n      <Button.Root variant=\"soft\" tone=\"neutral\">\n        다시 시도\n      </Button.Root>\n    </EmptyState.Actions>\n  </EmptyState.Root>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

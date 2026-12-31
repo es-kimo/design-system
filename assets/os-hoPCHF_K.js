@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{i,n as e,r,t}from"./shared-BbDIpxv2.js";var a,o,s,c,l;function u(){return(u=n((()=>{t(),a=/^i(os$|p)/.test(e)||e===`macintel`&&i>1,o=`android`,s=e===o||r.includes(o),c=!a&&e.startsWith(`mac`),e.startsWith(`win`),!s&&/^(linux|chrome os)/.test(e),l=c||a})))()}export{c as a,a as i,l as n,u as r,s as t};

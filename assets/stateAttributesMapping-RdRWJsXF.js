@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";var t,e;function r(){return(r=n((()=>{t=`data-starting-style`,e=`data-ending-style`})))()}var i,a,o;function s(){return(s=n((()=>{r(),i={[t]:``},a={[e]:``},o={transitionStatus(n){return n===`starting`?i:n===`ending`?a:null}}})))()}export{t as a,r as i,o as n,e as r,s as t};

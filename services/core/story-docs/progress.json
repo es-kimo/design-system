@@ -1,0 +1,21 @@
+{
+  "components": {
+    "progress": {
+      "id": "progress",
+      "name": "Progress.Root",
+      "path": "./src/components/progress/progress.stories.tsx",
+      "import": "import { Progress } from '@es-kimo/design-system';",
+      "stories": {
+        "progress--sizes-and-states": {
+          "id": "progress--sizes-and-states",
+          "name": "Sizes And States",
+          "snippet": "const SizesAndStates = () => (\n  <div style={{ display: 'grid', gap: 24, width: 320, padding: 16 }}>\n    {sizes.map((size, index) => (\n      <Progress.Root key={size} size={size} value={(index + 1) * 25} format={people}>\n        <Progress.Label>보낸 사람 {size}</Progress.Label>\n        <Progress.Value />\n        <Progress.Track>\n          <Progress.Indicator />\n        </Progress.Track>\n      </Progress.Root>\n    ))}\n    <Progress.Root value={100} format={people}>\n      <Progress.Label>모두 보냈어요</Progress.Label>\n      <Progress.Value />\n      <Progress.Track>\n        <Progress.Indicator />\n      </Progress.Track>\n    </Progress.Root>\n    <Progress.Root value={2} max={4} aria-label=\"보낸 사람\">\n      <Progress.Track>\n        <Progress.Indicator />\n      </Progress.Track>\n    </Progress.Root>\n  </div>\n);",
+          "template": [
+            "const SizesAndStates = () => (\n  <div style={{ display: 'grid', gap: 24, width: 320, padding: 16 }}>\n    {sizes.map((size, index) => (\n      <Progress.Root key={size} size={size} value={(index + 1) * 25} format={people}>\n        <Progress.Label>보낸 사람 {size}</Progress.Label>\n        <Progress.Value />\n        <Progress.Track>\n          <Progress.Indicator />\n        </Progress.Track>\n      </Progress.Root>\n    ))}\n    <Progress.Root value={100} format={people}>\n      <Progress.Label>모두 보냈어요</Progress.Label>\n      <Progress.Value />\n      <Progress.Track>\n        <Progress.Indicator />\n      </Progress.Track>\n    </Progress.Root>\n    <Progress.Root value={2} max={4} aria-label=\"보낸 사람\">\n      <Progress.Track>\n        <Progress.Indicator />\n      </Progress.Track>\n    </Progress.Root>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

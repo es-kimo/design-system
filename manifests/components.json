@@ -1,0 +1,544 @@
+{
+  "v": 1,
+  "components": {
+    "accordion": {
+      "id": "accordion",
+      "name": "Accordion.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/accordion.json#/components/accordion"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/accordion.json#/components/accordion"
+      }
+    },
+    "alertdialog": {
+      "id": "alertdialog",
+      "name": "AlertDialog.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/alertdialog.json#/components/alertdialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/alertdialog.json#/components/alertdialog"
+      }
+    },
+    "alert": {
+      "id": "alert",
+      "name": "Alert.Root",
+      "description": "An inline message that belongs to the page or section it sits in.\nStatic content by default: pass `role=\"alert\"` or `role=\"status\"` when it appears dynamically.",
+      "docgen": {
+        "$ref": "../services/core/docgen/alert.json#/components/alert"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/alert.json#/components/alert"
+      }
+    },
+    "autocomplete": {
+      "id": "autocomplete",
+      "name": "Autocomplete.Root",
+      "description": "A list that helps with typing: pick from it, or write something it does not have. What is\ntyped is the value, so no row is ever \"chosen\". (To pick one of a fixed set, use `Combobox`.)",
+      "docgen": {
+        "$ref": "../services/core/docgen/autocomplete.json#/components/autocomplete"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/autocomplete.json#/components/autocomplete"
+      }
+    },
+    "avatar": {
+      "id": "avatar",
+      "name": "Avatar.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/avatar.json#/components/avatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/avatar.json#/components/avatar"
+      }
+    },
+    "badge": {
+      "id": "badge",
+      "name": "Badge.Root",
+      "description": "A short label for the state of the thing it sits next to (\"오늘 마감\", \"정산 끝\").\nStatic text: it is read in place, so it needs no role.",
+      "docgen": {
+        "$ref": "../services/core/docgen/badge.json#/components/badge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/badge.json#/components/badge"
+      }
+    },
+    "breadcrumb": {
+      "id": "breadcrumb",
+      "name": "Breadcrumb",
+      "docgen": {
+        "$ref": "../services/core/docgen/breadcrumb.json#/components/breadcrumb"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/breadcrumb.json#/components/breadcrumb"
+      }
+    },
+    "button": {
+      "id": "button",
+      "name": "Button.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/button.json#/components/button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/button.json#/components/button"
+      }
+    },
+    "calendar": {
+      "id": "calendar",
+      "name": "Calendar.Root",
+      "description": "One month to choose a day from, or two days for a range. The calendar is the same wherever it\nis put: in a `Popover` a press chooses, in a `Sheet` the place that uses it keeps the press\nuntil a button confirms.",
+      "docgen": {
+        "$ref": "../services/core/docgen/calendar.json#/components/calendar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/calendar.json#/components/calendar"
+      }
+    },
+    "checkbox": {
+      "id": "checkbox",
+      "name": "Checkbox.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/checkbox.json#/components/checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/checkbox.json#/components/checkbox"
+      }
+    },
+    "chip": {
+      "id": "chip",
+      "name": "Chip.Root",
+      "description": "Something the user picked (a filter, a person), shown so it can be taken away again. A state\nis a `Badge` and an action is a `Button`. An `Avatar` may come first, then `Label`, then `Remove`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/chip.json#/components/chip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/chip.json#/components/chip"
+      }
+    },
+    "collapsible": {
+      "id": "collapsible",
+      "name": "Collapsible.Root",
+      "description": "One part of the content that folds away. Several questions in a list are an `Accordion`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/collapsible.json#/components/collapsible"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/collapsible.json#/components/collapsible"
+      }
+    },
+    "combobox": {
+      "id": "combobox",
+      "name": "Combobox.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/combobox.json#/components/combobox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/combobox.json#/components/combobox"
+      }
+    },
+    "contextmenu": {
+      "id": "contextmenu",
+      "name": "ContextMenu.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/contextmenu.json#/components/contextmenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/contextmenu.json#/components/contextmenu"
+      }
+    },
+    "dialog": {
+      "id": "dialog",
+      "name": "Dialog.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/dialog.json#/components/dialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dialog.json#/components/dialog"
+      }
+    },
+    "emptystate": {
+      "id": "emptystate",
+      "name": "EmptyState.Root",
+      "description": "What a list, a search result or a first-run screen shows when there is nothing in it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/emptystate.json#/components/emptystate"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/emptystate.json#/components/emptystate"
+      }
+    },
+    "field": {
+      "id": "field",
+      "name": "Field.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/field.json#/components/field"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/field.json#/components/field"
+      }
+    },
+    "fieldset": {
+      "id": "fieldset",
+      "name": "Fieldset.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/fieldset.json#/components/fieldset"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/fieldset.json#/components/fieldset"
+      }
+    },
+    "fileupload": {
+      "id": "fileupload",
+      "name": "FileUpload.Root",
+      "description": "Holds the picking: the conditions, and the one file input that the `Dropzone` and the `Trigger`\nopen. It draws nothing but that input, which is never seen. Files that were chosen, dropped or\npasted are checked here and handed on; keeping and sending them belongs to the usage.",
+      "docgen": {
+        "$ref": "../services/core/docgen/fileupload.json#/components/fileupload"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/fileupload.json#/components/fileupload"
+      }
+    },
+    "form": {
+      "id": "form",
+      "name": "Form",
+      "docgen": {
+        "$ref": "../services/core/docgen/form.json#/components/form"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/form.json#/components/form"
+      }
+    },
+    "input": {
+      "id": "input",
+      "name": "Input.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/input.json#/components/input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/input.json#/components/input"
+      }
+    },
+    "listbox": {
+      "id": "listbox",
+      "name": "Listbox.Root",
+      "description": "A list to choose from that is always open: the list of a `Select`, put on the page or in a\nsheet. Up to four choices are a `Radio`; a `Listbox` is for more, or for rows with a face or\na description.",
+      "docgen": {
+        "$ref": "../services/core/docgen/listbox.json#/components/listbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/listbox.json#/components/listbox"
+      }
+    },
+    "menu": {
+      "id": "menu",
+      "name": "Menu.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/menu.json#/components/menu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/menu.json#/components/menu"
+      }
+    },
+    "meter": {
+      "id": "meter",
+      "name": "Meter.Root",
+      "description": "How much there is of something. Work that is under way is a `Progress`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/meter.json#/components/meter"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/meter.json#/components/meter"
+      }
+    },
+    "nav": {
+      "id": "nav",
+      "name": "Nav.Root",
+      "description": "The way between the screens of a product: a flat list of links, one of them the current screen.",
+      "docgen": {
+        "$ref": "../services/core/docgen/nav.json#/components/nav"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/nav.json#/components/nav"
+      }
+    },
+    "numberfield": {
+      "id": "numberfield",
+      "name": "NumberField.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/numberfield.json#/components/numberfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/numberfield.json#/components/numberfield"
+      }
+    },
+    "otpfield": {
+      "id": "otpfield",
+      "name": "OTPField.Root",
+      "description": "A code sent by text message, one box for each character. The first box takes the name of the\nfield (`Field.Label`); give the others an `aria-label` that says which one they are.\n`onValueComplete` fires once every box is filled, so checking can start without a press.",
+      "docgen": {
+        "$ref": "../services/core/docgen/otpfield.json#/components/otpfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/otpfield.json#/components/otpfield"
+      }
+    },
+    "pagination": {
+      "id": "pagination",
+      "name": "Pagination.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/pagination.json#/components/pagination"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/pagination.json#/components/pagination"
+      }
+    },
+    "passwordfield": {
+      "id": "passwordfield",
+      "name": "PasswordField.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/passwordfield.json#/components/passwordfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/passwordfield.json#/components/passwordfield"
+      }
+    },
+    "popover": {
+      "id": "popover",
+      "name": "Popover.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/popover.json#/components/popover"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/popover.json#/components/popover"
+      }
+    },
+    "progress": {
+      "id": "progress",
+      "name": "Progress.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/progress.json#/components/progress"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/progress.json#/components/progress"
+      }
+    },
+    "radio": {
+      "id": "radio",
+      "name": "Radio.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/radio.json#/components/radio"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/radio.json#/components/radio"
+      }
+    },
+    "scrollarea": {
+      "id": "scrollarea",
+      "name": "ScrollArea.Root",
+      "description": "A place that scrolls inside the page (the body of a sheet, a long menu, a table), never the page\nitself. It carries `data-overflow-y-start` and its siblings while content is hidden past an\nedge, so the usage can draw a line under a head: `.head:has(+ [data-overflow-y-start])`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/scrollarea.json#/components/scrollarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/scrollarea.json#/components/scrollarea"
+      }
+    },
+    "select": {
+      "id": "select",
+      "name": "Select.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/select.json#/components/select"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/select.json#/components/select"
+      }
+    },
+    "separator": {
+      "id": "separator",
+      "name": "Separator.Root",
+      "description": "A line with no margin of its own: the spacing around it belongs to whoever places it.\nHow strong it is drawn is a matter of `--ds-separator-color`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/separator.json#/components/separator"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/separator.json#/components/separator"
+      }
+    },
+    "sheet": {
+      "id": "sheet",
+      "name": "Sheet.Root",
+      "description": "`swipeDirection` on the root is the one place that says which edge the sheet belongs to:\n`down` (the default) comes up from the bottom, `right` and `left` slide in from the side at\nfull height, `up` comes down from the top. The popup's `data-swipe-direction` styles the rest.",
+      "docgen": {
+        "$ref": "../services/core/docgen/sheet.json#/components/sheet"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/sheet.json#/components/sheet"
+      }
+    },
+    "skeleton": {
+      "id": "skeleton",
+      "name": "Skeleton.Root",
+      "description": "Placeholder for content that is still loading. Always hidden from assistive technology:\nmark the region being loaded with `aria-busy` instead.",
+      "docgen": {
+        "$ref": "../services/core/docgen/skeleton.json#/components/skeleton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/skeleton.json#/components/skeleton"
+      }
+    },
+    "slider": {
+      "id": "slider",
+      "name": "Slider.Root",
+      "description": "`thumbAlignment` defaults to `'edge'`: at either end the thumb stops inside the track instead\nof hanging half over it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/slider.json#/components/slider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/slider.json#/components/slider"
+      }
+    },
+    "spinner": {
+      "id": "spinner",
+      "name": "Spinner.Root",
+      "description": "Takes the color of the surrounding text. Announced as a status when given an accessible name,\ndecorative otherwise.",
+      "docgen": {
+        "$ref": "../services/core/docgen/spinner.json#/components/spinner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/spinner.json#/components/spinner"
+      }
+    },
+    "stepper": {
+      "id": "stepper",
+      "name": "Stepper.Root",
+      "description": "Where the user is in a task of two to five screens. With steps it is an ordered list: name\nit (\"새 정산 단계\"). A bar is a picture with one sentence for a name (\"4단계 중 2단계\"), worked\nout from its `Step`s unless `aria-label` says it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/stepper.json#/components/stepper"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/stepper.json#/components/stepper"
+      }
+    },
+    "switch": {
+      "id": "switch",
+      "name": "Switch.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/switch.json#/components/switch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/switch.json#/components/switch"
+      }
+    },
+    "table": {
+      "id": "table",
+      "name": "Table.Root",
+      "description": "Rows split into columns, for a wide screen. A native table: name it with `aria-label` or a\n`<caption>`. How wide the screen has to be before a list becomes a table is the usage's call.",
+      "docgen": {
+        "$ref": "../services/core/docgen/table.json#/components/table"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/table.json#/components/table"
+      }
+    },
+    "tabs": {
+      "id": "tabs",
+      "name": "Tabs.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/tabs.json#/components/tabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/tabs.json#/components/tabs"
+      }
+    },
+    "textarea": {
+      "id": "textarea",
+      "name": "Textarea.Root",
+      "description": "Base UI has no textarea primitive: `Field.Control` rendered as a `<textarea>` keeps the Field wiring.",
+      "docgen": {
+        "$ref": "../services/core/docgen/textarea.json#/components/textarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/textarea.json#/components/textarea"
+      }
+    },
+    "toast": {
+      "id": "toast",
+      "name": "Toast",
+      "docgen": {
+        "$ref": "../services/core/docgen/toast.json#/components/toast"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/toast.json#/components/toast"
+      }
+    },
+    "toggle": {
+      "id": "toggle",
+      "name": "Toggle.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/toggle.json#/components/toggle"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/toggle.json#/components/toggle"
+      }
+    },
+    "toolbar": {
+      "id": "toolbar",
+      "name": "Toolbar.Root",
+      "description": "One line of tools above a list or a table: finding and filtering at the left, views and small\nactions at the right. Name it (`aria-label`). The first tool of the right-hand side takes\n`data-align=\"end\"`, which pushes it and everything after it to the end of the line.",
+      "docgen": {
+        "$ref": "../services/core/docgen/toolbar.json#/components/toolbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/toolbar.json#/components/toolbar"
+      }
+    },
+    "tooltip": {
+      "id": "tooltip",
+      "name": "Tooltip.Root",
+      "docgen": {
+        "$ref": "../services/core/docgen/tooltip.json#/components/tooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/tooltip.json#/components/tooltip"
+      }
+    },
+    "screens": {
+      "id": "screens",
+      "name": "Screens",
+      "description": "Whole screens built from the components, at phone size. They are the reference for how\nscreens are composed, and their screenshots are the regression test for that grammar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/screens.json#/components/screens"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/screens.json#/components/screens"
+      }
+    },
+    "grammar": {
+      "id": "grammar",
+      "name": "Grammar",
+      "description": "The grammar of a screen, for a person to read: example screens built from the components,\nnumbers on them, and beside each number the promise it stands for. The words are not written\nhere: they come from `grammar.ts`, the same source `SCREENS.md` is generated from.",
+      "docgen": {
+        "$ref": "../services/core/docgen/grammar.json#/components/grammar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/grammar.json#/components/grammar"
+      }
+    },
+    "grammarskeletons": {
+      "id": "grammarskeletons",
+      "name": "GrammarSkeletons",
+      "description": "The code `SCREENS.md` hands to an agent, drawn as it is: each story is one file under\n`skeletons/`, so what the document says can be typed, rendered and checked like any screen.",
+      "docgen": {
+        "$ref": "../services/core/docgen/grammarskeletons.json#/components/grammarskeletons"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/grammarskeletons.json#/components/grammarskeletons"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

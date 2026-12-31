@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";var t,e;function r(){return(r=n((()=>{t=`data-composite-item-active`,e=`data-base-ui-composite-root`})))()}export{e as n,r,t};
