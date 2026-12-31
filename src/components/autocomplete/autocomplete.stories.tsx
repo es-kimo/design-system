@@ -12,15 +12,26 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const recent = [{ label: '최근에 쓴 이름', items: ['주말 등산 모임', '12월 독서 모임', '팀 점심'] }];
-const names = [
-  '주말 등산 모임',
-  '주말 풋살',
-  '주말 독서 모임',
-  '12월 독서 모임',
-  '팀 점심',
-  '집들이 선물',
-  '연말 선물',
+interface Names {
+  label?: string;
+  items: string[];
+}
+
+const recent: Names[] = [
+  { label: '최근에 쓴 이름', items: ['주말 등산 모임', '12월 독서 모임', '팀 점심'] },
+];
+const names: Names[] = [
+  {
+    items: [
+      '주말 등산 모임',
+      '주말 풋살',
+      '주말 독서 모임',
+      '12월 독서 모임',
+      '팀 점심',
+      '집들이 선물',
+      '연말 선물',
+    ],
+  },
 ];
 
 const required = (
@@ -56,25 +67,19 @@ function Name({ defaultValue = '', open }: NameProps) {
         <Autocomplete.Positioner sideOffset={4}>
           <Autocomplete.Popup>
             <Autocomplete.List>
-              {query
-                ? (name: string) => (
-                    <Autocomplete.Item key={name} value={name}>
-                      {matched(name, query)}
-                    </Autocomplete.Item>
-                  )
-                : (group: (typeof recent)[number]) => (
-                    <Autocomplete.Group key={group.label} items={group.items}>
-                      <Autocomplete.GroupLabel>{group.label}</Autocomplete.GroupLabel>
-                      <Autocomplete.Collection>
-                        {(name: string) => (
-                          <Autocomplete.Item key={name} value={name}>
-                            <ClockIcon />
-                            {name}
-                          </Autocomplete.Item>
-                        )}
-                      </Autocomplete.Collection>
-                    </Autocomplete.Group>
-                  )}
+              {(group: Names) => (
+                <Autocomplete.Group key={group.label ?? ''} items={group.items}>
+                  {group.label && <Autocomplete.GroupLabel>{group.label}</Autocomplete.GroupLabel>}
+                  <Autocomplete.Collection>
+                    {(name: string) => (
+                      <Autocomplete.Item key={name} value={name}>
+                        {query ? matched(name, query) : <ClockIcon />}
+                        {query ? null : name}
+                      </Autocomplete.Item>
+                    )}
+                  </Autocomplete.Collection>
+                </Autocomplete.Group>
+              )}
             </Autocomplete.List>
           </Autocomplete.Popup>
         </Autocomplete.Positioner>

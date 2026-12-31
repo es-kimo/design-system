@@ -59,7 +59,7 @@ function Search({ label }: { label: string }) {
 
 function Order({ label }: { label: string }) {
   return (
-    <Select.Root items={orders} defaultValue={orders[0]}>
+    <Select.Root defaultValue={orders[0]}>
       <Toolbar.Button render={<Select.Trigger size="sm" />} aria-label={label} data-align="end">
         <Select.Value />
         <Select.Icon>

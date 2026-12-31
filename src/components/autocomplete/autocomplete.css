@@ -17,8 +17,10 @@
   .ds-autocomplete-popup {
     /* Six rows on a wide screen; a narrow one, where the keyboard covers half, sets four. */
     --ds-autocomplete-list-max-height: calc(
-      6 * var(--ds-list-item-height) +
-      2 * var(--ds-list-padding) +
+      6 *
+      var(--ds-list-item-height) +
+      2 *
+      var(--ds-list-padding) +
       2px
     );
     --ds-list-max-height: var(--ds-autocomplete-list-max-height);
