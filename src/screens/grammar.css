@@ -1,0 +1,415 @@
+/*
+ * The page of a grammar story: example screens with numbers on them, and the promises beside or
+ * under them. Story-only and a consumer's CSS, so it sits outside the `ds` layers and every
+ * value is a token. The examples inside are laid out by `layout.css`, as any screen is.
+ */
+.grammar {
+  --grammar-padding: calc(var(--ds-space-12) + var(--ds-space-2));
+  --grammar-gap: var(--ds-space-10);
+  /* Between an example and its promises, and between two tables. */
+  --grammar-gutter: calc(var(--ds-space-16) + var(--ds-space-2));
+  --grammar-pin: calc(var(--ds-space-6) + var(--ds-space-1));
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--grammar-gap);
+  box-sizing: border-box;
+  max-width: 80rem;
+  padding: var(--grammar-padding);
+  background-color: var(--ds-color-bg-canvas);
+  color: var(--ds-color-fg-default);
+  font-family: var(--ds-font-family-sans);
+  letter-spacing: var(--ds-font-tracking-snug);
+  font-size: var(--ds-font-size-md);
+  line-height: var(--ds-font-leading-normal);
+  word-break: keep-all;
+}
+
+:where(.grammar) :where(h1, h2, p, ol) {
+  margin: 0;
+  padding: 0;
+}
+
+.grammar-head {
+  & h1 {
+    margin-top: var(--ds-space-1);
+    font-size: var(--ds-font-size-4xl);
+    font-weight: var(--ds-font-weight-bold);
+    line-height: var(--ds-font-leading-snug);
+    letter-spacing: var(--ds-font-tracking-tight);
+  }
+}
+
+.grammar-path,
+.grammar-overline {
+  color: var(--ds-color-fg-subtle);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.grammar-intro {
+  margin-top: var(--ds-space-2);
+  color: var(--ds-color-fg-muted);
+}
+
+.grammar-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-top: var(--ds-space-6);
+  color: var(--ds-color-fg-muted);
+  font-size: var(--ds-font-size-xs);
+}
+
+/* A small copy of a number, so the hint shows what to press. */
+.grammar-hint-pin {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--ds-space-5);
+  height: var(--ds-space-5);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-fg-default);
+  color: var(--ds-color-fg-inverse);
+  font-size: var(--ds-font-size-2xs);
+  font-weight: var(--ds-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Spreads are parted by a hairline, like rows. */
+.grammar-spread {
+  display: grid;
+  gap: var(--ds-space-8);
+  padding-top: var(--grammar-gap);
+  border-top: 1px solid var(--ds-color-border-subtle);
+
+  /* A phone and its promises stand side by side. */
+  &[data-width="narrow"] {
+    grid-template: "frame head" auto "frame points" 1fr / auto minmax(0, 1fr);
+    gap: 0 var(--grammar-gutter);
+
+    & > .grammar-frame {
+      grid-area: frame;
+    }
+  }
+}
+
+.grammar-spread-head h2 {
+  font-size: var(--ds-font-size-3xl);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-font-leading-snug);
+  letter-spacing: var(--ds-font-tracking-tight);
+}
+
+.grammar-points {
+  display: grid;
+  gap: var(--ds-space-1);
+  align-content: start;
+  margin-top: var(--ds-space-4);
+  /* A promise's face reaches past its text, so the text keeps the line of the title. */
+  margin-inline: calc(-1 * var(--ds-space-4));
+  list-style: none;
+
+  /* Under a wide example the promises stand in columns. */
+  [data-width="wide"] & {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ds-space-2);
+    margin-top: 0;
+
+    &[data-count="4"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+.grammar-point {
+  display: grid;
+  grid-template-columns: var(--ds-space-10) minmax(0, 1fr);
+  /* A short promise beside a long one keeps its lines together and leaves the rest below. */
+  align-content: start;
+  align-items: start;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: var(--ds-space-4);
+  border: 0;
+  border-radius: var(--ds-radius-lg);
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--ds-duration-fast) var(--ds-easing-out);
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--ds-color-bg-subtle);
+    }
+  }
+
+  &[aria-pressed="true"] {
+    background-color: var(--ds-color-bg-muted);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ds-color-border-focus);
+    outline-offset: 2px;
+  }
+}
+
+.grammar-point-number {
+  color: var(--ds-color-fg-subtle);
+  font-size: var(--ds-font-size-3xl);
+  font-weight: var(--ds-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ds-font-leading-snug);
+  letter-spacing: var(--ds-font-tracking-tight);
+  transition: color var(--ds-duration-fast) var(--ds-easing-out);
+
+  [aria-pressed="true"] > & {
+    color: var(--ds-color-accent-fg);
+  }
+}
+
+.grammar-point-body {
+  display: grid;
+  align-content: start;
+  gap: var(--ds-space-1);
+}
+
+.grammar-point-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+}
+
+.grammar-point-name {
+  font-size: var(--ds-font-size-xl);
+  font-weight: var(--ds-font-weight-semibold);
+  line-height: var(--ds-font-leading-snug);
+  letter-spacing: var(--ds-font-tracking-tight);
+}
+
+.grammar-point-id {
+  color: var(--ds-color-fg-subtle);
+  font-size: var(--ds-font-size-2xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.grammar-point-why {
+  color: var(--ds-color-fg-muted);
+  font-size: var(--ds-font-size-xs);
+}
+
+/* `fg.subtle` holds its contrast on the canvas only: on a face the quiet text steps up. */
+.grammar-point[aria-pressed="true"] :is(.grammar-point-id) {
+  color: var(--ds-color-fg-muted);
+}
+
+@media (hover: hover) {
+  .grammar-point:hover :is(.grammar-point-id, .grammar-point-number) {
+    color: var(--ds-color-fg-muted);
+  }
+
+  .grammar-point[aria-pressed="true"]:hover .grammar-point-number {
+    color: var(--ds-color-accent-fg);
+  }
+}
+
+.grammar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-1);
+  margin-top: var(--ds-space-1);
+}
+
+/* A name from the code: a part, a class, a variable, a token, a story. */
+.grammar-code {
+  display: inline-block;
+  padding: var(--ds-space-0-5) var(--ds-space-1-5);
+  border-radius: var(--ds-radius-sm);
+  background-color: var(--ds-color-bg-subtle);
+  color: var(--ds-color-fg-muted);
+  font-size: var(--ds-font-size-2xs);
+  font-weight: var(--ds-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+
+  /* On a face the chip is the lighter of the two. */
+  .grammar-point:hover &,
+  .grammar-point[aria-pressed="true"] & {
+    background-color: var(--ds-color-bg-surface);
+  }
+}
+
+/* The frame keeps the shape of the screen and lets its numbers reach past its edge. */
+.grammar-frame {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+}
+
+.grammar-frame-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--ds-radius-lg);
+
+  /* The edge is drawn over the screen instead of around it, so the screen keeps its whole size. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border: 1px solid var(--ds-color-border-default);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+}
+
+/* A transform makes the stage what a sheet's and a toast's `position: fixed` is measured from. */
+.grammar-stage {
+  position: relative;
+  transform-origin: 0 0;
+  transform: translate(0);
+  overflow: hidden;
+}
+
+.grammar-screen {
+  height: 100%;
+
+  /* A screen fills the window; here the window is the stage. */
+  & .screen {
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+/* Sheets and toasts of the example are drawn here: over the screen, inside the frame. */
+.grammar-layer {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 1;
+}
+
+/* The place a promise is about. */
+.grammar-mark {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  border: 2px solid var(--ds-color-accent-solid);
+  background-color: color-mix(in oklab, var(--ds-color-accent-solid) 7%, transparent);
+  pointer-events: none;
+
+  [data-marks="under"] > & {
+    z-index: 0;
+  }
+}
+
+.grammar-pin {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--grammar-pin);
+  height: var(--grammar-pin);
+  margin: calc(var(--grammar-pin) / -2) 0 0 calc(var(--grammar-pin) / -2);
+  padding: 0;
+  border: 2px solid var(--ds-color-bg-canvas);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-fg-default);
+  color: var(--ds-color-fg-inverse);
+  font: inherit;
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--ds-duration-fast) var(--ds-easing-out);
+
+  &[aria-pressed="true"] {
+    background-color: var(--ds-color-accent-solid);
+    color: var(--ds-color-accent-on-solid);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ds-color-border-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* What stands behind a sheet in an example: seen, not reached. */
+.grammar-behind {
+  height: 100%;
+}
+
+.grammar-tables {
+  display: grid;
+  align-items: start;
+  gap: var(--grammar-gutter);
+  padding-top: var(--grammar-gap);
+  border-top: 1px solid var(--ds-color-border-subtle);
+
+  &[data-columns="2"] {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  & > div > h2 {
+    margin-bottom: var(--ds-space-3);
+    font-size: var(--ds-font-size-xl);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: var(--ds-font-leading-snug);
+    letter-spacing: var(--ds-font-tracking-tight);
+  }
+
+  /* Rows of sentences: lower than rows of a product's list, and free to take a second line. */
+  & .ds-table {
+    --ds-table-row-height: var(--ds-size-control-md);
+  }
+
+  & :is(.ds-table-cell, .ds-table-row-header) {
+    padding-block: var(--ds-space-2);
+    white-space: normal;
+  }
+
+  & .ds-table-row-header {
+    white-space: nowrap;
+  }
+
+  /* A name that is short: the sentence beside it takes the room instead. */
+  & .grammar-fit {
+    width: auto;
+    max-width: none;
+    white-space: nowrap;
+  }
+
+  & .grammar-fill {
+    width: 100%;
+  }
+}
+
+.grammar-from {
+  width: 42%;
+  color: var(--ds-color-fg-muted);
+}
+
+/* The side a wide screen is built from reads first. */
+.grammar-tables .grammar-to {
+  color: var(--ds-color-fg-default);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grammar-point,
+  .grammar-point-number,
+  .grammar-pin {
+    transition-duration: 0s;
+  }
+}
