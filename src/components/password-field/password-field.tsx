@@ -24,7 +24,39 @@ export function Group({ size = 'md', className, ...props }: GroupProps) {
 }
 
 export const Input = styled(BasePasswordField.Input, 'ds-password-field-input');
-export const Toggle = styled(BasePasswordField.Toggle, 'ds-password-field-toggle');
+
+export type ToggleProps = BasePasswordField.Toggle.Props;
+
+/**
+ * Base UI keeps the value and the focus across a toggle; the caret is added here. Switching an
+ * input's `type` may send the caret back to the start, so it is put back once the type changes.
+ */
+export function Toggle({ className, onClickCapture, ...props }: ToggleProps) {
+  return (
+    <BasePasswordField.Toggle
+      {...props}
+      onClickCapture={(event) => {
+        onClickCapture?.(event);
+        keepCaret(event.currentTarget);
+      }}
+      className={cx('ds-password-field-toggle', className)}
+    />
+  );
+}
+
+function keepCaret(toggle: Element) {
+  const id = toggle.getAttribute('aria-controls');
+  const input = id && (toggle.getRootNode() as Document | ShadowRoot).getElementById(id);
+  if (!(input instanceof HTMLInputElement)) return;
+  const { selectionStart, selectionEnd, selectionDirection } = input;
+  const observer = new MutationObserver(() => {
+    observer.disconnect();
+    input.setSelectionRange(selectionStart, selectionEnd, selectionDirection ?? undefined);
+  });
+  observer.observe(input, { attributes: true, attributeFilter: ['type'] });
+  // The change may have been cancelled (`onRevealedChange`), and then there is nothing to wait for.
+  setTimeout(() => observer.disconnect());
+}
 
 export type ToggleIndicatorProps = BasePasswordField.ToggleIndicator.Props;
 
