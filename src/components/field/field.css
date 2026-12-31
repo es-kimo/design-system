@@ -29,6 +29,5 @@
 
   .ds-field-error {
     color: var(--ds-color-danger-fg);
-    font-weight: var(--ds-font-weight-medium);
   }
 }

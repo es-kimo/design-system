@@ -288,10 +288,11 @@
     font-weight: var(--ds-font-weight-semibold);
   }
 
+  /* A line between rows, so it is the faint one; the popup's own edge is the boundary. */
   .ds-select-separator {
     height: 1px;
     margin: var(--ds-select-popup-padding) calc(var(--ds-select-popup-padding) * -1);
-    background-color: var(--ds-color-border-default);
+    background-color: var(--ds-color-border-subtle);
   }
 
   .ds-select-scroll-arrow {
