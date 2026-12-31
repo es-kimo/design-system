@@ -13,3 +13,4 @@ export * from './components/skeleton';
 export * from './components/spinner';
 export * from './components/switch';
 export * from './components/textarea';
+export * from './components/tooltip';
