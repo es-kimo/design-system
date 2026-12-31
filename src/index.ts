@@ -21,6 +21,7 @@ export * from './components/fieldset';
 export * from './components/file-upload';
 export * from './components/form';
 export * from './components/input';
+export * from './components/listbox';
 export * from './components/menu';
 export * from './components/meter';
 export * from './components/nav';

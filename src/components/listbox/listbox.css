@@ -1,0 +1,81 @@
+/* The rows and what goes in them are in `styles/list.css`, shared with Select, Menu and Combobox. */
+@layer ds.components {
+  .ds-listbox-list {
+    /* A row with a face in it (an `Avatar`), and one with a line of description under its name. */
+    --ds-listbox-avatar-item-height: var(--ds-size-control-lg);
+    --ds-listbox-description-item-height: calc(var(--ds-list-item-height) + var(--ds-space-4));
+
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--ds-list-item-radius);
+    color: var(--ds-color-fg-default);
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--ds-list-font-size);
+    line-height: var(--ds-font-leading-normal);
+    word-break: keep-all;
+
+    &[data-orientation="horizontal"] {
+      flex-direction: row;
+    }
+
+    /* The list is one stop for Tab, so the ring goes around all of it; the grey face says which row. */
+    &:has(:focus-visible) {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  .ds-listbox-item {
+    &:has(> .ds-avatar) {
+      min-height: var(--ds-listbox-avatar-item-height);
+      padding-block: var(--ds-space-1-5);
+    }
+
+    &:has(.ds-listbox-item-description) {
+      min-height: var(--ds-listbox-description-item-height);
+    }
+
+    /* A pointer resting on a row gives it the same face the arrow keys do. */
+    @media (hover: hover) {
+      &:hover:not([data-disabled], :active) {
+        background-color: var(--ds-color-bg-subtle);
+      }
+    }
+  }
+
+  .ds-listbox-item-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* One quiet line under the name: who this is, or why the row cannot be chosen. */
+  .ds-listbox-item-description {
+    color: var(--ds-color-fg-subtle);
+    font-size: var(--ds-font-size-xs);
+    font-weight: var(--ds-font-weight-regular);
+
+    [data-disabled] & {
+      color: inherit;
+    }
+  }
+
+  .ds-listbox-label {
+    display: block;
+    margin-block-end: var(--ds-space-2);
+    color: var(--ds-color-fg-default);
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    font-size: var(--ds-font-size-sm);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: var(--ds-font-leading-tight);
+    word-break: keep-all;
+  }
+
+  .ds-listbox-empty {
+    font-family: var(--ds-font-family-sans);
+    letter-spacing: var(--ds-font-tracking-snug);
+    line-height: var(--ds-font-leading-normal);
+    word-break: keep-all;
+  }
+}
