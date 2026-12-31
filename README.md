@@ -45,6 +45,6 @@ The file is generated from `src/screens/grammar.ts`; do not edit it by hand.
 
 Development (Node 22.18 or later): `pnpm install`, `pnpm dev` (Storybook), `pnpm check`. Conventions live in [CLAUDE.md](./CLAUDE.md).
 
-Releasing: set `version` in `package.json`, merge, then publish a GitHub release tagged `v<version>`; the `Publish` workflow runs `pnpm check` and sends it to npm. The release notes are the changelog. npm trusts the workflow (trusted publishing), so no token is stored; only the first version of a new package needs an `NPM_TOKEN` repository secret, which is deleted afterwards.
+Releasing: set `version` in `package.json`, merge, then publish a GitHub release tagged `v<version>`; the `Publish` workflow runs `pnpm check` and sends it to npm. The release notes are the changelog.
 
 [MIT](./LICENSE)
